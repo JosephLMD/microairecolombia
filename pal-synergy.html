@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAL SYNERGY® en Colombia | Liposucción asistida por energía | MicroAire</title>
+<meta name="description" content="PAL SYNERGY® de MicroAire en Colombia: liposucción asistida por energía con mango PAL-750, cánulas PAL® y sistema de infiltración. 35% menos tiempo quirúrgico y 49% menos fatiga. Distribuidor oficial.">
+<link rel="canonical" href="https://microairecolombia.com/pal-synergy.html">
+<meta property="og:title" content="PAL SYNERGY® en Colombia | MicroAire">
+<meta property="og:description" content="Liposucción asistida por energía: menos tiempo quirúrgico, menos fatiga, resultados más precisos.">
+<meta property="og:type" content="product"><meta property="og:locale" content="es_CO">
+<meta property="og:image" content="https://www.microaire.com/wp-content/uploads/2023/08/Microaire-PALs-For-Web-1090.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.intro{display:grid;grid-template-columns:1fr;gap:30px;align-items:center}
+.intro .im{border-radius:18px;overflow:hidden;background:var(--bg2);border:1px solid var(--line)}
+.intro .im img{width:100%;object-fit:contain;padding:18px}
+.intro h2{font-size:clamp(22px,3.6vw,32px);font-weight:800;letter-spacing:-.7px;margin-bottom:14px}
+.intro p{color:var(--muted);margin-bottom:14px}
+.bl{display:grid;grid-template-columns:1fr;gap:14px;margin-top:22px}
+.b{display:flex;gap:13px;align-items:flex-start}
+.b .bi{width:34px;height:34px;border-radius:9px;background:var(--brand-l);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.b .bi svg{width:17px;height:17px;stroke:var(--brand);fill:none;stroke-width:2.2}
+.b h4{font-size:15.5px;font-weight:800;margin-bottom:3px}
+.b p{color:var(--muted);font-size:14px;margin:0}
+.mods{display:grid;grid-template-columns:1fr;gap:18px}
+.mod{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 24px;box-shadow:var(--sh-s);transition:.18s;position:relative;overflow:hidden}
+.mod:hover{border-color:var(--brand);box-shadow:var(--sh)}
+.mod.hi{border-color:var(--brand);border-width:2px}
+.mod .badge{position:absolute;top:0;right:22px;background:var(--brand);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;padding:5px 12px;border-radius:0 0 8px 8px;z-index:2}
+.mod .bgp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.14;filter:saturate(1.05);pointer-events:none;z-index:0;transition:opacity .35s,transform .55s cubic-bezier(.2,.7,.3,1)}
+.mod:hover .bgp{opacity:.26;transform:scale(1.07)}
+.mod::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.86) 0%,rgba(255,255,255,.62) 55%,rgba(255,255,255,.42) 100%)}
+.mod>*:not(.bgp){position:relative;z-index:1}
+.mod h3{font-size:21px;font-weight:800;letter-spacing:-.4px;margin-bottom:6px}
+.mod .sub{font-size:12.5px;font-weight:800;color:var(--brand);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:12px}
+.mod p{color:var(--muted);font-size:14.5px;margin-bottom:16px}
+.mod ul{list-style:none;margin-bottom:18px}
+.mod li{font-size:14px;color:var(--muted);padding:5px 0 5px 22px;position:relative}
+.mod li::before{content:'✓';position:absolute;left:0;color:var(--brand);font-weight:800}
+.mod .man{font-size:13px;font-weight:700;color:var(--brand)}
+.can{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.c{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 20px;text-align:center}
+.c .n{width:42px;height:42px;border-radius:12px;background:var(--brand);color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.c h4{font-size:16px;font-weight:800;margin-bottom:6px}
+.c p{color:var(--muted);font-size:13.5px}
+.inf{background:var(--bg2)}
+.inf .box{display:grid;grid-template-columns:1fr;gap:26px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(24px,4vw,38px);box-shadow:var(--sh-s)}
+.inf .box img{border-radius:14px;width:100%;object-fit:cover}
+.inf h3{font-size:clamp(20px,3vw,27px);font-weight:800;letter-spacing:-.5px;margin-bottom:12px}
+.inf p{color:var(--muted);margin-bottom:10px;font-size:15px}
+.faq{max-width:780px;margin:0 auto}
+.fq{border:1px solid var(--line);border-radius:14px;margin-bottom:11px;overflow:hidden;background:#fff}
+.fq button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:17px 20px;background:none;border:none;font-family:inherit;font-size:15.5px;font-weight:700;color:var(--ink);text-align:left;cursor:pointer}
+.fq .ar{color:var(--brand);font-size:19px;transition:.2s;flex-shrink:0}
+.fq.open .ar{transform:rotate(45deg)}
+.fq .a{max-height:0;overflow:hidden;transition:max-height .28s ease}
+.fq.open .a{max-height:300px}
+.fq .a p{padding:0 20px 18px;color:var(--muted);font-size:14.5px}
+.cit{font-size:12px;color:var(--muted);text-align:center;margin-top:26px;line-height:1.6;max-width:760px;margin-left:auto;margin-right:auto}
+@media(min-width:760px){
+  .intro{grid-template-columns:1fr 1fr;gap:44px}
+  .bl{grid-template-columns:1fr 1fr}
+  .mods{grid-template-columns:repeat(3,1fr)}
+  .can{grid-template-columns:repeat(4,1fr)}
+  .inf .box{grid-template-columns:.9fr 1.1fr;gap:36px}
+}
+</style>
+</head>
+<body>
+<h2 class="sr">PAL SYNERGY de MicroAire en Colombia</h2>
+
+<!-- SIDEBAR -->
+<div class="scrim" id="scrim" onclick="closeSide()"></div>
+<aside class="side" id="side">
+  <div class="sh">
+    <a href="index.html" class="logo"><img src="https://microairecolombia.com/wp-content/uploads/2022/09/cropped-MicroAire-%C2%A92022.png" alt="MicroAire"><span class="co">Colombia</span></a>
+    <button class="x" onclick="closeSide()" aria-label="Cerrar">&times;</button>
+  </div>
+  <nav class="snav">
+    <div class="acc open">
+      <button onclick="acc(this)">Productos <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></button>
+      <div class="sub">
+        <a href="pal-synergy.html"><b>PAL SYNERGY®</b></a>
+        <a href="#modelos">— PAL-750 · 650 · 5020</a>
+        <a href="#canulas">— Cánulas PAL®</a>
+        <a href="#infiltracion">— Sistema de Infiltración</a>
+        <a href="endotine.html"><b>ENDOTINE®</b></a>
+      </div>
+    </div>
+    <a href="beneficios.html">Beneficios clínicos</a>
+    <a href="videos.html">Videos</a>
+    <a href="index.html#doctores">Doctores PAL</a>
+    <a href="index.html#eventos">Eventos y congresos</a>
+    <a href="enlaces.html">Todos los enlaces</a>
+  </nav>
+  <div class="rev">
+    <p><b style="color:var(--ink)">¿Eres doctor PAL?</b><br>Cuéntanos tu experiencia. Tu opinión ayuda a otros cirujanos.</p>
+    <a href="https://g.page/r/REEMPLAZAR_ID/review" target="_blank" rel="noopener">Dejar mi reseña ★</a>
+  </div>
+  <div class="sfoot">
+    <a class="btn btn-wa" style="width:100%" href="https://wa.me/573214212435?text=Hola%20MicroAire%20Colombia%2C%20quiero%20informaci%C3%B3n%20de%20PAL%20SYNERGY.">
+      <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2s-.7.9-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.3z"/></svg>
+      Escríbenos
+    </a>
+  </div>
+</aside>
+
+<!-- HEADER -->
+<header>
+  <div class="wrap bar">
+    <a href="index.html" class="logo"><img src="https://microairecolombia.com/wp-content/uploads/2022/09/cropped-MicroAire-%C2%A92022.png" alt="MicroAire Colombia"><span class="co">Colombia</span></a>
+    <nav class="desk">
+      <a href="index.html">Inicio</a>
+      <a href="pal-synergy.html" class="on">PAL SYNERGY®</a>
+      <a href="endotine.html">ENDOTINE®</a>
+      <a href="beneficios.html">Beneficios</a>
+      <a href="videos.html">Videos</a>
+    </nav>
+    <div class="sbox">
+      <svg class="si" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+      <input type="search" id="q" placeholder="Buscar producto…" autocomplete="off" aria-label="Buscar producto" oninput="find(this.value)" onblur="setTimeout(hideR,180)">
+      <div class="res" id="res"></div>
+    </div>
+    <div class="hact">
+      <a class="btn-q" href="#contacto">Contacto</a>
+      <button class="burger" onclick="openSide()" aria-label="Menú"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="phero">
+  <div class="pbg"><img src="https://www.microaire.com/wp-content/uploads/2025/07/PAL-Consonle-and-Handpiece-1024x683.webp" alt="" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Inicio</a> › Productos › PAL SYNERGY®</div>
+    <span class="eyebrow">◆ Liposucción asistida por energía</span>
+    <h1>PAL SYNERGY®</h1>
+    <p>El sistema de liposucción asistida por energía de MicroAire: el movimiento reciprocante de la cánula reduce el esfuerzo del cirujano y el tiempo en quirófano, con mayor control incluso en tejido fibroso denso.</p>
+    <div class="cta">
+      <a class="btn btn-wa" href="https://wa.me/573214212435?text=Hola%20MicroAire%20Colombia%2C%20quiero%20cotizar%20PAL%20SYNERGY.">
+        <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2s-.7.9-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.3z"/></svg>
+        Cotizar por WhatsApp
+      </a>
+      <a class="btn btn-gh" href="beneficios.html">Ver beneficios clínicos</a>
+    </div>
+  </div>
+</section>
+
+<!-- QUÉ ES -->
+<section>
+  <div class="wrap intro">
+    <div>
+      <h2>Precisión que se siente en cada pasada</h2>
+      <p>El suave deslizamiento reciprocante de las cánulas a través del tejido reduce la cantidad de esfuerzo físico requerido durante la liposucción y también el tiempo en el quirófano.</p>
+      <p>El movimiento aumenta el control, ayudando al cirujano a guiar suavemente las cánulas con mayor precisión, incluso a través de tejido fibroso denso. El resultado es un procedimiento más rápido, con menos fatiga y resultados más precisos.</p>
+      <div class="bl">
+        <div class="b"><div class="bi"><svg viewBox="0 0 24 24"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div><h4>Más rápido</h4><p>31% más volumen por minuto.</p></div></div>
+        <div class="b"><div class="bi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></div><div><h4>Más preciso</h4><p>Mayor control en tejido fibroso.</p></div></div>
+        <div class="b"><div class="bi"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1.1 1L12 21l7.7-7.7 1.1-1a5.5 5.5 0 000-7.7z"/></svg></div><div><h4>Menos fatiga</h4><p>49% menos esfuerzo del cirujano.</p></div></div>
+        <div class="b"><div class="bi"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.7l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.7l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></div><div><h4>Injerto viable</h4><p>Adipocitos aptos para grasa.</p></div></div>
+      </div>
+    </div>
+    <div class="im"><img src="https://www.microaire.com/wp-content/uploads/2023/08/Microaire-PALs-For-Web-1090.webp" alt="Sistema PAL SYNERGY de MicroAire" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- MODELOS -->
+<section class="inf" id="modelos">
+  <div class="wrap">
+    <div class="shead"><div class="k">Modelos</div><h2>Elige el equipo para tu práctica</h2></div>
+    <div class="mods">
+      <div class="mod hi">
+        <img class="bgp" src="https://www.microaire.com/wp-content/uploads/2025/07/PAL-Consonle-and-Handpiece-1024x683.webp" alt="" aria-hidden="true" loading="lazy">
+        <div class="badge">Nuevo</div>
+        <div class="sub">Nueva generación</div>
+        <h3>PAL-750</h3>
+        <p>El mango actualizado dura el doble que el anterior y se conecta al nuevo sistema PAL SYNERGY®, con más capacidades que nunca.</p>
+        <ul><li>Doble de vida útil vs. PAL-650¹</li><li>Integra el sistema SYNERGY®</li><li>Ergonomía optimizada</li></ul>
+        <a class="man" href="https://wa.me/573214212435?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20PAL-750.">Consultar disponibilidad →</a>
+      </div>
+      <div class="mod">
+        <img class="bgp" src="https://microairecolombia.com/wp-content/uploads/2022/09/pal-system-assembly-lg-1.jpg" alt="" aria-hidden="true" loading="lazy">
+        <div class="sub">Consola</div>
+        <h3>PAL® 650</h3>
+        <p>La plataforma de referencia, utilizada por miles de cirujanos en todo el mundo para contorno corporal e injerto graso.</p>
+        <ul><li>Compatible con cánulas PAL®</li><li>Integra bomba de infiltración</li><li>Respaldo y servicio local</li></ul>
+        <a class="man" href="https://www.microaire.com/wp-content/uploads/2021/09/IM-PAL-650_ARTWORK-REV-S_ES.pdf" target="_blank" rel="noopener">Descargar manual (PDF) →</a>
+      </div>
+      <div class="mod">
+        <img class="bgp" src="https://www.microaire.com/wp-content/uploads/2023/01/5020-PAL-System-e1480617945535.jpg" alt="" aria-hidden="true" loading="lazy">
+        <div class="sub">Consola</div>
+        <h3>PAL® 5020</h3>
+        <p>Alternativa robusta del sistema PAL® para procedimientos de liposucción asistida por energía.</p>
+        <ul><li>Compatible con cánulas PAL®</li><li>Operación sencilla</li><li>Respaldo y servicio local</li></ul>
+        <a class="man" href="https://www.microaire.com/wp-content/uploads/2019/02/IM-5025-REV-E_ES.pdf" target="_blank" rel="noopener">Descargar manual (PDF) →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CÁNULAS -->
+<section id="canulas">
+  <div class="wrap">
+    <div class="shead">
+      <div class="k">Cánulas PAL®</div>
+      <h2>Pequeñas variaciones, gran impacto</h2>
+      <p>La cantidad de puertos, su tamaño y ubicación cambian el rendimiento y el resultado. MicroAire desarrolló varias configuraciones a partir de estudios clínicos y de la retroalimentación de cirujanos.</p>
+    </div>
+    <div class="can">
+      <div class="c"><div class="n">1</div><h4>Extracción</h4><p>Populares para reducción de volumen y contorno corporal.</p></div>
+      <div class="c"><div class="n">2</div><h4>Recolección</h4><p>Producen lóbulos pequeños y consistentes para el injerto de grasa.</p></div>
+      <div class="c"><div class="n">3</div><h4>Especialidad</h4><p>El movimiento reciprocante habilita usos más allá de la liposucción.</p></div>
+      <div class="c"><div class="n">4</div><h4>Alta definición</h4><p>Ideales para esculpir la capa de grasa superficial (HD).</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- INFILTRACIÓN -->
+<section class="inf" id="infiltracion">
+  <div class="wrap">
+    <div class="box">
+      <img src="https://microairecolombia.com/wp-content/uploads/2023/07/INFILTRACION-SISTEM.jpg" alt="Sistema de Infiltración PAL de MicroAire" loading="lazy">
+      <div>
+        <div class="k" style="font-size:11.5px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--brand);margin-bottom:10px">Complemento</div>
+        <h3>Sistema de Infiltración PAL®</h3>
+        <p>La bomba de infiltración PAL® se integra con el sistema PAL® para activar la bomba peristáltica directamente desde la pieza de mano PAL-650.</p>
+        <p>Los controles electrónicos personalizados garantizan un flujo constante a bajas velocidades, y un ventilador de refrigeración evita el sobrecalentamiento del motor en usos intensivos.</p>
+        <p>El tubo de infiltración PAL® elimina obstrucciones con un diseño de gran calibre y conexiones suaves.</p>
+        <a class="btn btn-o" style="margin-top:8px" href="https://wa.me/573214212435?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Sistema%20de%20Infiltraci%C3%B3n%20PAL.">Solicitar información</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <div class="shead"><div class="k">Preguntas frecuentes</div><h2>Lo que más nos preguntan los cirujanos</h2></div>
+    <div class="faq">
+      <div class="fq"><button onclick="fq(this)">¿Qué diferencia a PAL de la liposucción tradicional?<span class="ar">+</span></button><div class="a"><p>PAL utiliza el movimiento reciprocante de la cánula asistido por energía. Estudios clínicos muestran 31% más volumen aspirado por minuto, una reducción del 35% en el tiempo del procedimiento y 49% menos fatiga del cirujano frente a la técnica manual.</p></div></div>
+      <div class="fq"><button onclick="fq(this)">¿La grasa recolectada sirve para injerto?<span class="ar">+</span></button><div class="a"><p>Sí. Se ha demostrado que la calidad de los adipocitos recolectados con PAL es similar a la obtenida por liposucción manual, y PAL produce mayores rendimientos, lo que puede mejorar la retención del injerto.</p></div></div>
+      <div class="fq"><button onclick="fq(this)">¿Cuál es la diferencia entre el PAL-750 y el PAL-650?<span class="ar">+</span></button><div class="a"><p>El PAL-750 es el mango de nueva generación: dura el doble que el PAL-650 según pruebas internas de confiabilidad simulada de MicroAire, y se conecta al nuevo sistema PAL SYNERGY® con más capacidades.</p></div></div>
+      <div class="fq"><button onclick="fq(this)">¿Ofrecen capacitación y soporte en Colombia?<span class="ar">+</span></button><div class="a"><p>Sí. Como distribuidor oficial acompañamos al cirujano y a su equipo en la instalación, el uso y el mantenimiento del sistema, con disponibilidad de cánulas y repuestos con logística local.</p></div></div>
+      <div class="fq"><button onclick="fq(this)">¿Cómo solicito una cotización?<span class="ar">+</span></button><div class="a"><p>Escríbenos por WhatsApp al +57 321 421 2435. Te asesoramos sobre el equipo y las cánulas más adecuadas para los procedimientos que realizas.</p></div></div>
+    </div>
+    <p class="cit">¹ Comparado con pruebas internas de confiabilidad simulada del PAL-650.<br>Estudio de referencia: Katz BE, Bruck MC, Coleman WP. <em>The Benefits of Powered Liposuction Versus Traditional Liposuction: A Paired Comparison Analysis.</em> Dermatol Surg. 2001.</p>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <div class="cbox">
+      <div class="k" style="font-size:11.5px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--brand);margin-bottom:10px">Hablemos</div>
+      <h2>¿Quieres PAL SYNERGY® en tu quirófano?</h2>
+      <p>Escríbenos y te asesoramos sobre el equipo y las cánulas ideales para tu práctica.</p>
+      <a class="btn btn-wa" href="https://wa.me/573214212435?text=Hola%20MicroAire%20Colombia%2C%20quiero%20cotizar%20PAL%20SYNERGY.">
+        <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2s-.7.9-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.3z"/></svg>
+        Cotizar por WhatsApp
+      </a>
+      <div class="cn"><span>WhatsApp <b>+57 321 421 2435</b></span><span>·</span><span><b>+57 305 373 5556</b></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div class="fbrand">
+        <a href="index.html" class="logo inv"><img src="https://microairecolombia.com/wp-content/uploads/2022/09/cropped-MicroAire-%C2%A92022.png" alt="MicroAire Colombia"><span class="co">Colombia</span></a>
+        <p>Distribuidor oficial de MicroAire en Colombia. Tecnología de precisión para cirugía plástica y estética.</p>
+        <div class="fsoc">
+          <a href="https://www.instagram.com/microairecolombia/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.17.4.37 1 .42 2.2.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.05 1.2-.25 1.8-.42 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.17-1 .37-2.2.42-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.05-1.8-.25-2.2-.42-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.17-.4-.37-1-.42-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.05-1.2.25-1.8.42-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.17 1-.37 2.2-.42C8.4 2.2 8.8 2.2 12 2.2zm0 5.6a4.2 4.2 0 100 8.4 4.2 4.2 0 000-8.4zm0 6.9a2.7 2.7 0 110-5.4 2.7 2.7 0 010 5.4zm5.4-7.1a1 1 0 11-2 0 1 1 0 012 0z"/></svg></a>
+          <a href="https://wa.me/573214212435" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2s-.7.9-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.3z"/></svg></a>
+        </div>
+      </div>
+      <div><h5>Productos</h5><a href="pal-synergy.html">PAL SYNERGY®</a><a href="#canulas">Cánulas PAL®</a><a href="#infiltracion">Sistema de Infiltración</a><a href="endotine.html">ENDOTINE®</a></div>
+      <div><h5>Información</h5><a href="beneficios.html">Beneficios clínicos</a><a href="videos.html">Videos</a><a href="index.html#doctores">Doctores PAL</a><a href="index.html#eventos">Eventos y congresos</a><a href="enlaces.html">Todos los enlaces</a></div>
+      <div class="fcta"><h5>Contacto directo</h5><a href="https://wa.me/573214212435" class="num">+57 321 421 2435</a><a href="https://wa.me/573053735556" class="num">+57 305 373 5556</a><a href="#contacto" style="margin-top:8px;color:#6FB8F5;font-weight:700">Escríbenos por WhatsApp →</a></div>
+    </div>
+    <div class="fb"><span>© 2026 MicroAire Colombia · Todos los derechos reservados</span><span class="lg"><span>Distribuidor oficial · MicroAire Surgical Instruments, LLC.</span><span style="opacity:.7">A Marmon | Berkshire Hathaway Company</span></span></div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/573214212435?text=Hola%20MicroAire%20Colombia%2C%20quiero%20informaci%C3%B3n%20de%20PAL%20SYNERGY." aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2s-.7.9-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.3z"/></svg>
+</a>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Product","name":"PAL SYNERGY®","brand":{"@type":"Brand","name":"MicroAire"},
+"category":"Sistema de liposucción asistida por energía",
+"description":"Sistema de liposucción asistida por energía PAL SYNERGY® de MicroAire: el movimiento reciprocante de la cánula reduce el esfuerzo del cirujano y el tiempo quirúrgico, con mayor precisión.",
+"image":"https://www.microaire.com/wp-content/uploads/2023/08/Microaire-PALs-For-Web-1090.webp",
+"offers":{"@type":"Offer","availability":"https://schema.org/InStock","priceCurrency":"COP","seller":{"@type":"Organization","name":"MicroAire Colombia","areaServed":"CO"}}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"¿Qué diferencia a PAL de la liposucción tradicional?","acceptedAnswer":{"@type":"Answer","text":"PAL utiliza el movimiento reciprocante de la cánula asistido por energía: 31% más volumen aspirado por minuto, 35% menos tiempo de procedimiento y 49% menos fatiga del cirujano frente a la técnica manual."}},
+{"@type":"Question","name":"¿La grasa recolectada sirve para injerto?","acceptedAnswer":{"@type":"Answer","text":"Sí. La calidad de los adipocitos recolectados con PAL es similar a la obtenida por liposucción manual y produce mayores rendimientos, lo que puede mejorar la retención del injerto."}},
+{"@type":"Question","name":"¿Cuál es la diferencia entre el PAL-750 y el PAL-650?","acceptedAnswer":{"@type":"Answer","text":"El PAL-750 es el mango de nueva generación: dura el doble que el PAL-650 según pruebas internas de confiabilidad simulada y se conecta al sistema PAL SYNERGY®."}},
+{"@type":"Question","name":"¿Ofrecen capacitación y soporte en Colombia?","acceptedAnswer":{"@type":"Answer","text":"Sí. Como distribuidor oficial acompañamos al cirujano y su equipo en instalación, uso y mantenimiento, con cánulas y repuestos disponibles localmente."}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Inicio","item":"https://microairecolombia.com/"},
+{"@type":"ListItem","position":2,"name":"PAL SYNERGY®","item":"https://microairecolombia.com/pal-synergy.html"}]}
+</script>
+
+<script>
+function openSide(){side.classList.add('on');scrim.classList.add('on');document.body.style.overflow='hidden';}
+function closeSide(){side.classList.remove('on');scrim.classList.remove('on');document.body.style.overflow='';}
+function acc(b){b.parentElement.classList.toggle('open');}
+function fq(b){b.parentElement.classList.toggle('open');}
+var CAT=[
+ {n:'PAL SYNERGY®',c:'Liposucción',u:'pal-synergy.html'},
+ {n:'PAL-750 · mango de nueva generación',c:'PAL SYNERGY®',u:'pal-synergy.html#modelos'},
+ {n:'PAL 650',c:'PAL SYNERGY®',u:'pal-synergy.html#modelos'},
+ {n:'PAL 5020',c:'PAL SYNERGY®',u:'pal-synergy.html#modelos'},
+ {n:'Sistema de Infiltración PAL®',c:'PAL SYNERGY®',u:'pal-synergy.html#infiltracion'},
+ {n:'Cánulas de extracción',c:'Cánulas PAL®',u:'pal-synergy.html#canulas'},
+ {n:'Cánulas de recolección',c:'Cánulas PAL®',u:'pal-synergy.html#canulas'},
+ {n:'Cánulas de alta definición (HD)',c:'Cánulas PAL®',u:'pal-synergy.html#canulas'},
+ {n:'ENDOTINE® Fijación multipunto',c:'Fijación facial',u:'endotine.html'},
+ {n:'Beneficios clínicos y estudios',c:'Información',u:'beneficios.html'}
+];
+function find(v){
+  var b=document.getElementById('res');v=(v||'').trim().toLowerCase();
+  if(!v){b.style.display='none';return;}
+  var m=CAT.filter(function(x){return (x.n+' '+x.c).toLowerCase().indexOf(v)>-1;}).slice(0,6);
+  b.innerHTML=m.length?m.map(function(x){return '<a href="'+x.u+'">'+x.n+'<span>'+x.c+'</span></a>';}).join('')
+    :'<a style="color:#5A6E80;font-weight:600">Sin resultados</a>';
+  b.style.display='block';
+}
+function hideR(){document.getElementById('res').style.display='none';}
+</script>
+</body>
+</html>

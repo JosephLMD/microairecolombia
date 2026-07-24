@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Todos los enlaces | MicroAire Colombia</title>
+<meta name="description" content="Todos los enlaces de MicroAire Colombia: WhatsApp, productos PAL SYNERGY® y ENDOTINE®, manuales, videos e Instagram. Distribuidor oficial en Colombia.">
+<link rel="canonical" href="https://microairecolombia.com/enlaces.html">
+<meta property="og:title" content="Todos los enlaces | MicroAire Colombia">
+<meta property="og:description" content="WhatsApp, productos, manuales y redes de MicroAire Colombia en un solo lugar.">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_CO">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+body{background:#0B1B2B;min-height:100vh;overflow-x:hidden}
+/* fondo vivo */
+.aura{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.aura i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:float 18s ease-in-out infinite}
+.aura i:nth-child(1){width:340px;height:340px;background:rgba(0,114,206,.55);top:-90px;left:-70px}
+.aura i:nth-child(2){width:300px;height:300px;background:rgba(111,184,245,.30);bottom:8%;right:-90px;animation-delay:-6s}
+.aura i:nth-child(3){width:260px;height:260px;background:rgba(0,114,206,.28);top:44%;left:52%;animation-delay:-11s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(22px,-26px) scale(1.08)}66%{transform:translate(-18px,20px) scale(.95)}}
+@media(prefers-reduced-motion:reduce){.aura i{animation:none}}
+
+.lk-wrap{max-width:520px;margin:0 auto;padding:34px 20px 56px;position:relative;z-index:2}
+
+/* entrada escalonada */
+.up{opacity:0;transform:translateY(14px);animation:rise .55s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.up{opacity:1;transform:none;animation:none}}
+
+/* cabecera */
+.lk-top{text-align:center;margin-bottom:22px}
+.lk-top .lg{background:#fff;border-radius:16px;padding:15px 20px;display:inline-block;margin-bottom:16px;box-shadow:0 12px 34px rgba(0,0,0,.32)}
+.lk-top .lg img{height:32px;width:auto}
+.lk-top h1{font-size:23px;font-weight:800;color:#fff;letter-spacing:-.6px;margin-bottom:7px}
+.lk-top p{color:rgba(255,255,255,.72);font-size:14.5px;max-width:390px;margin:0 auto}
+.bdg{display:inline-flex;align-items:center;gap:7px;font-size:10.5px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:#fff;background:var(--brand);padding:6px 14px;border-radius:100px;margin-top:13px}
+
+/* estado en vivo */
+.live{display:inline-flex;align-items:center;gap:8px;background:rgba(37,211,102,.14);border:1px solid rgba(37,211,102,.4);color:#7ef0a8;font-size:12px;font-weight:700;padding:6px 14px;border-radius:100px;margin-top:12px}
+.live .dot{width:7px;height:7px;border-radius:50%;background:#25D366;position:relative}
+.live .dot::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1.5px solid #25D366;animation:ping 1.9s ease-out infinite}
+@keyframes ping{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+
+/* prueba social */
+.proof{display:flex;align-items:center;justify-content:center;gap:12px;margin:22px 0 26px;padding:13px 16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px}
+.avs{display:flex}
+.avs img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #0B1B2B;margin-left:-11px;background:#16344d}
+.avs img:first-child{margin-left:0}
+.proof .pt{font-size:12.5px;color:rgba(255,255,255,.78);line-height:1.35;text-align:left}
+.proof .pt b{display:block;color:#fff;font-size:13.5px;font-weight:800}
+
+/* cifras */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:26px}
+.n1{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:13px 8px;text-align:center;transition:.18s}
+.n1:hover{background:rgba(0,114,206,.2);border-color:var(--brand);transform:translateY(-2px)}
+.n1 b{display:block;font-size:19px;font-weight:800;color:#6FB8F5;letter-spacing:-.6px}
+.n1 span{display:block;font-size:9.5px;color:rgba(255,255,255,.6);margin-top:3px;line-height:1.3;font-weight:600}
+
+.grp{margin-bottom:24px}
+.grp h2{font-size:10.5px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:#6FB8F5;margin-bottom:10px;padding-left:4px;display:flex;align-items:center;gap:9px}
+.grp h2::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.12)}
+
+.lk{display:flex;align-items:center;gap:13px;background:rgba(255,255,255,.95);border:1px solid rgba(255,255,255,.5);border-radius:14px;padding:13px 16px;margin-bottom:10px;transition:.18s cubic-bezier(.2,.7,.3,1);box-shadow:0 4px 16px rgba(0,0,0,.16);position:relative;overflow:hidden}
+.lk:hover{background:#fff;transform:translateY(-2px) scale(1.012);box-shadow:0 12px 28px rgba(0,0,0,.26)}
+.lk:active{transform:translateY(0) scale(.995)}
+.lk .i{width:44px;height:44px;border-radius:11px;background:var(--brand-l);display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.lk .i svg{width:20px;height:20px;stroke:var(--brand);fill:none;stroke-width:2}
+.lk .i img{width:100%;height:100%;object-fit:cover}
+.lk .i.wa{background:#e7fbef}.lk .i.wa svg{fill:var(--wa);stroke:none}
+.lk .i.ig{background:#fdeef6}.lk .i.ig svg{stroke:none}
+.lk .i.yt{background:#ffecec}.lk .i.yt svg{fill:#FF0000;stroke:none}
+.lk .i.li{background:#e8f1f8}.lk .i.li svg{fill:#0A66C2;stroke:none}
+
+/* marca vertical estilo F1 */
+.vmark{position:fixed;right:6px;top:50%;transform:translateY(-50%);z-index:1;pointer-events:none;opacity:.13;animation:vin 1.1s ease-out .5s backwards}
+.vmark svg{height:min(76vh,560px);width:auto;display:block}
+@keyframes vin{from{opacity:0;transform:translateY(-50%) translateX(16px)}to{opacity:.13;transform:translateY(-50%)}}
+@media(max-width:560px){.vmark{opacity:.08;right:0}.vmark svg{height:64vh}}
+@media(prefers-reduced-motion:reduce){.vmark{animation:none}}
+.lk .tx{flex:1;min-width:0}
+.lk b{display:block;font-size:14.5px;font-weight:800;color:var(--ink);letter-spacing:-.2px}
+.lk span{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
+.lk .ar{color:var(--brand);font-size:19px;font-weight:800;flex-shrink:0;transition:transform .18s}
+.lk:hover .ar{transform:translateX(3px)}
+
+/* CTA principal */
+.lk.main{background:linear-gradient(135deg,#25D366,#1fbe5b);border-color:rgba(255,255,255,.25);padding:16px}
+.lk.main b,.lk.main span,.lk.main .ar{color:#fff}
+.lk.main span{opacity:.92}
+.lk.main .i{background:rgba(255,255,255,.22)}
+.lk.main .i svg{fill:#fff;width:23px;height:23px}
+.lk.main::after{content:'';position:absolute;top:0;left:-60%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);animation:shine 4.2s ease-in-out infinite}
+@keyframes shine{0%{left:-60%}55%,100%{left:130%}}
+@media(prefers-reduced-motion:reduce){.lk.main::after{animation:none;display:none}}
+
+.lk-foot{text-align:center;margin-top:30px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14)}
+.lk-foot a{color:#6FB8F5;font-weight:700;font-size:14px}
+.lk-foot p{color:rgba(255,255,255,.42);font-size:11.5px;margin-top:10px;line-height:1.6}
+</style>
+</head>
+<body>
+<h2 class="sr">Todos los enlaces de MicroAire Colombia</h2>
+
+<div class="aura"><i></i><i></i><i></i></div>
+
+<!-- MARCA VERTICAL · estilo F1 -->
+<div class="vmark" aria-hidden="true">
+  <svg viewBox="0 0 60 620" xmlns="http://www.w3.org/2000/svg">
+    <g fill="#fff" font-family="Manrope,system-ui,sans-serif" font-weight="800" font-size="52" letter-spacing="2"
+       transform="skewY(-7)" text-anchor="middle">
+      <text x="30" y="60">M</text>
+      <text x="30" y="122">I</text>
+      <text x="30" y="184">C</text>
+      <text x="30" y="246">R</text>
+      <text x="30" y="308">O</text>
+      <text x="30" y="370">A</text>
+      <text x="30" y="432">I</text>
+      <text x="30" y="494">R</text>
+      <text x="30" y="556">E</text>
+    </g>
+    <rect x="4" y="8" width="3" height="600" fill="#fff" opacity=".5" transform="skewY(-7)"/>
+  </svg>
+</div>
+
+<div class="lk-wrap">
+
+  <div class="lk-top up" style="animation-delay:.02s">
+    <div class="lg"><img src="https://microairecolombia.com/wp-content/uploads/2022/09/cropped-MicroAire-%C2%A92022.png" alt="MicroAire Colombia"></div>
+    <h1>MicroAire Colombia</h1>
+    <p>Tecnología de precisión para cirugía plástica: PAL SYNERGY® y ENDOTINE®.</p>
+    <div><span class="bdg">◆ Distribuidor oficial</span></div>
+    <div><span class="live"><span class="dot"></span> Respondemos por WhatsApp</span></div>
+  </div>
+
+  <div class="proof up" style="animation-delay:.10s">
+    <div class="avs">
+      <img src="https://microairecolombia.com/wp-content/uploads/2022/10/DSC_9860-scaled-e1666123668154.jpg" alt="Dr. Alfredo Hoyos" loading="lazy">
+      <img src="https://microairecolombia.com/wp-content/uploads/2022/09/WhatsApp-Image-2022-09-21-at-11.06.53-AM.jpeg" alt="Dr. Juan Esteban Vargas" loading="lazy">
+      <img src="https://microairecolombia.com/wp-content/uploads/2022/10/laura-cala_.png" alt="Dra. Laura Cala" loading="lazy">
+      <img src="https://microairecolombia.com/wp-content/uploads/2022/10/hugo-768x768-1.jpg" alt="Dr. Hugo Aguilar" loading="lazy">
+    </div>
+    <div class="pt"><b>Los mejores nos prefieren</b>Cirujanos plásticos que trabajan con PAL®</div>
+  </div>
+
+  <div class="nums up" style="animation-delay:.16s">
+    <a class="n1" href="beneficios.html"><b>+31%</b><span>más volumen<br>por minuto</span></a>
+    <a class="n1" href="beneficios.html"><b>−35%</b><span>menos tiempo<br>quirúrgico</span></a>
+    <a class="n1" href="beneficios.html"><b>−49%</b><span>menos fatiga<br>del cirujano</span></a>
+  </div>
+
+  <div class="grp up" style="animation-delay:.22s">
+    <h2>Contacto directo</h2>
+    <a class="lk main" href="https://wa.me/573214212435?text=Hola%20MicroAire%20Colombia%2C%20quiero%20asesor%C3%ADa.">
+      <div class="i wa"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2s-.7.9-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.3z"/></svg></div>
+      <div class="tx"><b>Hablar con un asesor</b><span>WhatsApp · +57 321 421 2435</span></div><span class="ar">›</span>
+    </a>
+    <a class="lk" href="https://wa.me/573053735556?text=Hola%20MicroAire%20Colombia%2C%20quiero%20asesor%C3%ADa.">
+      <div class="i wa"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2s-.7.9-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.3z"/></svg></div>
+      <div class="tx"><b>Segunda línea</b><span>WhatsApp · +57 305 373 5556</span></div><span class="ar">›</span>
+    </a>
+  </div>
+
+  <div class="grp up" style="animation-delay:.28s">
+    <h2>Productos</h2>
+    <a class="lk" href="pal-synergy.html">
+      <div class="i"><img src="https://www.microaire.com/wp-content/uploads/2025/07/PAL-Consonle-and-Handpiece-1024x683.webp" alt="" loading="lazy"></div>
+      <div class="tx"><b>PAL SYNERGY®</b><span>Liposucción asistida por energía</span></div><span class="ar">›</span>
+    </a>
+    <a class="lk" href="endotine.html">
+      <div class="i"><img src="https://www.microaire.com/wp-content/uploads/2025/04/endotine-product-family.webp" alt="" loading="lazy"></div>
+      <div class="tx"><b>ENDOTINE®</b><span>Fijación multipunto absorbible</span></div><span class="ar">›</span>
+    </a>
+    <a class="lk" href="pal-synergy.html#canulas">
+      <div class="i"><img src="https://www.microaire.com/wp-content/uploads/2023/08/Microaire-PALs-For-Web-1090.webp" alt="" loading="lazy"></div>
+      <div class="tx"><b>Cánulas PAL®</b><span>Extracción · recolección · HD</span></div><span class="ar">›</span>
+    </a>
+  </div>
+
+  <div class="grp up" style="animation-delay:.34s">
+    <h2>Información</h2>
+    <a class="lk" href="beneficios.html">
+      <div class="i"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+      <div class="tx"><b>Beneficios clínicos</b><span>Las cifras y el estudio de respaldo</span></div><span class="ar">›</span>
+    </a>
+    <a class="lk" href="recursos.html">
+      <div class="i"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg></div>
+      <div class="tx"><b>Manuales y recursos</b><span>Descarga los manuales en español</span></div><span class="ar">›</span>
+    </a>
+    <a class="lk" href="videos.html">
+      <div class="i"><svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+      <div class="tx"><b>Videos</b><span>Montaje y demostraciones</span></div><span class="ar">›</span>
+    </a>
+    <a class="lk" href="index.html#doctores">
+      <div class="i"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+      <div class="tx"><b>Doctores PAL</b><span>Cirujanos que confían en MicroAire</span></div><span class="ar">›</span>
+    </a>
+  </div>
+
+  <div class="grp up" style="animation-delay:.40s">
+    <h2>Redes y sitio oficial</h2>
+    <a class="lk" href="https://www.instagram.com/microairecolombia/" target="_blank" rel="noopener">
+      <div class="i ig">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="ig" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#FEDA75"/><stop offset=".28" stop-color="#FA7E1E"/>
+              <stop offset=".56" stop-color="#D62976"/><stop offset=".8" stop-color="#962FBF"/>
+              <stop offset="1" stop-color="#4F5BD5"/>
+            </linearGradient>
+          </defs>
+          <path fill="url(#ig)" d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.17.4.37 1 .42 2.2.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.05 1.2-.25 1.8-.42 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.17-1 .37-2.2.42-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.05-1.8-.25-2.2-.42-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.17-.4-.37-1-.42-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.05-1.2.25-1.8.42-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.17 1-.37 2.2-.42C8.4 2.2 8.8 2.2 12 2.2zm0 5.6a4.2 4.2 0 100 8.4 4.2 4.2 0 000-8.4zm0 6.9a2.7 2.7 0 110-5.4 2.7 2.7 0 010 5.4zm5.4-7.1a1 1 0 11-2 0 1 1 0 012 0z"/>
+        </svg>
+      </div>
+      <div class="tx"><b>Instagram</b><span>@microairecolombia</span></div><span class="ar">›</span>
+    </a>
+    <a class="lk" href="https://www.linkedin.com/company/microaire-surgical-instruments/" target="_blank" rel="noopener">
+      <div class="i li"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.76-2.05C20.4 8.65 21 11.1 21 14.3V21h-4v-5.9c0-1.4-.02-3.2-1.95-3.2-1.96 0-2.26 1.53-2.26 3.1V21H9z"/></svg></div>
+      <div class="tx"><b>LinkedIn</b><span>MicroAire Surgical Instruments</span></div><span class="ar">›</span>
+    </a>
+    <a class="lk" href="https://www.youtube.com/user/MicroAireSurgical" target="_blank" rel="noopener">
+      <div class="i yt"><svg viewBox="0 0 24 24"><path d="M23 12s0-3.8-.5-5.6a2.9 2.9 0 00-2-2C18.7 4 12 4 12 4s-6.7 0-8.5.5a2.9 2.9 0 00-2 2C1 8.2 1 12 1 12s0 3.8.5 5.6a2.9 2.9 0 002 2C5.3 20 12 20 12 20s6.7 0 8.5-.5a2.9 2.9 0 002-2C23 15.8 23 12 23 12zM9.8 15.4V8.6l5.9 3.4z"/></svg></div>
+      <div class="tx"><b>YouTube</b><span>Canal oficial de MicroAire</span></div><span class="ar">›</span>
+    </a>
+    <a class="lk" href="https://www.microaire.com/" target="_blank" rel="noopener">
+      <div class="i"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+      <div class="tx"><b>MicroAire global</b><span>microaire.com · fabricante</span></div><span class="ar">›</span>
+    </a>
+  </div>
+
+  <div class="lk-foot up" style="animation-delay:.46s">
+    <a href="index.html">← Ir al sitio completo</a>
+    <p>© 2026 MicroAire Colombia · Distribuidor oficial<br>MicroAire Surgical Instruments · A Marmon | Berkshire Hathaway Company</p>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfilePage","name":"Todos los enlaces · MicroAire Colombia",
+"url":"https://microairecolombia.com/enlaces.html",
+"about":{"@type":"Organization","name":"MicroAire Colombia","telephone":"+57-321-421-2435",
+"sameAs":["https://www.instagram.com/microairecolombia/","https://www.youtube.com/user/MicroAireSurgical","https://www.microaire.com/"]}}
+</script>
+</body>
+</html>

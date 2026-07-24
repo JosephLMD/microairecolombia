@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENDOTINE® en Colombia | Fijación multipunto absorbible facial | MicroAire</title>
+<meta name="description" content="ENDOTINE® de MicroAire en Colombia: implantes bioabsorbibles de fijación multipunto para lifting de frente, cara media, browpexia y cuello. 6 veces la capacidad de carga de una sutura 3-0 PDS. Distribuidor oficial.">
+<link rel="canonical" href="https://microairecolombia.com/endotine.html">
+<meta property="og:title" content="ENDOTINE® en Colombia | Fijación multipunto absorbible">
+<meta property="og:description" content="Fijación distribuida y ajustable para reposicionamiento de tejidos blandos faciales.">
+<meta property="og:type" content="product"><meta property="og:locale" content="es_CO">
+<meta property="og:image" content="https://www.microaire.com/wp-content/uploads/2025/04/endotine-product-family.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.intro{display:grid;grid-template-columns:1fr;gap:30px;align-items:center}
+.intro .im{border-radius:18px;overflow:hidden;background:var(--bg2);border:1px solid var(--line)}
+.intro .im img{width:100%;object-fit:contain;padding:16px}
+.intro h2{font-size:clamp(22px,3.6vw,32px);font-weight:800;letter-spacing:-.7px;margin-bottom:14px}
+.intro p{color:var(--muted);margin-bottom:14px}
+.hl{background:var(--brand-l);border-left:4px solid var(--brand);border-radius:0 12px 12px 0;padding:16px 18px;margin-top:6px}
+.hl b{color:var(--brand);font-size:19px}
+.hl span{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+.vs{background:var(--bg2)}
+.vsg{display:grid;grid-template-columns:1fr;gap:16px;max-width:900px;margin:0 auto}
+.v1{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 24px}
+.v1.bad{border-top:4px solid #C6384A}
+.v1.good{border-top:4px solid var(--brand)}
+.v1 .t{font-size:11.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:8px}
+.v1.bad .t{color:#C6384A}.v1.good .t{color:var(--brand)}
+.v1 h3{font-size:19px;font-weight:800;margin-bottom:10px;letter-spacing:-.4px}
+.v1 p{color:var(--muted);font-size:14.5px;margin-bottom:12px}
+.v1 ul{list-style:none}
+.v1 li{font-size:14px;color:var(--muted);padding:5px 0 5px 22px;position:relative}
+.v1.bad li::before{content:'×';position:absolute;left:0;color:#C6384A;font-weight:800}
+.v1.good li::before{content:'✓';position:absolute;left:0;color:var(--brand);font-weight:800}
+.fam{display:grid;grid-template-columns:1fr;gap:16px}
+.f1{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 22px;box-shadow:var(--sh-s);transition:.18s;position:relative;overflow:hidden}
+.f1:hover{border-color:var(--brand);box-shadow:var(--sh);transform:translateY(-3px)}
+.f1 .zone{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#fff;background:var(--brand);padding:4px 11px;border-radius:100px;margin-bottom:11px}
+.f1 h3{font-size:19px;font-weight:800;margin-bottom:7px;letter-spacing:-.4px}
+.f1 p{color:var(--muted);font-size:14px;margin-bottom:14px}
+.f1 .lk{font-size:13.5px;font-weight:800;color:var(--brand)}
+.diag{max-width:640px;margin:30px auto 0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.ben{display:grid;grid-template-columns:1fr;gap:14px}
+.b2{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 20px}
+.b2 .ic{width:40px;height:40px;border-radius:11px;background:var(--brand-l);display:flex;align-items:center;justify-content:center;margin-bottom:13px}
+.b2 .ic svg{width:19px;height:19px;stroke:var(--brand);fill:none;stroke-width:2}
+.b2 h4{font-size:16.5px;font-weight:800;margin-bottom:6px}
+.b2 p{color:var(--muted);font-size:14px}
+.faq{max-width:780px;margin:0 auto}
+.fq{border:1px solid var(--line);border-radius:14px;margin-bottom:11px;overflow:hidden;background:#fff}
+.fq button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:17px 20px;background:none;border:none;font-family:inherit;font-size:15.5px;font-weight:700;color:var(--ink);text-align:left;cursor:pointer}
+.fq .ar{color:var(--brand);font-size:19px;transition:.2s;flex-shrink:0}
+.fq.open .ar{transform:rotate(45deg)}
+.fq .a{max-height:0;overflow:hidden;transition:max-height .28s ease}
+.fq.open .a{max-height:320px}
+.fq .a p{padding:0 20px 18px;color:var(--muted);font-size:14.5px}
+.cit{font-size:12px;color:var(--muted);text-align:center;margin-top:26px;line-height:1.7;max-width:780px;margin-left:auto;margin-right:auto}
+@media(min-width:760px){
+  .intro{grid-template-columns:1fr 1fr;gap:44px}
+  .vsg{grid-template-columns:1fr 1fr;gap:20px}
+  .fam{grid-template-columns:repeat(2,1fr)}
+  .ben{grid-template-columns:repeat(3,1fr)}
+}
+@media(min-width:1000px){.fam{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<h2 class="sr">ENDOTINE de MicroAire, fijación multipunto absorbible en Colombia</h2>
+
+<!-- SIDEBAR -->
+<div class="scrim" id="scrim" onclick="closeSide()"></div>
+<aside class="side" id="side">
+  <div class="sh">
+    <a href="index.html" class="logo"><img src="https://microairecolombia.com/wp-content/uploads/2022/09/cropped-MicroAire-%C2%A92022.png" alt="MicroAire"><span class="co">Colombia</span></a>
+    <button class="x" onclick="closeSide()" aria-label="Cerrar">&times;</button>
+  </div>
+  <nav class="snav">
+    <div class="acc open">
+      <button onclick="acc(this)">Productos <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></button>
+      <div class="sub">
+        <a href="pal-synergy.html"><b>PAL SYNERGY®</b></a>
+        <a href="endotine.html"><b>ENDOTINE®</b></a>
+        <a href="#que-es">— Qué es</a>
+        <a href="#familia">— Línea de productos</a>
+        <a href="#indicaciones">— Indicaciones</a>
+      </div>
+    </div>
+    <a href="beneficios.html">Beneficios clínicos</a>
+    <a href="recursos.html">Manuales y recursos</a>
+    <a href="videos.html">Videos</a>
+    <a href="index.html#doctores">Doctores PAL</a>
+    <a href="index.html#eventos">Eventos y congresos</a>
+    <a href="enlaces.html">Todos los enlaces</a>
+  </nav>
+  <div class="rev">
+    <p><b style="color:var(--ink)">¿Eres doctor PAL?</b><br>Cuéntanos tu experiencia. Tu opinión ayuda a otros cirujanos.</p>
+    <a href="https://g.page/r/REEMPLAZAR_ID/review" target="_blank" rel="noopener">Dejar mi reseña ★</a>
+  </div>
+  <div class="sfoot">
+    <a class="btn btn-wa" style="width:100%" href="https://wa.me/573214212435?text=Hola%20MicroAire%20Colombia%2C%20quiero%20informaci%C3%B3n%20de%20ENDOTINE.">
+      <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2s-.7.9-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.3z"/></svg>
+      Escríbenos
+    </a>
+  </div>
+</aside>
+
+<!-- HEADER -->
+<header>
+  <div class="wrap bar">
+    <a href="index.html" class="logo"><img src="https://microairecolombia.com/wp-content/uploads/2022/09/cropped-MicroAire-%C2%A92022.png" alt="MicroAire Colombia"><span class="co">Colombia</span></a>
+    <nav class="desk">
+      <a href="index.html">Inicio</a>
+      <a href="pal-synergy.html">PAL SYNERGY®</a>
+      <a href="endotine.html" class="on">ENDOTINE®</a>
+      <a href="beneficios.html">Beneficios</a>
+      <a href="recursos.html">Recursos</a>
+    </nav>
+    <div class="sbox">
+      <svg class="si" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+      <input type="search" id="q" placeholder="Buscar producto…" autocomplete="off" aria-label="Buscar producto" oninput="find(this.value)" onblur="setTimeout(hideR,180)">
+      <div class="res" id="res"></div>
+    </div>
+    <div class="hact">
+      <a class="btn-q" href="#contacto">Contacto</a>
+      <button class="burger" onclick="openSide()" aria-label="Menú"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="phero">
+  <div class="pbg"><img src="https://www.microaire.com/wp-content/uploads/2025/04/endotine-product-family.webp" alt="" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Inicio</a> › Productos › ENDOTINE®</div>
+    <span class="eyebrow">◆ Fijación multipunto absorbible</span>
+    <h1>ENDOTINE®</h1>
+    <p>Implantes bioabsorbibles altamente ajustables para fijación y reposicionamiento de tejidos blandos faciales. En lugar de un solo punto de anclaje, distribuyen la fuerza en múltiples puntos.</p>
+    <div class="cta">
+      <a class="btn btn-wa" href="https://wa.me/573214212435?text=Hola%20MicroAire%20Colombia%2C%20quiero%20cotizar%20ENDOTINE.">
+        <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2s-.7.9-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.3z"/></svg>
+        Cotizar por WhatsApp
+      </a>
+      <a class="btn btn-gh" href="#familia">Ver la línea</a>
+    </div>
+  </div>
+</section>
+
+<!-- QUÉ ES -->
+<section id="que-es">
+  <div class="wrap intro">
+    <div>
+      <h2>Fijación distribuida, no un solo punto</h2>
+      <p>ENDOTINE® es una plataforma bioabsorbible de fijación multipunto diseñada para dar al cirujano una fijación de tejidos blandos controlada, ajustable y distribuida.</p>
+      <p>Al repartir las fuerzas del tejido de manera uniforme, minimiza la probabilidad de falla quirúrgica y la posible lesión causada por las suturas.</p>
+      <div class="hl"><b>6× la capacidad de carga</b><span>de una sutura 3-0 PDS, con resultados que perduran años tras una sola intervención.</span></div>
+      <div class="hl" style="margin-top:12px"><b>Menos de 2 minutos</b><span>de aplicación, reduciendo el tiempo del procedimiento.</span></div>
+    </div>
+    <div class="im"><img src="https://www.microaire.com/wp-content/uploads/2025/04/endotine-product-family.webp" alt="Familia de productos ENDOTINE de MicroAire" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- SUTURA VS ENDOTINE -->
+<section class="vs">
+  <div class="wrap">
+    <div class="shead"><div class="k">La diferencia</div><h2>Sutura vs. fijación multipunto</h2></div>
+    <div class="vsg">
+      <div class="v1 bad">
+        <div class="t">Sutura convencional</div>
+        <h3>Un solo punto de fijación</h3>
+        <p>Las suturas utilizan un único punto para asegurar el tejido ajustado, lo que limita la fuerza de fijación.</p>
+        <ul>
+          <li>Irregularidades en la piel</li>
+          <li>Depresiones o <em>dimpling</em></li>
+          <li>Tracción excesiva del tejido blando</li>
+          <li>Efecto de corte o <em>cheese-wiring</em></li>
+        </ul>
+      </div>
+      <div class="v1 good">
+        <div class="t">ENDOTINE®</div>
+        <h3>Múltiples puntos de fijación</h3>
+        <p>La fijación multipunto distribuye las fuerzas del tejido de forma uniforme a lo largo de toda la zona tratada.</p>
+        <ul>
+          <li>Menor riesgo de necrosis y alopecia</li>
+          <li>Menor riesgo de ensanchamiento de cicatriz</li>
+          <li>Menor riesgo de re-descenso del tejido</li>
+          <li>Elimina el efecto <em>cheese-wire</em> y el <em>dimpling</em></li>
+        </ul>
+      </div>
+    </div>
+    <div class="diag"><img src="https://www.microaire.com/wp-content/uploads/2025/06/Endotine-Multipoint-Fixation-Vs-Suture_fullcircles.webp" alt="Comparación entre sutura de un punto y fijación multipunto ENDOTINE" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- FAMILIA -->
+<section id="familia">
+  <div class="wrap">
+    <div class="shead">
+      <div class="k">Línea de productos</div>
+      <h2>Un dispositivo para cada zona facial</h2>
+      <p>Cada modelo está diseñado para la anatomía y el vector de tracción de su zona.</p>
+    </div>
+    <div class="fam">
+      <div class="f1">
+        <span class="zone">Frente</span>
+        <h3>Endotine® y Ultratine®</h3>
+        <p>Para lifting de frente y elevación de cejas <em>(brow lift)</em>, con fijación distribuida y ajustable.</p>
+        <a class="lk" href="https://wa.me/573214212435?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Endotine%20Forehead%20%2F%20Ultratine.">Consultar →</a>
+      </div>
+      <div class="f1">
+        <span class="zone">Párpado</span>
+        <h3>Endotine® TransBleph</h3>
+        <p>Para browpexia por vía transpalpebral, integrando la elevación de la ceja en la blefaroplastia.</p>
+        <a class="lk" href="https://wa.me/573214212435?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Endotine%20TransBleph.">Consultar →</a>
+      </div>
+      <div class="f1">
+        <span class="zone">Cara media</span>
+        <h3>Endotine® Midface</h3>
+        <p>Para lifting de cara media, con reposicionamiento vertical controlado del tejido malar.</p>
+        <a class="lk" href="https://wa.me/573214212435?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Endotine%20Midface.">Consultar →</a>
+      </div>
+      <div class="f1">
+        <span class="zone">Cuello y mandíbula</span>
+        <h3>Endotine® Ribbon</h3>
+        <p>Para lifting de cuello y contorno mandibular <em>(jowl lift)</em>, con fijación en banda.</p>
+        <a class="lk" href="https://wa.me/573214212435?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Endotine%20Ribbon.">Consultar →</a>
+      </div>
+    </div>
+    <div class="diag"><img src="https://www.microaire.com/wp-content/uploads/2026/07/Endotine-face-diagram.webp" alt="Diagrama de zonas faciales tratadas con ENDOTINE" loading="lazy"></div>
+  </div>
+</section>
+
+<!-- BENEFICIOS -->
+<section class="vs" id="indicaciones">
+  <div class="wrap">
+    <div class="shead"><div class="k">Por qué elegirlo</div><h2>Control durante y después de la cirugía</h2></div>
+    <div class="ben">
+      <div class="b2">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></div>
+        <h4>Altamente ajustable</h4>
+        <p>Se ajusta con facilidad durante la cirugía, dando mayor control sobre el resultado final.</p>
+      </div>
+      <div class="b2">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h4>Rápido de aplicar</h4>
+        <p>Puede colocarse en menos de dos minutos, acortando el tiempo total del procedimiento.</p>
+      </div>
+      <div class="b2">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h4>Bioabsorbible</h4>
+        <p>El implante se absorbe con el tiempo: no deja puntos de anclaje permanentes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <div class="shead"><div class="k">Preguntas frecuentes</div><h2>Dudas comunes sobre ENDOTINE®</h2></div>
+    <div class="faq">
+      <div class="fq"><button onclick="fq(this)">¿El implante se retira después?<span class="ar">+</span></button><div class="a"><p>No. ENDOTINE® es bioabsorbible: el implante se reabsorbe con el tiempo y no requiere una segunda intervención para retirarlo, dejando el tejido reposicionado sin anclajes permanentes.</p></div></div>
+      <div class="fq"><button onclick="fq(this)">¿Qué ventaja real tiene frente a la sutura?<span class="ar">+</span></button><div class="a"><p>La sutura fija en un solo punto, lo que concentra la tensión y puede producir irregularidades, dimpling o el efecto cheese-wire. ENDOTINE® distribuye la fuerza en múltiples puntos y ofrece 6 veces la capacidad de carga de una sutura 3-0 PDS.</p></div></div>
+      <div class="fq"><button onclick="fq(this)">¿Se puede ajustar durante la cirugía?<span class="ar">+</span></button><div class="a"><p>Sí. Está diseñado para ser altamente ajustable en el intraoperatorio, lo que le da al cirujano un control preciso sobre el vector y el grado de elevación.</p></div></div>
+      <div class="fq"><button onclick="fq(this)">¿Qué modelo corresponde a cada procedimiento?<span class="ar">+</span></button><div class="a"><p>Endotine® y Ultratine® para lifting de frente y cejas; TransBleph para browpexia transpalpebral; Midface para cara media; y Ribbon para cuello y contorno mandibular.</p></div></div>
+      <div class="fq"><button onclick="fq(this)">¿Ofrecen capacitación para su uso?<span class="ar">+</span></button><div class="a"><p>Sí. MicroAire realiza entrenamientos prácticos para cirujanos, y como distribuidor oficial en Colombia coordinamos la capacitación y el acompañamiento con tu equipo quirúrgico.</p></div></div>
+    </div>
+    <p class="cit">
+      Referencias: Hönig JF. <em>Subperiosteal Endotine-Assisted Vertical Upper Midface Lift.</em> Aesthetic Surg J. 2007;27:276–288. · Chowdhury S, et al. <em>Patient and Surgeon Experience With the Endotine Forehead Device for Brow and Forehead Lift.</em> Ophthalmic Plast Reconstr Surg. Vol 23, No 5:358–362. · Pascali M. <em>An Original Application of the Endotine Ribbon Device for Brow Lift.</em> Plast Reconstr Surg. 2009;124:1652. · Capacidad de carga según USP 29-NF 24 (2006).
+    </p>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <div class="cbox">
+      <div class="k" style="font-size:11.5px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--brand);margin-bottom:10px">Hablemos</div>
+      <h2>¿Quieres incorporar ENDOTINE® a tu práctica?</h2>
+      <p>Te asesoramos sobre el modelo indicado según los procedimientos que realizas.</p>
+      <a class="btn btn-wa" href="https://wa.me/573214212435?text=Hola%20MicroAire%20Colombia%2C%20quiero%20cotizar%20ENDOTINE.">
+        <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2s-.7.9-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.3z"/></svg>
+        Cotizar por WhatsApp
+      </a>
+      <div class="cn"><span>WhatsApp <b>+57 321 421 2435</b></span><span>·</span><span><b>+57 305 373 5556</b></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div class="fbrand">
+        <a href="index.html" class="logo inv"><img src="https://microairecolombia.com/wp-content/uploads/2022/09/cropped-MicroAire-%C2%A92022.png" alt="MicroAire Colombia"><span class="co">Colombia</span></a>
+        <p>Distribuidor oficial de MicroAire en Colombia. Tecnología de precisión para cirugía plástica y estética.</p>
+        <div class="fsoc">
+          <a href="https://www.instagram.com/microairecolombia/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.17.4.37 1 .42 2.2.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.05 1.2-.25 1.8-.42 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.17-1 .37-2.2.42-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.05-1.8-.25-2.2-.42-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.17-.4-.37-1-.42-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.05-1.2.25-1.8.42-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.17 1-.37 2.2-.42C8.4 2.2 8.8 2.2 12 2.2zm0 5.6a4.2 4.2 0 100 8.4 4.2 4.2 0 000-8.4zm0 6.9a2.7 2.7 0 110-5.4 2.7 2.7 0 010 5.4zm5.4-7.1a1 1 0 11-2 0 1 1 0 012 0z"/></svg></a>
+          <a href="https://wa.me/573214212435" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2s-.7.9-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.3z"/></svg></a>
+        </div>
+      </div>
+      <div><h5>Productos</h5><a href="pal-synergy.html">PAL SYNERGY®</a><a href="pal-synergy.html#canulas">Cánulas PAL®</a><a href="endotine.html">ENDOTINE®</a><a href="#familia">Línea ENDOTINE®</a></div>
+      <div><h5>Información</h5><a href="beneficios.html">Beneficios clínicos</a><a href="recursos.html">Manuales y recursos</a><a href="videos.html">Videos</a><a href="index.html#doctores">Doctores PAL</a><a href="enlaces.html">Todos los enlaces</a></div>
+      <div class="fcta"><h5>Contacto directo</h5><a href="https://wa.me/573214212435" class="num">+57 321 421 2435</a><a href="https://wa.me/573053735556" class="num">+57 305 373 5556</a><a href="#contacto" style="margin-top:8px;color:#6FB8F5;font-weight:700">Escríbenos por WhatsApp →</a></div>
+    </div>
+    <div class="fb"><span>© 2026 MicroAire Colombia · Todos los derechos reservados</span><span class="lg"><span>Distribuidor oficial · MicroAire Surgical Instruments, LLC.</span><span style="opacity:.7">A Marmon | Berkshire Hathaway Company</span></span></div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/573214212435?text=Hola%20MicroAire%20Colombia%2C%20quiero%20informaci%C3%B3n%20de%20ENDOTINE." aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2s-.7.9-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.3z"/></svg>
+</a>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Product","name":"ENDOTINE® Multipoint Fixation",
+"brand":{"@type":"Brand","name":"MicroAire"},
+"category":"Implante bioabsorbible de fijación multipunto para cirugía facial",
+"description":"ENDOTINE® es una plataforma bioabsorbible de fijación multipunto para reposicionamiento de tejidos blandos faciales: lifting de frente, browpexia, cara media, cuello y contorno mandibular.",
+"image":"https://www.microaire.com/wp-content/uploads/2025/04/endotine-product-family.webp",
+"offers":{"@type":"Offer","availability":"https://schema.org/InStock","priceCurrency":"COP","seller":{"@type":"Organization","name":"MicroAire Colombia","areaServed":"CO"}}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"¿El implante ENDOTINE se retira después?","acceptedAnswer":{"@type":"Answer","text":"No. ENDOTINE es bioabsorbible: se reabsorbe con el tiempo y no requiere una segunda intervención para retirarlo."}},
+{"@type":"Question","name":"¿Qué ventaja tiene ENDOTINE frente a la sutura?","acceptedAnswer":{"@type":"Answer","text":"La sutura fija en un solo punto y concentra la tensión, lo que puede producir dimpling o efecto cheese-wire. ENDOTINE distribuye la fuerza en múltiples puntos y ofrece 6 veces la capacidad de carga de una sutura 3-0 PDS."}},
+{"@type":"Question","name":"¿Se puede ajustar durante la cirugía?","acceptedAnswer":{"@type":"Answer","text":"Sí, es altamente ajustable en el intraoperatorio, dando control preciso sobre el vector y el grado de elevación."}},
+{"@type":"Question","name":"¿Qué modelo corresponde a cada procedimiento?","acceptedAnswer":{"@type":"Answer","text":"Endotine y Ultratine para frente y cejas; TransBleph para browpexia transpalpebral; Midface para cara media; Ribbon para cuello y contorno mandibular."}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Inicio","item":"https://microairecolombia.com/"},
+{"@type":"ListItem","position":2,"name":"ENDOTINE®","item":"https://microairecolombia.com/endotine.html"}]}
+</script>
+
+<script>
+function openSide(){side.classList.add('on');scrim.classList.add('on');document.body.style.overflow='hidden';}
+function closeSide(){side.classList.remove('on');scrim.classList.remove('on');document.body.style.overflow='';}
+function acc(b){b.parentElement.classList.toggle('open');}
+function fq(b){b.parentElement.classList.toggle('open');}
+var CAT=[
+ {n:'ENDOTINE® Fijación multipunto',c:'Fijación facial',u:'endotine.html'},
+ {n:'Endotine® y Ultratine® · lifting de frente',c:'ENDOTINE®',u:'endotine.html#familia'},
+ {n:'Endotine® TransBleph · browpexia',c:'ENDOTINE®',u:'endotine.html#familia'},
+ {n:'Endotine® Midface · cara media',c:'ENDOTINE®',u:'endotine.html#familia'},
+ {n:'Endotine® Ribbon · cuello y mandíbula',c:'ENDOTINE®',u:'endotine.html#familia'},
+ {n:'PAL SYNERGY®',c:'Liposucción',u:'pal-synergy.html'},
+ {n:'Cánulas PAL®',c:'PAL SYNERGY®',u:'pal-synergy.html#canulas'},
+ {n:'Beneficios clínicos y estudio',c:'Información',u:'beneficios.html'},
+ {n:'Manuales y recursos',c:'Descargas',u:'recursos.html'}
+];
+function find(v){
+  var b=document.getElementById('res');v=(v||'').trim().toLowerCase();
+  if(!v){b.style.display='none';return;}
+  var m=CAT.filter(function(x){return (x.n+' '+x.c).toLowerCase().indexOf(v)>-1;}).slice(0,6);
+  b.innerHTML=m.length?m.map(function(x){return '<a href="'+x.u+'">'+x.n+'<span>'+x.c+'</span></a>';}).join('')
+    :'<a style="color:#5A6E80;font-weight:600">Sin resultados</a>';
+  b.style.display='block';
+}
+function hideR(){document.getElementById('res').style.display='none';}
+</script>
+</body>
+</html>

@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MicroAire Colombia · Distribuidor oficial · PAL SYNERGY® y ENDOTINE®</title>
+<meta name="description" content="Distribuidor oficial de MicroAire en Colombia. PAL SYNERGY® de liposucción asistida por energía y ENDOTINE® de fijación multipunto para cirujanos plásticos. Asesoría por WhatsApp.">
+<meta property="og:title" content="MicroAire Colombia · Distribuidor oficial">
+<meta property="og:description" content="PAL SYNERGY® y ENDOTINE® para cirujanos plásticos en Colombia.">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_CO">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#0072CE; --brand-d:#005AA3; --brand-l:#E8F2FC; --brand-xl:#F5FAFF;
+  --ink:#0F2233; --muted:#5A6E80; --bg:#fff; --bg2:#F5F8FB; --line:#E1E9F0;
+  --wa:#25D366;
+  --sh:0 12px 40px rgba(15,34,51,.10); --sh-s:0 3px 14px rgba(15,34,51,.07);
+  --hdr:64px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+section{padding:clamp(44px,6vw,80px) 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ── HEADER : logo izq · buscador centro · acciones der ── */
+header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;height:var(--hdr)}
+.logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.logo img{height:26px;width:auto}
+.logo .co{font-size:9.5px;font-weight:800;color:var(--muted);letter-spacing:2.2px;text-transform:uppercase;border-left:1.5px solid var(--line);padding-left:10px;line-height:1.1}
+.logo.inv img{filter:brightness(0) invert(1)}
+.logo.inv .co{color:rgba(255,255,255,.65);border-left-color:rgba(255,255,255,.25)}
+nav.desk{display:none;align-items:center;gap:4px;margin-left:10px}
+nav.desk a{font-size:14px;font-weight:700;color:var(--muted);padding:8px 12px;border-radius:8px;transition:.15s}
+nav.desk a:hover{color:var(--brand);background:var(--brand-l)}
+nav.desk a.on{color:var(--brand);background:var(--brand-l)}
+.sbox{position:relative;flex:1;max-width:420px;margin:0 auto}
+.sbox input{width:100%;padding:10px 14px 10px 38px;border:1.5px solid var(--line);border-radius:100px;font-family:inherit;font-size:14px;background:var(--bg2);color:var(--ink)}
+.sbox input:focus{outline:none;border-color:var(--brand);background:#fff;box-shadow:0 0 0 3px rgba(0,114,206,.13)}
+.sbox .si{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:var(--muted);fill:none;stroke-width:2}
+.res{position:absolute;top:48px;left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--sh);overflow:hidden;display:none;z-index:70}
+.res a{display:block;padding:11px 15px;font-size:14px;font-weight:600;border-bottom:1px solid var(--line)}
+.res a:last-child{border:none}
+.res a:hover{background:var(--brand-l);color:var(--brand)}
+.res a span{display:block;font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.8px}
+.hact{display:flex;align-items:center;gap:8px;flex-shrink:0;margin-left:auto}
+.btn-q{display:none;background:var(--brand);color:#fff;font-weight:700;font-size:13.5px;padding:10px 18px;border-radius:100px;transition:.15s}
+.btn-q:hover{background:var(--brand-d)}
+.burger{width:42px;height:42px;border:1.5px solid var(--line);border-radius:10px;background:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;cursor:pointer}
+.burger span{width:17px;height:2px;background:var(--ink);border-radius:2px}
+
+/* ── SIDEBAR desde la DERECHA ── */
+.scrim{position:fixed;inset:0;background:rgba(15,34,51,.45);opacity:0;pointer-events:none;transition:.25s;z-index:80}
+.scrim.on{opacity:1;pointer-events:auto}
+.side{position:fixed;top:0;right:0;height:100%;width:min(330px,86vw);background:#fff;z-index:90;transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);overflow-y:auto}
+.side.on{transform:none}
+.side .sh{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+.side .x{font-size:28px;color:var(--muted);cursor:pointer;line-height:1;background:none;border:none}
+.snav{padding:6px 0 20px}
+.snav>a,.acc>button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:13px 20px;font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);background:none;border:none;cursor:pointer;text-align:left;border-left:3px solid transparent}
+.snav>a:hover,.acc>button:hover{color:var(--brand);background:var(--brand-xl);border-left-color:var(--brand)}
+.acc .ic{transition:.2s;stroke:var(--muted)}
+.acc.open>button{color:var(--brand);background:var(--brand-xl);border-left-color:var(--brand)}
+.acc.open .ic{transform:rotate(90deg);stroke:var(--brand)}
+.sub{max-height:0;overflow:hidden;transition:max-height .28s ease;background:var(--bg2)}
+.acc.open .sub{max-height:340px}
+.sub a{display:block;padding:10px 20px 10px 36px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.sub a:hover{color:var(--brand)}
+.sfoot{padding:16px 20px;border-top:1px solid var(--line)}
+
+/* ── HERO con foto DE FONDO ── */
+.hero{position:relative;min-height:clamp(460px,72vh,620px);display:flex;align-items:center;overflow:hidden;background:var(--ink)}
+.hero .bgimg{position:absolute;inset:0}
+.hero .bgimg img{width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero .ov{position:absolute;inset:0;background:linear-gradient(100deg,rgba(15,34,51,.94) 0%,rgba(15,34,51,.80) 45%,rgba(15,34,51,.35) 100%)}
+.hero .in{position:relative;z-index:2;padding:56px 22px;max-width:760px}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#fff;background:var(--brand);padding:7px 14px;border-radius:100px;margin-bottom:20px}
+.hero h1{font-size:clamp(32px,6.4vw,66px);line-height:1.04;font-weight:800;letter-spacing:-1.6px;color:#fff;margin-bottom:20px}
+.hero h1 em{font-style:normal;color:#6FB8F5}
+.hero p{font-size:clamp(16px,2.6vw,21px);color:rgba(255,255,255,.85);max-width:620px;margin-bottom:30px}
+.cta{display:flex;flex-wrap:wrap;gap:11px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:15px;padding:14px 24px;border-radius:100px;transition:.16s;border:none;font-family:inherit;cursor:pointer}
+.btn-wa{background:var(--wa);color:#fff}.btn-wa:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn-wa svg{width:18px;height:18px;fill:#fff}
+.btn-gh{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.35);backdrop-filter:blur(4px)}
+.btn-gh:hover{background:rgba(255,255,255,.2)}
+.hero .berk{position:relative;z-index:2;font-size:11.5px;color:rgba(255,255,255,.5);margin-top:22px;letter-spacing:.4px}
+
+/* ── STATS ── */
+.stats{background:var(--brand);color:#fff;padding:clamp(30px,4vw,44px) 0}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.stat .n{font-size:clamp(26px,5.5vw,44px);font-weight:800;line-height:1;letter-spacing:-1px}
+.stat .t{font-size:clamp(11px,1.6vw,13.5px);color:rgba(255,255,255,.85);margin-top:7px;line-height:1.35}
+.stats .more{text-align:center;margin-top:20px}
+.stats .more a{font-size:13.5px;font-weight:700;color:#fff;border-bottom:1.5px solid rgba(255,255,255,.5);padding-bottom:2px}
+
+/* ── HEADINGS ── */
+.shead{max-width:620px;margin:0 auto clamp(28px,4vw,44px);text-align:center}
+.shead .k{font-size:11.5px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--brand);margin-bottom:10px}
+.shead h2{font-size:clamp(23px,4vw,36px);font-weight:800;letter-spacing:-.8px;line-height:1.15}
+.shead p{color:var(--muted);margin-top:12px;font-size:16px}
+
+/* ── PRODUCTOS ── */
+.prods{display:grid;grid-template-columns:1fr;gap:20px}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--sh-s);transition:.18s;display:flex;flex-direction:column}
+.pcard:hover{transform:translateY(-4px);box-shadow:var(--sh);border-color:var(--brand)}
+.pcard .pimg{aspect-ratio:16/10;background:var(--bg2);overflow:hidden}
+.pcard .pimg img{width:100%;height:100%;object-fit:contain;padding:14px}
+.pcard .pb{padding:22px 22px 24px}
+.pcard .tag{font-size:11px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:var(--brand)}
+.pcard h3{font-size:22px;font-weight:800;margin:7px 0 9px;letter-spacing:-.5px}
+.pcard p{color:var(--muted);font-size:14.5px;margin-bottom:16px}
+.pcard .pl{font-weight:800;color:var(--brand);font-size:14px}
+
+/* ── VENTAJAS ── */
+.why{background:var(--bg2)}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 18px}
+.feat .fi{width:38px;height:38px;border-radius:10px;background:var(--brand-l);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.feat .fi svg{width:19px;height:19px;stroke:var(--brand);fill:none;stroke-width:2}
+.feat h4{font-size:15.5px;font-weight:800;margin-bottom:5px}
+.feat p{color:var(--muted);font-size:13.5px}
+
+/* ── TESTIMONIOS: carrusel en móvil ── */
+.tests{display:grid;grid-template-columns:1fr;gap:14px}
+.test{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 20px;border-top:3px solid var(--brand)}
+.test .q{font-size:15px;line-height:1.6;margin-bottom:16px}
+.test .w{display:flex;align-items:center;gap:11px}
+.test .av{width:44px;height:44px;border-radius:50%;overflow:hidden;flex-shrink:0;background:var(--brand-l);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--brand);font-size:15px}
+.test .av img{width:100%;height:100%;object-fit:cover}
+.test .w b{font-weight:800;font-size:14px;display:block;line-height:1.25}
+.test .w span{display:block;color:var(--muted);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:1px}
+.rev{background:var(--brand-l);border:1px dashed var(--brand);border-radius:12px;padding:14px 16px;margin:18px 20px 0;text-align:center}
+.rev p{font-size:12.5px;color:var(--muted);margin-bottom:9px;line-height:1.45}
+.rev a{display:block;background:var(--brand);color:#fff;font-weight:800;font-size:13.5px;padding:10px;border-radius:100px}
+
+/* ── DOCTORES: 2 filas de 4 ── */
+.docs{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.doc{text-align:center}
+.doc .ph{aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--bg2);margin-bottom:9px;box-shadow:var(--sh-s);transition:.18s}
+.doc:hover .ph{box-shadow:var(--sh);transform:translateY(-3px)}
+.doc .ph img{width:100%;height:100%;object-fit:cover}
+.doc h4{font-size:14px;font-weight:800;line-height:1.25}
+.doc .ig{font-size:12px;color:var(--brand);font-weight:700}
+.doc.hide{display:none}
+.mtoggle{text-align:center;margin-top:20px}
+.mtoggle button{background:#fff;border:1.5px solid var(--line);color:var(--brand);font-weight:800;font-size:14px;padding:11px 24px;border-radius:100px;cursor:pointer;font-family:inherit}
+.mtoggle button:hover{border-color:var(--brand);background:var(--brand-l)}
+
+/* ── EVENTOS: scroll horizontal en móvil ── */
+.events{background:var(--ink);color:#fff}
+.events .shead h2{color:#fff}.events .shead p{color:rgba(255,255,255,.6)}
+/* móvil: swipe · desktop: mosaico editorial */
+.emos{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+.emos::-webkit-scrollbar{height:5px}
+.emos::-webkit-scrollbar-thumb{background:rgba(255,255,255,.25);border-radius:3px}
+.ev{position:relative;flex:0 0 78%;aspect-ratio:4/3;border-radius:12px;overflow:hidden;scroll-snap-align:center;cursor:pointer;background:#1b3247}
+.ev img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+.ev:hover img{transform:scale(1.07)}
+.ev .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(to top,rgba(9,22,34,.92),transparent);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.2px;transform:translateY(4px);opacity:.92;transition:.25s}
+.ev:hover .cap{transform:none;opacity:1}
+.ev .cap i{display:block;font-style:normal;font-weight:600;font-size:11px;color:#8FC7F7;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px}
+.ev .zoom{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.8);transition:.22s}
+.ev:hover .zoom{opacity:1;transform:none}
+.ev .zoom svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2.4}
+.ev .plus{position:absolute;inset:0;background:rgba(9,22,34,.72);display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:800;letter-spacing:-.5px;backdrop-filter:blur(2px);transition:.2s}
+.ev .plus:hover{background:rgba(0,114,206,.75)}
+.ecta{text-align:center;margin-top:24px}
+.ecta a{font-size:14px;font-weight:800;color:#6FB8F5;border-bottom:1.5px solid rgba(111,184,245,.45);padding-bottom:2px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(7,17,26,.96);display:none;align-items:center;justify-content:center;padding:20px}
+.lb.on{display:flex}
+.lb img{max-width:min(94vw,1100px);max-height:78vh;border-radius:12px;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.lb .lcap{position:absolute;bottom:26px;left:0;right:0;text-align:center;color:rgba(255,255,255,.85);font-size:14px;font-weight:600;padding:0 20px}
+.lb .lcap b{color:#6FB8F5;display:block;font-size:11.5px;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:5px}
+.lb .lx{position:absolute;top:18px;right:20px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.12);border:none;color:#fff;font-size:24px;cursor:pointer;line-height:1}
+.lb .lx:hover{background:rgba(255,255,255,.24)}
+.lb .lnav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.12);border:none;color:#fff;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb .lnav:hover{background:var(--brand)}
+.lb .lp{left:16px}.lb .ln{right:16px}
+.lb .lct{position:absolute;top:24px;left:24px;color:rgba(255,255,255,.6);font-size:13px;font-weight:700;letter-spacing:1px}
+
+/* ── CONTACTO ── */
+.contact{background:linear-gradient(165deg,var(--brand-l),#fff)}
+.cbox{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(28px,5vw,50px);text-align:center;box-shadow:var(--sh);max-width:720px;margin:0 auto}
+.cbox h2{font-size:clamp(22px,3.6vw,32px);font-weight:800;letter-spacing:-.6px;margin-bottom:12px}
+.cbox p{color:var(--muted);margin-bottom:22px}
+.cn{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px;font-size:14px;color:var(--muted)}
+.cn b{color:var(--ink)}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);color:#fff;padding:44px 0 26px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:28px 20px;margin-bottom:30px}
+.fbrand{grid-column:1/-1;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.12)}
+.fbrand p{color:rgba(255,255,255,.6);font-size:14px;max-width:300px;margin-top:12px}
+.fsoc{display:flex;gap:9px;margin-top:16px}
+.fsoc a{width:36px;height:36px;border-radius:9px;background:rgba(255,255,255,.09);display:flex;align-items:center;justify-content:center;padding:0;transition:.15s}
+.fsoc a:hover{background:var(--brand)}
+.fsoc svg{width:17px;height:17px;fill:#fff}
+footer h5{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:#6FB8F5;margin-bottom:13px;font-weight:800}
+footer a{display:block;color:rgba(255,255,255,.7);font-size:14px;padding:5px 0;transition:.15s}
+footer a:hover{color:#fff;transform:translateX(2px)}
+.fcta{grid-column:1/-1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:20px}
+.fcta h5{margin-bottom:8px}
+.fcta .num{font-size:19px;font-weight:800;color:#fff;letter-spacing:-.4px;display:block;padding:2px 0}
+.fb{border-top:1px solid rgba(255,255,255,.12);padding-top:20px;font-size:12.5px;color:rgba(255,255,255,.5);display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;align-items:center}
+.fb .lg{display:flex;gap:16px;flex-wrap:wrap}
+
+/* ── FAB ── */
+.fab{position:fixed;bottom:18px;right:18px;z-index:50;width:56px;height:56px;border-radius:50%;background:var(--wa);box-shadow:0 8px 24px rgba(37,211,102,.45);display:flex;align-items:center;justify-content:center}
+.fab svg{width:29px;height:29px;fill:#fff}
+
+@media(min-width:640px){
+  .prods{grid-template-columns:1fr 1fr}
+  .tests{grid-template-columns:repeat(3,1fr)}
+  .feats{grid-template-columns:repeat(4,1fr)}
+  .docs{grid-template-columns:repeat(4,1fr);gap:18px}
+  .doc.hide{display:block}
+  .mtoggle{display:none}
+  .emos{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(120px,13vw,158px);gap:12px;overflow:visible;padding-bottom:0}
+  .ev{flex:none;aspect-ratio:auto;grid-column:span 1;grid-row:span 1}
+  .ev.big{grid-column:span 2;grid-row:span 2}
+  .ev.big .cap{font-size:15px;padding:34px 18px 16px}
+  .fg{grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:30px}
+  .fbrand{grid-column:auto;padding-bottom:0;border-bottom:none}
+  .fcta{grid-column:auto;background:none;border:none;padding:0}
+}
+@media(min-width:900px){
+  nav.desk{display:flex}
+  .btn-q{display:inline-flex}
+  .burger{display:none}
+}
+</style>
+</head>
+<body>
+<h2 class="sr">MicroAire Colombia, distribuidor oficial de PAL SYNERGY y ENDOTINE</h2>
+
+<!-- SIDEBAR (derecha) -->
+<div class="scrim" id="scrim" onclick="closeSide()"></div>
+<aside class="side" id="side">
+  <div class="sh">
+    <a href="index.html" class="logo"><img src="https://microairecolombia.com/wp-content/uploads/2022/09/cropped-MicroAire-%C2%A92022.png" alt="MicroAire"><span class="co">Colombia</span></a>
+    <button class="x" onclick="closeSide()" aria-label="Cerrar">&times;</button>
+  </div>
+  <nav class="snav">
+    <div class="acc">
+      <button onclick="acc(this)">Productos <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></button>
+      <div class="sub">
+        <a href="pal-synergy.html"><b>PAL SYNERGY®</b></a>
+        <a href="pal-synergy.html#modelos">— PAL-750 · 650 · 5020</a>
+        <a href="pal-synergy.html#canulas">— Cánulas PAL®</a>
+        <a href="pal-synergy.html#infiltracion">— Sistema de Infiltración</a>
+        <a href="endotine.html"><b>ENDOTINE®</b></a>
+        <a href="endotine.html#indicaciones">— Indicaciones</a>
+      </div>
+    </div>
+    <a href="beneficios.html">Beneficios clínicos</a>
+    <a href="videos.html">Videos</a>
+    <a href="index.html#doctores">Doctores PAL</a>
+    <a href="index.html#eventos">Eventos y congresos</a>
+    <a href="enlaces.html">Todos los enlaces</a>
+  </nav>
+  <div class="rev">
+    <p><b style="color:var(--ink)">¿Eres doctor PAL?</b><br>Cuéntanos tu experiencia. Tu opinión ayuda a otros cirujanos.</p>
+    <a href="https://g.page/r/REEMPLAZAR_ID/review" target="_blank" rel="noopener">Dejar mi reseña ★</a>
+  </div>
+  <div class="sfoot">
+    <a class="btn btn-wa" style="width:100%" href="https://wa.me/573214212435?text=Hola%20MicroAire%20Colombia%2C%20quiero%20asesor%C3%ADa.">
+      <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2s-.7.9-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.3z"/></svg>
+      Escríbenos
+    </a>
+  </div>
+</aside>
+
+<!-- HEADER -->
+<header>
+  <div class="wrap bar">
+    <a href="index.html" class="logo"><img src="https://microairecolombia.com/wp-content/uploads/2022/09/cropped-MicroAire-%C2%A92022.png" alt="MicroAire Colombia"><span class="co">Colombia</span></a>
+    <nav class="desk">
+      <a href="index.html" class="on">Inicio</a>
+      <a href="pal-synergy.html">PAL SYNERGY®</a>
+      <a href="endotine.html">ENDOTINE®</a>
+      <a href="beneficios.html">Beneficios</a>
+      <a href="videos.html">Videos</a>
+    </nav>
+    <div class="sbox">
+      <svg class="si" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+      <input type="search" id="q" placeholder="Buscar producto…" autocomplete="off" aria-label="Buscar producto"
+             oninput="find(this.value)" onblur="setTimeout(hideR,180)">
+      <div class="res" id="res"></div>
+    </div>
+    <div class="hact">
+      <a class="btn-q" href="#contacto">Contacto</a>
+      <button class="burger" onclick="openSide()" aria-label="Menú"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="bgimg"><img src="https://www.microaire.com/wp-content/uploads/2023/08/Microaire-PALs-For-Web-1090.webp" alt="Sistema PAL de MicroAire" fetchpriority="high"></div>
+  <div class="ov"></div>
+  <div class="wrap in">
+    <span class="eyebrow">◆ Distribuidor oficial en Colombia</span>
+    <h1>Mejores resultados<br>para el cirujano.<br><em>Más seguridad para el paciente.</em></h1>
+    <p>Tecnología MicroAire para cirugía plástica: <b>PAL SYNERGY®</b> de liposucción asistida por energía y <b>ENDOTINE®</b> de fijación multipunto. Respaldo global, asesoría local.</p>
+    <div class="cta">
+      <a class="btn btn-wa" href="https://wa.me/573214212435?text=Hola%20MicroAire%20Colombia%2C%20quiero%20asesor%C3%ADa%20sobre%20sus%20equipos.">
+        <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2s-.7.9-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.3z"/></svg>
+        Solicitar asesoría
+      </a>
+      <a class="btn btn-gh" href="#productos">Ver productos</a>
+    </div>
+    <div class="berk">MicroAire Surgical Instruments · A Marmon | Berkshire Hathaway Company</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap">
+    <div class="sgrid">
+      <div class="stat"><div class="n">+31%</div><div class="t">más volumen por minuto</div></div>
+      <div class="stat"><div class="n">−35%</div><div class="t">menos tiempo quirúrgico</div></div>
+      <div class="stat"><div class="n">−49%</div><div class="t">menos fatiga del cirujano</div></div>
+    </div>
+    <div class="more"><a href="beneficios.html">Ver el estudio y los beneficios clínicos →</a></div>
+  </div>
+</section>
+
+<!-- PRODUCTOS -->
+<section id="productos">
+  <div class="wrap">
+    <div class="shead">
+      <div class="k">Nuestros productos</div>
+      <h2>Dos tecnologías. Un mismo estándar.</h2>
+    </div>
+    <div class="prods">
+      <a class="pcard" href="pal-synergy.html">
+        <div class="pimg"><img src="https://www.microaire.com/wp-content/uploads/2023/08/Microaire-PALs-For-Web-1090.webp" alt="PAL SYNERGY" loading="lazy"></div>
+        <div class="pb">
+          <div class="tag">Liposucción asistida por energía</div>
+          <h3>PAL SYNERGY®</h3>
+          <p>El movimiento reciprocante de las cánulas reduce el esfuerzo y el tiempo en quirófano, con mayor control y precisión. Incluye el nuevo mango PAL-750 y el Sistema de Infiltración PAL®.</p>
+          <span class="pl">Ver PAL SYNERGY® →</span>
+        </div>
+      </a>
+      <a class="pcard" href="endotine.html">
+        <div class="pimg"><img src="https://www.microaire.com/wp-content/uploads/2025/04/endotine-product-family.webp" alt="Familia de productos ENDOTINE" loading="lazy"></div>
+        <div class="pb">
+          <div class="tag">Fijación multipunto absorbible</div>
+          <h3>ENDOTINE®</h3>
+          <p>Distribuye las fuerzas del tejido de forma uniforme, minimizando el riesgo de falla quirúrgica y la lesión que pueden causar las suturas. Para lifting de frente, cara media y cuello.</p>
+          <span class="pl">Ver ENDOTINE® →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- VENTAJAS -->
+<section class="why">
+  <div class="wrap">
+    <div class="shead"><div class="k">Por qué nosotros</div><h2>El respaldo global, la cercanía local.</h2></div>
+    <div class="feats">
+      <div class="feat"><div class="fi"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h4>Producto original</h4><p>Distribuidor oficial, con garantía de fábrica.</p></div>
+      <div class="feat"><div class="fi"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></div><h4>Capacitación</h4><p>Acompañamiento al cirujano y a su equipo.</p></div>
+      <div class="feat"><div class="fi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h4>Entrega ágil</h4><p>Equipos, cánulas y repuestos con logística local.</p></div>
+      <div class="feat"><div class="fi"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div><h4>Asesoría directa</h4><p>Un contacto real por WhatsApp, no un formulario.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section>
+  <div class="wrap">
+    <div class="shead"><div class="k">Lo que dicen los doctores</div><h2>Confianza construida en quirófano.</h2></div>
+    <div class="tests">
+      <div class="test">
+        <div class="q">“Es espectacular lo bien que se sienten los pacientes y cuán superiores son los resultados frente a la liposucción tradicional.”</div>
+        <div class="w"><div class="av">GS</div><div><b>Dr. Gerhard Sattler</b><span>MD</span></div></div>
+      </div>
+      <div class="test">
+        <div class="q">“Una herramienta esencial en cirugía de contorno corporal: mayor seguridad para paciente y cirujano, con resultados más precisos.”</div>
+        <div class="w"><div class="av"><img src="https://microairecolombia.com/wp-content/uploads/2022/09/WhatsApp-Image-2022-09-21-at-11.06.53-AM.jpeg" alt="Dr. Juan Esteban Vargas" loading="lazy"></div><div><b>Dr. Juan E. Vargas</b><span>Medellín</span></div></div>
+      </div>
+      <div class="test">
+        <div class="q">“MicroAire es la tecnología segura al servicio del cirujano plástico para el beneficio de nuestros pacientes.”</div>
+        <div class="w"><div class="av">JE</div><div><b>Dr. José Eduardo</b><span>MD</span></div></div>
+      </div>
+    </div>
+    <div class="mtoggle" style="display:block">
+      <a class="btn" style="background:#fff;border:1.5px solid var(--line);color:var(--brand)" href="https://g.page/r/REEMPLAZAR_ID/review" target="_blank" rel="noopener">★ Deja tu reseña como doctor PAL</a>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTORES -->
+<section class="why" id="doctores">
+  <div class="wrap">
+    <div class="shead"><div class="k">Doctores PAL</div><h2>Los mejores nos prefieren.</h2></div>
+    <div class="docs" id="docs">
+      <a class="doc" href="https://www.instagram.com/alfredohoyosmd" target="_blank" rel="noopener"><div class="ph"><img src="https://microairecolombia.com/wp-content/uploads/2022/10/DSC_9860-scaled-e1666123668154.jpg" alt="Alfredo Hoyos" loading="lazy"></div><h4>Alfredo Hoyos</h4><div class="ig">@alfredohoyosmd</div></a>
+      <a class="doc" href="https://www.instagram.com/drjuanestebanvargas" target="_blank" rel="noopener"><div class="ph"><img src="https://microairecolombia.com/wp-content/uploads/2022/09/WhatsApp-Image-2022-09-21-at-11.06.53-AM.jpeg" alt="Juan Esteban Vargas" loading="lazy"></div><h4>Juan E. Vargas</h4><div class="ig">@drjuanestebanvargas</div></a>
+      <a class="doc" href="https://www.instagram.com/drlauracala" target="_blank" rel="noopener"><div class="ph"><img src="https://microairecolombia.com/wp-content/uploads/2022/10/laura-cala_.png" alt="Laura Cala" loading="lazy"></div><h4>Laura Cala</h4><div class="ig">@drlauracala</div></a>
+      <a class="doc" href="https://www.instagram.com/docrafaelperez" target="_blank" rel="noopener"><div class="ph"><img src="https://microairecolombia.com/wp-content/uploads/2022/10/LWJCVTAG6ZASNIIKIEVV2SILD4-e1666123561248.jpg" alt="Rafael Pérez" loading="lazy"></div><h4>Rafael Pérez</h4><div class="ig">@docrafaelperez</div></a>
+      <a class="doc hide" href="https://www.instagram.com/drhugoaguilarvilla" target="_blank" rel="noopener"><div class="ph"><img src="https://microairecolombia.com/wp-content/uploads/2022/10/hugo-768x768-1.jpg" alt="Hugo Aguilar Villa" loading="lazy"></div><h4>Hugo Aguilar</h4><div class="ig">@drhugoaguilarvilla</div></a>
+      <a class="doc hide" href="https://www.instagram.com/dr.luisfernandoreyes_surgery" target="_blank" rel="noopener"><div class="ph"><img src="https://microairecolombia.com/wp-content/uploads/2022/10/5fff1490c5a02934aa2622615f9ef5e0.jpg" alt="Luis Fernando Reyes" loading="lazy"></div><h4>L. F. Reyes</h4><div class="ig">@dr.luisfernandoreyes</div></a>
+      <a class="doc hide" href="https://www.instagram.com/dra.nicolecheverry_surgery" target="_blank" rel="noopener"><div class="ph"><img src="https://microairecolombia.com/wp-content/uploads/2022/10/b7604fed0fedef59a0ab36d769496e41.jpg" alt="Nicol Echeverry" loading="lazy"></div><h4>Nicol Echeverry</h4><div class="ig">@dra.nicolecheverry</div></a>
+      <a class="doc hide" href="https://www.instagram.com/drortegaofficial" target="_blank" rel="noopener"><div class="ph"><img src="https://microairecolombia.com/wp-content/uploads/2022/10/ccaa217f280f39dd51ea7f3ae1f5b6d0.jpg" alt="Fernando Ortega" loading="lazy"></div><h4>Fernando Ortega</h4><div class="ig">@drortegaofficial</div></a>
+    </div>
+    <div class="mtoggle"><button onclick="moreDocs(this)">Ver los 8 doctores</button></div>
+  </div>
+</section>
+
+<!-- EVENTOS -->
+<section class="events" id="eventos">
+  <div class="wrap">
+    <div class="shead"><div class="k" style="color:#6FB8F5">Eventos y congresos</div><h2>Presentes donde está la cirugía plástica.</h2></div>
+    <div class="emos" id="emos"></div>
+    <div class="ecta"><a href="congresos.html">Ver todos los congresos →</a></div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb" onclick="if(event.target===this)closeLb()">
+  <div class="lct" id="lct"></div>
+  <button class="lx" onclick="closeLb()" aria-label="Cerrar">&times;</button>
+  <button class="lnav lp" onclick="navLb(-1)" aria-label="Anterior">‹</button>
+  <img id="lbimg" src="" alt="">
+  <button class="lnav ln" onclick="navLb(1)" aria-label="Siguiente">›</button>
+  <div class="lcap" id="lcap"></div>
+</div>
+
+<!-- CONTACTO -->
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <div class="cbox">
+      <div class="k" style="font-size:11.5px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--brand);margin-bottom:10px">Hablemos</div>
+      <h2>¿Listo para elevar tus procedimientos?</h2>
+      <p>Escríbenos por WhatsApp y te asesoramos sobre el equipo ideal para tu práctica.</p>
+      <a class="btn btn-wa" href="https://wa.me/573214212435?text=Hola%20MicroAire%20Colombia%2C%20quiero%20asesor%C3%ADa%20sobre%20sus%20equipos.">
+        <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2s-.7.9-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.3z"/></svg>
+        Escribir por WhatsApp
+      </a>
+      <div class="cn"><span>WhatsApp <b>+57 321 421 2435</b></span><span>·</span><span><b>+57 305 373 5556</b></span><span>·</span><a href="https://www.instagram.com/microairecolombia/" target="_blank" rel="noopener" style="color:var(--brand);font-weight:800">@microairecolombia</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div class="fbrand">
+        <a href="index.html" class="logo inv"><img src="https://microairecolombia.com/wp-content/uploads/2022/09/cropped-MicroAire-%C2%A92022.png" alt="MicroAire Colombia"><span class="co">Colombia</span></a>
+        <p>Distribuidor oficial de MicroAire en Colombia. Tecnología de precisión para cirugía plástica y estética.</p>
+        <div class="fsoc">
+          <a href="https://www.instagram.com/microairecolombia/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.17.4.37 1 .42 2.2.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.05 1.2-.25 1.8-.42 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.17-1 .37-2.2.42-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.05-1.8-.25-2.2-.42-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.17-.4-.37-1-.42-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.05-1.2.25-1.8.42-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.17 1-.37 2.2-.42C8.4 2.2 8.8 2.2 12 2.2zm0 5.6a4.2 4.2 0 100 8.4 4.2 4.2 0 000-8.4zm0 6.9a2.7 2.7 0 110-5.4 2.7 2.7 0 010 5.4zm5.4-7.1a1 1 0 11-2 0 1 1 0 012 0z"/></svg></a>
+          <a href="https://wa.me/573214212435" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2s-.7.9-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.3z"/></svg></a>
+        </div>
+      </div>
+
+      <div>
+        <h5>Productos</h5>
+        <a href="pal-synergy.html">PAL SYNERGY®</a>
+        <a href="pal-synergy.html#canulas">Cánulas PAL®</a>
+        <a href="pal-synergy.html#infiltracion">Sistema de Infiltración</a>
+        <a href="endotine.html">ENDOTINE®</a>
+      </div>
+
+      <div>
+        <h5>Información</h5>
+        <a href="beneficios.html">Beneficios clínicos</a>
+        <a href="videos.html">Videos</a>
+        <a href="index.html#doctores">Doctores PAL</a>
+        <a href="index.html#eventos">Eventos y congresos</a>
+        <a href="enlaces.html">Todos los enlaces</a>
+      </div>
+
+      <div class="fcta">
+        <h5>Contacto directo</h5>
+        <a href="https://wa.me/573214212435" class="num">+57 321 421 2435</a>
+        <a href="https://wa.me/573053735556" class="num">+57 305 373 5556</a>
+        <a href="#contacto" style="margin-top:8px;color:#6FB8F5;font-weight:700">Escríbenos por WhatsApp →</a>
+      </div>
+    </div>
+
+    <div class="fb">
+      <span>© 2026 MicroAire Colombia · Todos los derechos reservados</span>
+      <span class="lg">
+        <span>Distribuidor oficial · MicroAire Surgical Instruments, LLC.</span>
+        <span style="opacity:.7">A Marmon | Berkshire Hathaway Company</span>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/573214212435?text=Hola%20MicroAire%20Colombia%2C%20quiero%20asesor%C3%ADa." aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2s-.7.9-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.3z"/></svg>
+</a>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MedicalBusiness","name":"MicroAire Colombia",
+"description":"Distribuidor oficial de MicroAire en Colombia: tecnología PAL SYNERGY® de liposucción asistida por energía y ENDOTINE® de fijación multipunto para cirugía plástica.",
+"url":"https://microairecolombia.com/","image":"https://microairecolombia.com/wp-content/uploads/2022/09/cropped-MicroAire-%C2%A92022.png",
+"telephone":"+57-321-421-2435","priceRange":"$$$",
+"address":{"@type":"PostalAddress","addressCountry":"CO","addressLocality":"Bogotá"},
+"areaServed":{"@type":"Country","name":"Colombia"},
+"sameAs":["https://www.instagram.com/microairecolombia/","https://www.microaire.com/"],
+"makesOffer":[
+{"@type":"Offer","itemOffered":{"@type":"Product","name":"PAL SYNERGY®","brand":"MicroAire"}},
+{"@type":"Offer","itemOffered":{"@type":"Product","name":"ENDOTINE® Multipoint Fixation","brand":"MicroAire"}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"MicroAire Colombia","url":"https://microairecolombia.com/","inLanguage":"es-CO"}
+</script>
+
+<script>
+function openSide(){side.classList.add('on');scrim.classList.add('on');document.body.style.overflow='hidden';}
+function closeSide(){side.classList.remove('on');scrim.classList.remove('on');document.body.style.overflow='';}
+function acc(b){b.parentElement.classList.toggle('open');}
+function moreDocs(b){document.querySelectorAll('.doc.hide').forEach(function(d){d.classList.remove('hide');});b.parentElement.style.display='none';}
+var CAT=[
+ {n:'PAL SYNERGY®',c:'Liposucción',u:'pal-synergy.html'},
+ {n:'PAL-750 · mango de nueva generación',c:'PAL SYNERGY®',u:'pal-synergy.html#modelos'},
+ {n:'PAL 650',c:'PAL SYNERGY®',u:'pal-synergy.html#modelos'},
+ {n:'PAL 5020',c:'PAL SYNERGY®',u:'pal-synergy.html#modelos'},
+ {n:'Sistema de Infiltración PAL®',c:'PAL SYNERGY®',u:'pal-synergy.html#infiltracion'},
+ {n:'Cánulas de extracción',c:'Cánulas PAL®',u:'pal-synergy.html#canulas'},
+ {n:'Cánulas de recolección',c:'Cánulas PAL®',u:'pal-synergy.html#canulas'},
+ {n:'Cánulas de alta definición (HD)',c:'Cánulas PAL®',u:'pal-synergy.html#canulas'},
+ {n:'ENDOTINE® Fijación multipunto',c:'Fijación facial',u:'endotine.html'},
+ {n:'ENDOTINE® para lifting de frente y cara media',c:'ENDOTINE®',u:'endotine.html#indicaciones'},
+ {n:'Beneficios clínicos y estudios',c:'Información',u:'beneficios.html'}
+];
+function find(v){
+  var b=document.getElementById('res');v=(v||'').trim().toLowerCase();
+  if(!v){b.style.display='none';return;}
+  var m=CAT.filter(function(x){return (x.n+' '+x.c).toLowerCase().indexOf(v)>-1;}).slice(0,6);
+  b.innerHTML=m.length?m.map(function(x){return '<a href="'+x.u+'">'+x.n+'<span>'+x.c+'</span></a>';}).join('')
+    :'<a style="color:#5A6E80;font-weight:600">Sin resultados</a>';
+  b.style.display='block';
+}
+function hideR(){document.getElementById('res').style.display='none';}
+
+/* ── EVENTOS: mosaico + lightbox ── */
+var U='https://microairecolombia.com/wp-content/uploads/';
+var GAL=[
+ {s:U+'2023/07/IMG-1141-1-scaled.jpg',       k:'Congreso',  t:'MicroAire Colombia en congreso de cirugía plástica'},
+ {s:U+'2022/09/WhatsApp-Image-2022-09-21-at-10.53.25-AM.jpeg', k:'Stand', t:'Equipo MicroAire Colombia'},
+ {s:U+'2022/09/WhatsApp-Image-2022-09-21-at-10.53.26-AM.jpeg', k:'Evento', t:'Demostración del sistema PAL'},
+ {s:U+'2022/09/WhatsApp-Image-2022-09-21-at-10.53.27-AM.jpeg', k:'Evento', t:'Cirujanos en el stand de MicroAire'},
+ {s:U+'2022/09/WhatsApp-Image-2022-09-02-at-10.57.26-AM.jpeg', k:'Congreso', t:'Presentación de producto'},
+ {s:U+'2022/09/WhatsApp-Image-2022-09-02-at-11.00.33-AM.jpeg', k:'Congreso', t:'Encuentro con especialistas'},
+ {s:U+'2022/09/WhatsApp-Image-2022-09-21-at-10.53.26-AM-1.jpeg', k:'Stand', t:'MicroAire Colombia'}
+];
+var SHOW=5;
+(function(){
+  var w=document.getElementById('emos');if(!w)return;
+  var h='';
+  for(var i=0;i<SHOW;i++){
+    var g=GAL[i], last=(i===SHOW-1), extra=GAL.length-SHOW;
+    h+='<div class="ev'+(i===0?' big':'')+'" onclick="openLb('+i+')">'
+      +'<img src="'+g.s+'" alt="'+g.t+'" loading="lazy">'
+      +'<div class="zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4M11 8v6M8 11h6"/></svg></div>'
+      +'<div class="cap"><i>'+g.k+'</i>'+g.t+'</div>'
+      +(last&&extra>0?'<div class="plus">+'+extra+' fotos</div>':'')
+      +'</div>';
+  }
+  w.innerHTML=h;
+})();
+var li=0;
+function openLb(i){li=i;paint();document.getElementById('lb').classList.add('on');document.body.style.overflow='hidden';}
+function closeLb(){document.getElementById('lb').classList.remove('on');document.body.style.overflow='';}
+function navLb(d){li=(li+d+GAL.length)%GAL.length;paint();}
+function paint(){
+  var g=GAL[li];
+  document.getElementById('lbimg').src=g.s;
+  document.getElementById('lbimg').alt=g.t;
+  document.getElementById('lcap').innerHTML='<b>'+g.k+'</b>'+g.t;
+  document.getElementById('lct').textContent=(li+1)+' / '+GAL.length;
+}
+document.addEventListener('keydown',function(e){
+  if(!document.getElementById('lb').classList.contains('on'))return;
+  if(e.key==='Escape')closeLb();
+  if(e.key==='ArrowRight')navLb(1);
+  if(e.key==='ArrowLeft')navLb(-1);
+});
+(function(){var sx=0,lb=document.getElementById('lb');
+ lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+ lb.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>60)navLb(d<0?1:-1);},{passive:true});
+})();
+</script>
+</body>
+</html>
