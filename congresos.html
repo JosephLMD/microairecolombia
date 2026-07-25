@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Congresos y eventos de cirugía plástica | MicroAire Colombia</title>
+<meta name="description" content="MicroAire Colombia en los congresos de cirugía plástica más importantes del país: demostraciones del sistema PAL®, encuentros con cirujanos y presentaciones de producto.">
+<link rel="canonical" href="https://microairecolombia.com/congresos.html">
+<meta property="og:title" content="Congresos y eventos | MicroAire Colombia">
+<meta property="og:description" content="Presentes donde está la cirugía plástica en Colombia.">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_CO">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.egrid{display:grid;grid-template-columns:1fr;gap:20px}
+.ec{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--sh-s);transition:.18s;display:flex;flex-direction:column}
+.ec:hover{border-color:var(--brand);box-shadow:var(--sh);transform:translateY(-3px)}
+.ec .ei{aspect-ratio:16/10;overflow:hidden;background:var(--bg2);cursor:pointer;position:relative}
+.ec .ei img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.ec:hover .ei img{transform:scale(1.06)}
+.ec .zoom{position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:rgba(15,34,51,.55);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;opacity:0;transition:.2s}
+.ec .ei:hover .zoom{opacity:1}
+.ec .zoom svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:2.4}
+.ec .eb{padding:20px 22px 22px;flex:1;display:flex;flex-direction:column}
+.ec .yr{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--brand);background:var(--brand-l);padding:4px 10px;border-radius:100px;align-self:flex-start;margin-bottom:10px}
+.ec h3{font-size:18px;font-weight:800;letter-spacing:-.4px;margin-bottom:6px;line-height:1.25}
+.ec .loc{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.ec .loc svg{width:13px;height:13px;stroke:var(--brand);fill:none;stroke-width:2.2;flex-shrink:0}
+.ec p{color:var(--muted);font-size:14px;flex:1}
+.intro-b{max-width:780px;margin:0 auto 40px;text-align:center}
+.intro-b p{color:var(--muted);font-size:16px}
+.cta-b{background:var(--bg2);border:1px dashed var(--brand);border-radius:18px;padding:30px 26px;text-align:center;max-width:780px;margin:44px auto 0}
+.cta-b h3{font-size:19px;font-weight:800;margin-bottom:9px}
+.cta-b p{color:var(--muted);font-size:14.5px;margin-bottom:18px}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(9,22,34,.96);display:none;align-items:center;justify-content:center;padding:20px}
+.lb.on{display:flex}
+.lb img{max-width:min(94vw,1080px);max-height:80vh;border-radius:12px;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.lb .lx{position:absolute;top:18px;right:20px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.12);border:none;color:#fff;font-size:24px;cursor:pointer;line-height:1}
+.lb .lx:hover{background:rgba(255,255,255,.24)}
+.lb .lnav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.12);border:none;color:#fff;font-size:22px;cursor:pointer}
+.lb .lnav:hover{background:var(--brand)}
+.lb .lp{left:16px}.lb .ln{right:16px}
+.lb .lct{position:absolute;top:24px;left:24px;color:rgba(255,255,255,.6);font-size:13px;font-weight:700;letter-spacing:1px}
+@media(min-width:700px){.egrid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.egrid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<h2 class="sr">Congresos y eventos de MicroAire Colombia</h2>
+
+<!-- SIDEBAR -->
+<div class="scrim" id="scrim" onclick="closeSide()"></div>
+<aside class="side" id="side">
+  <div class="sh">
+    <a href="index.html" class="logo"><img src="https://microairecolombia.com/wp-content/uploads/2022/09/cropped-MicroAire-%C2%A92022.png" alt="MicroAire"><span class="co">Colombia</span></a>
+    <button class="x" onclick="closeSide()" aria-label="Cerrar">&times;</button>
+  </div>
+  <nav class="snav">
+    <div class="acc">
+      <button onclick="acc(this)">Productos <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></button>
+      <div class="sub">
+        <a href="pal-synergy.html"><b>PAL SYNERGY®</b></a>
+        <a href="pal-synergy.html#componentes">— Componentes del sistema</a>
+        <a href="pal-synergy.html#rutas">— Cómo adquirirlo</a>
+        <a href="canulas.html">— Cánulas multiuso</a>
+        <a href="pal-synergy.html#legacy">— PAL® 5020 y soporte</a>
+      </div>
+    </div>
+    <a href="beneficios.html">Beneficios clínicos</a>
+    <a href="recursos.html">Manuales y recursos</a>
+    <a href="videos.html">Videos</a>
+    <a href="index.html#doctores">Doctores PAL</a>
+    <a href="congresos.html" class="on">Eventos y congresos</a>
+    <a href="enlaces.html">Todos los enlaces</a>
+  </nav>
+  <div class="rev">
+    <p><b style="color:var(--ink)">¿Eres doctor PAL?</b><br>Cuéntanos tu experiencia. Tu opinión ayuda a otros cirujanos.</p>
+    <a href="https://g.page/r/REEMPLAZAR_ID/review" target="_blank" rel="noopener">Dejar mi reseña ★</a>
+  </div>
+  <div class="sfoot">
+    <a class="btn btn-wa" style="width:100%" href="https://wa.me/573214212435?text=Hola%20MicroAire%20Colombia%2C%20quiero%20asesor%C3%ADa.">
+      <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2s-.7.9-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.3z"/></svg>
+      Escríbenos
+    </a>
+  </div>
+</aside>
+
+<!-- HEADER -->
+<header>
+  <div class="wrap bar">
+    <a href="index.html" class="logo"><img src="https://microairecolombia.com/wp-content/uploads/2022/09/cropped-MicroAire-%C2%A92022.png" alt="MicroAire Colombia"><span class="co">Colombia</span></a>
+    <nav class="desk">
+      <a href="index.html">Inicio</a>
+      <a href="pal-synergy.html">PAL SYNERGY®</a>
+      <a href="canulas.html">Cánulas</a>
+      <a href="beneficios.html">Beneficios</a>
+      <a href="congresos.html" class="on">Congresos</a>
+    </nav>
+    <div class="sbox">
+      <svg class="si" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+      <input type="search" id="q" placeholder="Buscar producto…" autocomplete="off" aria-label="Buscar producto" oninput="find(this.value)" onblur="setTimeout(hideR,180)">
+      <div class="res" id="res"></div>
+    </div>
+    <div class="hact">
+      <a class="btn-q" href="#contacto">Contacto</a>
+      <button class="burger" onclick="openSide()" aria-label="Menú"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="phero">
+  <div class="pbg"><img src="https://microairecolombia.com/wp-content/uploads/2023/07/IMG-1141-1-scaled.jpg" alt="" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Inicio</a> › Congresos y eventos</div>
+    <span class="eyebrow">◆ Presencia en el gremio</span>
+    <h1>Congresos y eventos</h1>
+    <p>MicroAire Colombia participa en los congresos de cirugía plástica más importantes del país: demostraciones en vivo del sistema PAL®, encuentros con especialistas y presentaciones de producto.</p>
+    <div class="cta">
+      <a class="btn btn-wa" href="https://wa.me/573214212435?text=Hola%20MicroAire%20Colombia%2C%20quiero%20saber%20en%20qu%C3%A9%20congresos%20estar%C3%A1n.">
+        <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2s-.7.9-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.3z"/></svg>
+        ¿Dónde estaremos?
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTOS -->
+<section>
+  <div class="wrap">
+    <div class="intro-b">
+      <div class="k" style="font-size:11.5px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--brand);margin-bottom:10px">Nuestra participación</div>
+      <h2 style="font-size:clamp(23px,4vw,34px);font-weight:800;letter-spacing:-.7px;margin-bottom:12px">Donde están los cirujanos, estamos nosotros</h2>
+      <p>Cada evento es una oportunidad de mostrar la tecnología en vivo y resolver dudas directamente con los especialistas.</p>
+    </div>
+
+    <div class="egrid" id="egrid"></div>
+
+    <div class="cta-b">
+      <h3>¿Nos viste en un congreso?</h3>
+      <p>Si coincidimos en algún evento y quedaste con dudas sobre los equipos, escríbenos y retomamos la conversación.</p>
+      <a class="btn btn-b" href="https://wa.me/573214212435?text=Hola%20MicroAire%20Colombia%2C%20los%20vi%20en%20un%20congreso%20y%20quiero%20m%C3%A1s%20informaci%C3%B3n.">Retomar la conversación</a>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb" onclick="if(event.target===this)closeLb()">
+  <div class="lct" id="lct"></div>
+  <button class="lx" onclick="closeLb()" aria-label="Cerrar">&times;</button>
+  <button class="lnav lp" onclick="navLb(-1)" aria-label="Anterior">‹</button>
+  <img id="lbimg" src="" alt="">
+  <button class="lnav ln" onclick="navLb(1)" aria-label="Siguiente">›</button>
+</div>
+
+<!-- CONTACTO -->
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <div class="cbox">
+      <div class="k" style="font-size:11.5px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--brand);margin-bottom:10px">Hablemos</div>
+      <h2>¿Quieres una demostración?</h2>
+      <p>Coordinamos una demostración del equipo con tu equipo quirúrgico, en tu clínica o en el próximo congreso.</p>
+      <a class="btn btn-wa" href="https://wa.me/573214212435?text=Hola%20MicroAire%20Colombia%2C%20quiero%20agendar%20una%20demostraci%C3%B3n.">
+        <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2s-.7.9-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.3z"/></svg>
+        Agendar demostración
+      </a>
+      <div class="cn"><span>WhatsApp <b>+57 321 421 2435</b></span><span>·</span><span><b>+57 305 373 5556</b></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div class="fbrand">
+        <a href="index.html" class="logo inv"><img src="https://microairecolombia.com/wp-content/uploads/2022/09/cropped-MicroAire-%C2%A92022.png" alt="MicroAire Colombia"><span class="co">Colombia</span></a>
+        <p>Distribuidor oficial de MicroAire en Colombia. Tecnología de precisión para cirugía plástica y estética.</p>
+        <div class="fsoc">
+          <a href="https://www.instagram.com/microairecolombia/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.05 1.8.25 2.2.42.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.17.4.37 1 .42 2.2.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.05 1.2-.25 1.8-.42 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.17-1 .37-2.2.42-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.05-1.8-.25-2.2-.42-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.17-.4-.37-1-.42-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.05-1.2.25-1.8.42-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.17 1-.37 2.2-.42C8.4 2.2 8.8 2.2 12 2.2zm0 5.6a4.2 4.2 0 100 8.4 4.2 4.2 0 000-8.4zm0 6.9a2.7 2.7 0 110-5.4 2.7 2.7 0 010 5.4zm5.4-7.1a1 1 0 11-2 0 1 1 0 012 0z"/></svg></a>
+          <a href="https://wa.me/573214212435" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2s-.7.9-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.3z"/></svg></a>
+        </div>
+      </div>
+      <div><h5>Productos</h5><a href="pal-synergy.html">PAL SYNERGY®</a><a href="canulas.html">Cánulas PAL®</a><a href="canulas.html">Cánulas</a></div>
+      <div><h5>Información</h5><a href="beneficios.html">Beneficios clínicos</a><a href="recursos.html">Manuales y recursos</a><a href="videos.html">Videos</a><a href="congresos.html">Congresos</a><a href="enlaces.html">Todos los enlaces</a></div>
+      <div class="fcta"><h5>Contacto directo</h5><a href="https://wa.me/573214212435" class="num">+57 321 421 2435</a><a href="https://wa.me/573053735556" class="num">+57 305 373 5556</a><a href="#contacto" style="margin-top:8px;color:#6FB8F5;font-weight:700">Escríbenos por WhatsApp →</a></div>
+    </div>
+    <div class="fb"><span>© 2026 MicroAire Colombia · Todos los derechos reservados</span><span class="lg"><span>Distribuidor oficial · MicroAire Surgical Instruments, LLC.</span><span style="opacity:.7">A Marmon | Berkshire Hathaway Company</span></span></div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/573214212435?text=Hola%20MicroAire%20Colombia%2C%20quiero%20asesor%C3%ADa." aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2s-.7.9-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.3z"/></svg>
+</a>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage",
+"name":"Congresos y eventos de MicroAire Colombia",
+"description":"Participación de MicroAire Colombia en congresos de cirugía plástica: demostraciones del sistema PAL® y encuentros con especialistas.",
+"url":"https://microairecolombia.com/congresos.html","inLanguage":"es-CO"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Inicio","item":"https://microairecolombia.com/"},
+{"@type":"ListItem","position":2,"name":"Congresos","item":"https://microairecolombia.com/congresos.html"}]}
+</script>
+
+<script>
+function openSide(){side.classList.add('on');scrim.classList.add('on');document.body.style.overflow='hidden';}
+function closeSide(){side.classList.remove('on');scrim.classList.remove('on');document.body.style.overflow='';}
+function acc(b){b.parentElement.classList.toggle('open');}
+
+/* ═══════════════════════════════════════════════════════════════
+   EVENTOS · para agregar un congreso, copia un bloque y edita:
+   y   = año            t = nombre del congreso
+   loc = ciudad         d = descripción corta
+   img = URL de la foto
+   ═══════════════════════════════════════════════════════════════ */
+var U='https://microairecolombia.com/wp-content/uploads/';
+var EV=[
+ {y:'2023', t:'Congreso de cirugía plástica', loc:'Colombia',
+  d:'Participación de MicroAire Colombia con demostración del sistema PAL®.',
+  img:U+'2023/07/IMG-1141-1-scaled.jpg'},
+ {y:'2022', t:'Encuentro con especialistas', loc:'Colombia',
+  d:'Presentación de producto y atención a cirujanos en el stand.',
+  img:U+'2022/09/WhatsApp-Image-2022-09-21-at-10.53.25-AM.jpeg'},
+ {y:'2022', t:'Demostración del sistema PAL®', loc:'Colombia',
+  d:'Demostración en vivo del equipo y de las cánulas PAL®.',
+  img:U+'2022/09/WhatsApp-Image-2022-09-21-at-10.53.26-AM.jpeg'},
+ {y:'2022', t:'Stand MicroAire Colombia', loc:'Colombia',
+  d:'Cirujanos conociendo la tecnología de liposucción asistida por energía.',
+  img:U+'2022/09/WhatsApp-Image-2022-09-21-at-10.53.27-AM.jpeg'},
+ {y:'2022', t:'Presentación de producto', loc:'Colombia',
+  d:'Charla técnica sobre el sistema PAL® y sus aplicaciones.',
+  img:U+'2022/09/WhatsApp-Image-2022-09-02-at-10.57.26-AM.jpeg'},
+ {y:'2022', t:'Encuentro gremial', loc:'Colombia',
+  d:'Espacio de conversación con cirujanos plásticos del país.',
+  img:U+'2022/09/WhatsApp-Image-2022-09-02-at-11.00.33-AM.jpeg'}
+];
+(function(){
+  var w=document.getElementById('egrid'); if(!w) return;
+  w.innerHTML=EV.map(function(e,i){
+    return '<article class="ec">'
+      +'<div class="ei" onclick="openLb('+i+')"><img src="'+e.img+'" alt="'+e.t+' · MicroAire Colombia" loading="lazy">'
+      +'<div class="zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4M11 8v6M8 11h6"/></svg></div></div>'
+      +'<div class="eb"><span class="yr">'+e.y+'</span><h3>'+e.t+'</h3>'
+      +'<div class="loc"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>'+e.loc+'</div>'
+      +'<p>'+e.d+'</p></div></article>';
+  }).join('');
+})();
+var li=0;
+function openLb(i){li=i;paint();document.getElementById('lb').classList.add('on');document.body.style.overflow='hidden';}
+function closeLb(){document.getElementById('lb').classList.remove('on');document.body.style.overflow='';}
+function navLb(d){li=(li+d+EV.length)%EV.length;paint();}
+function paint(){
+  document.getElementById('lbimg').src=EV[li].img;
+  document.getElementById('lbimg').alt=EV[li].t;
+  document.getElementById('lct').textContent=(li+1)+' / '+EV.length;
+}
+document.addEventListener('keydown',function(e){
+  if(!document.getElementById('lb').classList.contains('on'))return;
+  if(e.key==='Escape')closeLb();
+  if(e.key==='ArrowRight')navLb(1);
+  if(e.key==='ArrowLeft')navLb(-1);
+});
+(function(){var sx=0,lb=document.getElementById('lb');
+ lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+ lb.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>60)navLb(d<0?1:-1);},{passive:true});
+})();
+var CAT=[
+ {n:'PAL SYNERGY®',c:'Liposucción',u:'pal-synergy.html'},
+ {n:'Congresos y eventos',c:'Institucional',u:'congresos.html'},
+ {n:'Cánulas PAL® multiuso',c:'Cánulas',u:'canulas.html'},
+ {n:'Cánulas PAL®',c:'PAL SYNERGY®',u:'canulas.html'},
+ {n:'Beneficios clínicos y estudio',c:'Información',u:'beneficios.html'},
+ {n:'Manuales y recursos',c:'Descargas',u:'recursos.html'},
+ {n:'Videos',c:'Multimedia',u:'videos.html'}
+];
+function find(v){
+  var b=document.getElementById('res');v=(v||'').trim().toLowerCase();
+  if(!v){b.style.display='none';return;}
+  var m=CAT.filter(function(x){return (x.n+' '+x.c).toLowerCase().indexOf(v)>-1;}).slice(0,6);
+  b.innerHTML=m.length?m.map(function(x){return '<a href="'+x.u+'">'+x.n+'<span>'+x.c+'</span></a>';}).join('')
+    :'<a style="color:#5A6E80;font-weight:600">Sin resultados</a>';
+  b.style.display='block';
+}
+function hideR(){document.getElementById('res').style.display='none';}
+</script>
+</body>
+</html>
