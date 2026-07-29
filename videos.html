@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Videos PAL® y ENDOTINE® | Demostraciones y montaje | MicroAire Colombia</title>
+<title>Videos del sistema PAL® | Demostraciones y montaje | MicroAire Colombia</title>
 <meta name="description" content="Videos del sistema PAL® de MicroAire: montaje del equipo, demostraciones de liposucción asistida por energía y material técnico para cirujanos plásticos en Colombia.">
 <link rel="canonical" href="https://microairecolombia.com/videos.html">
-<meta property="og:title" content="Videos PAL® y ENDOTINE® | MicroAire Colombia">
+<meta property="og:title" content="Videos del sistema PAL® | MicroAire Colombia">
 <meta property="og:description" content="Demostraciones y montaje del sistema PAL® de MicroAire.">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_CO">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,9 +56,10 @@
       <button onclick="acc(this)">Productos <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></button>
       <div class="sub">
         <a href="pal-synergy.html"><b>PAL SYNERGY®</b></a>
-        <a href="pal-synergy.html#modelos">— PAL-750 · 650 · 5020</a>
-        <a href="pal-synergy.html#canulas">— Cánulas PAL®</a>
-        <a href="endotine.html"><b>ENDOTINE®</b></a>
+        <a href="pal-synergy.html#componentes">— Componentes del sistema</a>
+        <a href="pal-synergy.html#rutas">— Cómo adquirirlo</a>
+        <a href="canulas.html">— Cánulas multiuso</a>
+        <a href="pal-synergy.html#legacy">— PAL® 5020 y soporte</a>
       </div>
     </div>
     <a href="beneficios.html">Beneficios clínicos</a>
@@ -87,7 +88,7 @@
     <nav class="desk">
       <a href="index.html">Inicio</a>
       <a href="pal-synergy.html">PAL SYNERGY®</a>
-      <a href="endotine.html">ENDOTINE®</a>
+      <a href="canulas.html">Cánulas</a>
       <a href="beneficios.html">Beneficios</a>
       <a href="videos.html" class="on">Videos</a>
     </nav>
@@ -126,7 +127,7 @@
 
     <div class="soon">
       <h3>¿Tienes videos de tus procedimientos?</h3>
-      <p>Publicamos material de cirujanos que trabajan con PAL® y ENDOTINE®. Compártenos tu video y lo sumamos a esta biblioteca.</p>
+      <p>Publicamos material de cirujanos que trabajan con el sistema PAL®. Compártenos tu video y lo sumamos a esta biblioteca.</p>
       <a class="btn btn-b" href="https://wa.me/573214212435?text=Hola%20MicroAire%20Colombia%2C%20quiero%20compartir%20un%20video.">Enviar video por WhatsApp</a>
     </div>
   </div>
@@ -172,7 +173,7 @@
           <a href="https://wa.me/573214212435" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2s-.7.9-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.3z"/></svg></a>
         </div>
       </div>
-      <div><h5>Productos</h5><a href="pal-synergy.html">PAL SYNERGY®</a><a href="pal-synergy.html#canulas">Cánulas PAL®</a><a href="endotine.html">ENDOTINE®</a></div>
+      <div><h5>Productos</h5><a href="pal-synergy.html">PAL SYNERGY®</a><a href="canulas.html">Cánulas PAL®</a><a href="canulas.html">Cánulas</a></div>
       <div><h5>Información</h5><a href="beneficios.html">Beneficios clínicos</a><a href="recursos.html">Manuales y recursos</a><a href="videos.html">Videos</a><a href="enlaces.html">Todos los enlaces</a></div>
       <div class="fcta"><h5>Contacto directo</h5><a href="https://wa.me/573214212435" class="num">+57 321 421 2435</a><a href="https://wa.me/573053735556" class="num">+57 305 373 5556</a><a href="#contacto" style="margin-top:8px;color:#6FB8F5;font-weight:700">Escríbenos por WhatsApp →</a></div>
     </div>
@@ -222,20 +223,54 @@ function play(el,id){
   el.style.cursor='default';
 }
 var CAT=[
- {n:'PAL SYNERGY®',c:'Liposucción',u:'pal-synergy.html'},
- {n:'Videos y demostraciones',c:'Multimedia',u:'videos.html'},
- {n:'PAL 650',c:'PAL SYNERGY®',u:'pal-synergy.html#modelos'},
- {n:'Cánulas PAL®',c:'PAL SYNERGY®',u:'pal-synergy.html#canulas'},
- {n:'ENDOTINE® Fijación multipunto',c:'Fijación facial',u:'endotine.html'},
- {n:'Beneficios clínicos y estudio',c:'Información',u:'beneficios.html'},
- {n:'Manuales y recursos',c:'Descargas',u:'recursos.html'}
+ {n:'PAL SYNERGY®',c:'Liposucción',u:'pal-synergy.html',r:[]},
+ {n:'PAL-750 · mango de nueva generación',c:'PAL SYNERGY®',u:'pal-synergy.html#modelos',r:['PAL-750','750']},
+ {n:'PAL 650',c:'PAL SYNERGY®',u:'pal-synergy.html#modelos',r:['PAL-650','650']},
+ {n:'PAL 5020',c:'PAL SYNERGY®',u:'pal-synergy.html#modelos',r:['PAL-5020','5020']},
+ {n:'Sistema de Infiltración PAL®',c:'PAL SYNERGY®',u:'pal-synergy.html#infiltracion',r:['infiltracion','tumescente']},
+ {n:'Beneficios clínicos y estudios',c:'Información',u:'beneficios.html',r:[]},
+ {n:'Congresos y eventos',c:'Información',u:'congresos.html',r:[]},
+ {n:'Videos y demostraciones',c:'Información',u:'videos.html',r:[]},
+ {n:'Cánula Mercedes',c:'Cánulas PAL® · 360° · Moderada · 2.4 – 5 mm',u:'canulas.html#can-mercedes',r:['PAL-R504LL','PAL-R504LS','PAL-R404LL','PAL-R404LS','PAL-R304LL','PAL-R304LS','PAL-R304LM','PAL-R244LM','PAL-R404XL']},
+ {n:'Cánula Doble Mercedes',c:'Cánulas PAL® · 360° · Agresiva · 4 – 5 mm',u:'canulas.html#can-doble-mercedes',r:['PAL-R505LL','PAL-R505LS','PAL-R405LL','PAL-R405LS']},
+ {n:'Cánula Mercedes Acampanada',c:'Cánulas PAL® · 360° · Agresiva · 3 – 5 mm',u:'canulas.html#can-mercedes-acampanada',r:['PAL-R508LL','PAL-R508LS','PAL-R408LL','PAL-R408LS','PAL-R308LL','PAL-R308LS']},
+ {n:'Cánula Tri-Port II',c:'Cánulas PAL® · 270° · Moderada · 3 – 4 mm',u:'canulas.html#can-tri-port-ii',r:['PAL-R402LL','PAL-R402LS','PAL-R302LL','PAL-R302LS']},
+ {n:'Cánula Tri-Port II Espejada',c:'Cánulas PAL® · 270° · Agresiva · 4 – 5 mm',u:'canulas.html#can-tri-port-ii-espejada',r:['PAL-R506LL','PAL-R506LS','PAL-R406LL','PAL-R406LS']},
+ {n:'Cánula Tri-Port III',c:'Cánulas PAL® · 90° · Moderada · 3 – 4 mm',u:'canulas.html#can-tri-port-iii',r:['PAL-R403LL','PAL-R403LS','PAL-R303LL','PAL-R303LS']},
+ {n:'Cánula Tri-Port III Helicoidal',c:'Cánulas PAL® · 270° · Agresiva · 4 mm',u:'canulas.html#can-tri-port-iii-helicoidal',r:['PAL-R407LL','PAL-R407LS']},
+ {n:'Cánula Multi-Hole',c:'Cánulas PAL® · 360° · Suave · 3 mm',u:'canulas.html#can-multi-hole',r:['PAL-R30MLL','PAL-R30MLS','PAL-R30MLM']},
+ {n:'Cánula Del Vecchio Track-12',c:'Cánulas PAL® · 270° · Agresiva · 4 mm',u:'canulas.html#can-del-vecchio-track-12',r:['PAL-R4012XL']},
+ {n:'Cánula Curvas (Bent)',c:'Cánulas PAL® · Variable · Moderada · 3 – 5 mm',u:'canulas.html#can-curvas-bent',r:['PAL-R508LLB','PAL-R408LLB','PAL-R404LLB','PAL-R304LLB']},
+ {n:'Cánulas de extracción',c:'Cánulas PAL®',u:'canulas.html',r:[]},
+ {n:'Cánulas de recolección',c:'Cánulas PAL®',u:'canulas.html',r:[]},
+ {n:'Cánulas de alta definición (HD)',c:'Cánulas PAL®',u:'canulas.html',r:[]},
+ {n:'Cánulas PAL® multiuso',c:'Cánulas PAL®',u:'canulas.html',r:[]}
 ];
+function normQ(t){
+  t=(t||'').toLowerCase();
+  var a='\u00e1\u00e9\u00ed\u00f3\u00fa\u00fc\u00f1',b='aeiouun';
+  for(var i=0;i<a.length;i++) t=t.split(a[i]).join(b.charAt(i));
+  return t;
+}
 function find(v){
-  var b=document.getElementById('res');v=(v||'').trim().toLowerCase();
+  var b=document.getElementById('res');v=normQ(v).trim();
   if(!v){b.style.display='none';return;}
-  var m=CAT.filter(function(x){return (x.n+' '+x.c).toLowerCase().indexOf(v)>-1;}).slice(0,6);
-  b.innerHTML=m.length?m.map(function(x){return '<a href="'+x.u+'">'+x.n+'<span>'+x.c+'</span></a>';}).join('')
-    :'<a style="color:#5A6E80;font-weight:600">Sin resultados</a>';
+  var m=[];
+  CAT.forEach(function(x){
+    var enNombre=normQ(x.n+' '+x.c).indexOf(v)>-1;
+    var ref=null,exacta=false;
+    if(x.r) for(var i=0;i<x.r.length;i++){
+      var rn=normQ(x.r[i]);
+      if(rn===v){ref=x.r[i];exacta=true;break;}
+      if(!ref&&rn.indexOf(v)>-1) ref=x.r[i];
+    }
+    if(enNombre||ref) m.push({x:x,ref:(!enNombre&&ref)?ref:null,s:exacta?0:(enNombre?1:2)});
+  });
+  m.sort(function(a,c){return a.s-c.s;});
+  m=m.slice(0,7);
+  b.innerHTML=m.length?m.map(function(o){
+    return '<a href="'+o.x.u+'">'+o.x.n+'<span>'+(o.ref?'ref. '+o.ref:o.x.c)+'</span></a>';
+  }).join(''):'<a style="color:#5A6E80;font-weight:600">Sin resultados</a>';
   b.style.display='block';
 }
 function hideR(){document.getElementById('res').style.display='none';}
