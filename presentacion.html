@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Renovación web · MicroAire Colombia · The Phone Market Estudio Web</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,700;0,900;1,300&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    body{margin:0;padding:0;background:#0B1B2B;color:#f0f0eb;font-family:'DM Sans',sans-serif;overflow:hidden}
+    *{box-sizing:border-box}
+    .app-root{height:100vh;height:100dvh}
+    .slide-scroll{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+    .slide-enter{animation:fadeIn .3s ease-out forwards}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    .bg-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(56,160,240,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(56,160,240,.02) 1px,transparent 1px);background-size:80px 80px;z-index:0}
+    .bg-glow{position:absolute;top:-20%;right:-10%;width:60%;height:80%;background:radial-gradient(circle,rgba(56,160,240,.06) 0%,transparent 60%);pointer-events:none;z-index:0}
+    .bg-glow-left{position:absolute;bottom:-20%;left:-10%;width:50%;height:70%;background:radial-gradient(circle,rgba(56,160,240,.035) 0%,transparent 60%);pointer-events:none;z-index:0}
+    .bg-art{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  </style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect, useCallback } = React;
+
+const T  = "#38A0F0";   // green accent
+const T2 = "#7ECBFF";   // bright lime
+const BL = "#4a9eed";   // blue
+const AM = "#F2A93B";   // amber
+const RD = "#e05252";   // red
+const BG = "#0B1B2B";
+const BG2= "#12293D";
+const BG3= "#091622";
+const W  = "#f0f0eb";
+const G  = "#7a7a72";
+const BDR= "rgba(255,255,255,.08)";
+
+// ── RESPONSIVE ──────────────────────────────────────────────────
+// MOB is refreshed by App on every resize; V(desktop, mobile) picks per viewport.
+let MOB = typeof window!=='undefined' && window.innerWidth<=820;
+const V = (d,m) => MOB ? m : d;
+// Standard slide root: identical on desktop; on mobile becomes natural-height + scrollable content
+const SR = (style={}) => ({...style, ...(MOB ? {height:'auto', minHeight:'100%'} : {})});
+
+// ── BACKGROUND ART ──────────────────────────────────────────────
+const BgGlobe = ({opacity=0.03}) => (
+  <div style={{position:'absolute',right:'-5%',top:'5%',width:'55%',height:'90%',opacity,zIndex:0}}>
+    <svg viewBox="0 0 200 200" fill="none" stroke={T} strokeWidth=".5" width="100%" height="100%">
+      <circle cx="100" cy="100" r="80"/>
+      <ellipse cx="100" cy="100" rx="40" ry="80"/>
+      <ellipse cx="100" cy="100" rx="70" ry="80"/>
+      <line x1="20" y1="100" x2="180" y2="100" opacity=".5"/>
+      <line x1="100" y1="20" x2="100" y2="180" opacity=".5"/>
+      <path d="M30 60 Q100 55 170 60" fill="none" opacity=".4"/>
+      <path d="M25 140 Q100 135 175 140" fill="none" opacity=".4"/>
+    </svg>
+  </div>
+);
+
+const BgChain = ({opacity=0.03}) => (
+  <div style={{position:'absolute',right:'-5%',top:'5%',width:'55%',height:'90%',opacity,zIndex:0}}>
+    <svg viewBox="0 0 200 200" fill="none" stroke={T} strokeWidth=".6" width="100%" height="100%">
+      <rect x="20" y="80" width="40" height="40" rx="4"/>
+      <rect x="80" y="80" width="40" height="40" rx="4"/>
+      <rect x="140" y="80" width="40" height="40" rx="4"/>
+      <line x1="60" y1="100" x2="80" y2="100"/>
+      <line x1="120" y1="100" x2="140" y2="100"/>
+      <line x1="40" y1="80" x2="40" y2="40"/>
+      <line x1="100" y1="80" x2="100" y2="40"/>
+      <line x1="160" y1="80" x2="160" y2="40"/>
+      <line x1="40" y1="120" x2="40" y2="160"/>
+      <line x1="100" y1="120" x2="100" y2="160"/>
+      <line x1="160" y1="120" x2="160" y2="160"/>
+    </svg>
+  </div>
+);
+
+// ── HELPER COMPONENTS ────────────────────────────────────────────
+function P({children,style={}}){return <div style={{position:'relative',zIndex:2,...style}}>{children}</div>;}
+
+const ModuleTag = ({module,color=T}) => (
+  <div style={{display:'inline-flex',alignItems:'center',gap:6,background:`${color}12`,border:`1px solid ${color}35`,
+    borderRadius:100,padding:'5px 16px',fontSize:12,color,fontWeight:700,letterSpacing:2,
+    textTransform:'uppercase',marginBottom:20}}>
+    {module}
+  </div>
+);
+
+// ── SVG ICONS ────────────────────────────────────────────────────
+const Ico = {
+  globe:   c=><svg viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.5" strokeLinecap="round" width="100%" height="100%"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>,
+  target:  c=><svg viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.5" strokeLinecap="round" width="100%" height="100%"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>,
+  zap:     c=><svg viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.5" strokeLinecap="round" width="100%" height="100%"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>,
+  link:    c=><svg viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.5" strokeLinecap="round" width="100%" height="100%"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>,
+  map:     c=><svg viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.5" strokeLinecap="round" width="100%" height="100%"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>,
+  trend:   c=><svg viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.5" strokeLinecap="round" width="100%" height="100%"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>,
+  users:   c=><svg viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.5" strokeLinecap="round" width="100%" height="100%"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>,
+  box:     c=><svg viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.5" strokeLinecap="round" width="100%" height="100%"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>,
+  refresh: c=><svg viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.5" strokeLinecap="round" width="100%" height="100%"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>,
+  award:   c=><svg viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.5" strokeLinecap="round" width="100%" height="100%"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>,
+  layers:  c=><svg viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.5" strokeLinecap="round" width="100%" height="100%"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>,
+  alert:   c=><svg viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.5" strokeLinecap="round" width="100%" height="100%"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>,
+  chart:   c=><svg viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.5" strokeLinecap="round" width="100%" height="100%"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>,
+  shuffle: c=><svg viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.5" strokeLinecap="round" width="100%" height="100%"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>,
+  cpu:     c=><svg viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.5" strokeLinecap="round" width="100%" height="100%"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>,
+  arrow:   c=><svg viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.5" strokeLinecap="round" width="100%" height="100%"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>,
+  flag:    c=><svg viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.5" strokeLinecap="round" width="100%" height="100%"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>,
+  star:    c=><svg viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.5" strokeLinecap="round" width="100%" height="100%"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>,
+  wifi:    c=><svg viewBox="0 0 24 24" fill="none" stroke={c} strokeWidth="1.5" strokeLinecap="round" width="100%" height="100%"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg>,
+};
+
+// ── SLIDE DATA ────────────────────────────────────────────────────────────
+const SLIDES = [
+ {
+  "type": "title",
+  "tag": "The Phone Market Estudio Web · Propuesta 2026",
+  "title": "Renovación web\nMicroAire Colombia",
+  "subtitle": "Un sitio pensado primero en el cirujano, construido para que los médicos los contacten — y para que Google los encuentre.",
+  "author": "Presentado por Jose Martinez · WhatsApp +57 314 261 9842"
+ },
+ {
+  "type": "impact",
+  "title": "Lo que encontramos en el sitio actual",
+  "stats": [
+   {
+    "n": "5",
+    "d": "Solo cinco enlaces en el menú: los productos y los congresos quedan escondidos.",
+    "src": "Navegación"
+   },
+   {
+    "n": "0",
+    "d": "Sin buscador: encontrar una cánula específica obliga a rebuscar entre páginas.",
+    "src": "Búsqueda"
+   },
+   {
+    "n": "70%",
+    "d": "De los visitantes llega desde el celular, donde la navegación actual es incómoda.",
+    "src": "Móvil"
+   },
+   {
+    "n": "0",
+    "d": "Congresos como fotos sueltas, sin página propia: Google no los aprovecha.",
+    "src": "SEO"
+   }
+  ],
+  "quote": "Nada de esto se ve mal. Cada punto es una oportunidad perdida de que un cirujano los encuentre y les escriba."
+ },
+ {
+  "type": "agenda",
+  "title": "Lo que veremos hoy",
+  "modules": [
+   {
+    "num": 1,
+    "title": "Lo que construimos",
+    "desc": "Las 7 páginas nuevas y cómo se conectan"
+   },
+   {
+    "num": 2,
+    "title": "Por qué cada decisión",
+    "desc": "La lógica detrás del diseño y la estructura"
+   },
+   {
+    "num": 3,
+    "title": "La estrategia SEO",
+    "desc": "Cómo los hacemos aparecer en Google"
+   },
+   {
+    "num": 4,
+    "title": "Qué falta y próximos pasos",
+    "desc": "Lo que necesitamos de ustedes"
+   }
+  ]
+ },
+ {
+  "type": "module_title",
+  "num": 1,
+  "title": "Lo que construimos",
+  "icon": "layers",
+  "ac": "#38A0F0",
+  "question": "De 5 páginas planas a 7 páginas con propósito. ¿Qué hace cada una?"
+ },
+ {
+  "type": "diagram",
+  "module": "Módulo 1",
+  "ac": "#38A0F0",
+  "kind": "tree",
+  "title": "La arquitectura del sitio",
+  "subtitle": "Todo camino termina en una conversación por WhatsApp.",
+  "items": [
+   {
+    "t": "Inicio",
+    "sub": "Corta y directa"
+   },
+   {
+    "t": "PAL SYNERGY®",
+    "sub": "750 · 650 · 5020",
+    "tag": "producto"
+   },
+   {
+    "t": "ENDOTINE®",
+    "sub": "Fijación facial",
+    "tag": "producto"
+   },
+   {
+    "t": "Beneficios",
+    "sub": "Las cifras",
+    "tag": "convierte"
+   },
+   {
+    "t": "Recursos",
+    "sub": "Manuales PDF",
+    "tag": "SEO"
+   },
+   {
+    "t": "Videos",
+    "sub": "Demostraciones",
+    "tag": "apoyo"
+   },
+   {
+    "t": "Enlaces",
+    "sub": "Linktree propio",
+    "tag": "redes"
+   }
+  ]
+ },
+ {
+  "type": "concept",
+  "module": "Módulo 1",
+  "ac": "#38A0F0",
+  "icon": "target",
+  "title": "Inicio: confianza en 5 segundos",
+  "text": "Foto del equipo de fondo, un mensaje claro (“Mejores resultados para el cirujano. Más seguridad para el paciente”) y las tres cifras clave de inmediato. Debajo: los dos productos, por qué ustedes, testimonios con foto, los 8 Doctores PAL y los congresos.",
+  "highlight": "Sumamos algo que el sitio actual no aprovecha: el respaldo Marmon | Berkshire Hathaway."
+ },
+ {
+  "type": "concept",
+  "module": "Módulo 1",
+  "ac": "#38A0F0",
+  "icon": "box",
+  "title": "Dos páginas de producto, no cinco confusas",
+  "text": "PAL SYNERGY® reúne el sistema completo: el nuevo mango PAL-750, las consolas 650 y 5020, las cuatro familias de cánulas y el sistema de infiltración. ENDOTINE® presenta la línea facial completa: Ultratine, TransBleph, Midface y Ribbon.",
+  "highlight": "Cada producto con su ficha, sus manuales y su botón de WhatsApp con mensaje precargado."
+ },
+ {
+  "type": "comparison",
+  "module": "Módulo 1",
+  "ac": "#38A0F0",
+  "title": "Antes y ahora",
+  "left": {
+   "label": "Sitio actual",
+   "color": "#e05252",
+   "items": [
+    {
+     "k": "Menú",
+     "v": "5 enlaces planos"
+    },
+    {
+     "k": "Buscador",
+     "v": "No existe"
+    },
+    {
+     "k": "Móvil",
+     "v": "Navegación incómoda"
+    },
+    {
+     "k": "Congresos",
+     "v": "Fotos sueltas"
+    },
+    {
+     "k": "Manuales",
+     "v": "Enlaces perdidos"
+    },
+    {
+     "k": "Datos para Google",
+     "v": "Ninguno"
+    }
+   ]
+  },
+  "right": {
+   "label": "Sitio nuevo",
+   "color": "#38A0F0",
+   "items": [
+    {
+     "k": "Menú",
+     "v": "Barra lateral desplegable"
+    },
+    {
+     "k": "Buscador",
+     "v": "En todas las páginas"
+    },
+    {
+     "k": "Móvil",
+     "v": "Diseñado primero para celular"
+    },
+    {
+     "k": "Congresos",
+     "v": "Galería + página propia"
+    },
+    {
+     "k": "Manuales",
+     "v": "Página de descargas"
+    },
+    {
+     "k": "Datos para Google",
+     "v": "7 esquemas verificados"
+    }
+   ]
+  }
+ },
+ {
+  "type": "module_title",
+  "num": 2,
+  "title": "Por qué cada decisión",
+  "icon": "cpu",
+  "ac": "#4a9eed",
+  "question": "Nada aquí es decoración. Cada elemento tiene un trabajo asignado."
+ },
+ {
+  "type": "diagram",
+  "module": "Módulo 2",
+  "ac": "#4a9eed",
+  "kind": "pillars",
+  "title": "Cuatro decisiones de diseño",
+  "subtitle": "Y el problema que resuelve cada una.",
+  "items": [
+   {
+    "n": "01",
+    "t": "Móvil primero",
+    "sub": "70% llega del celular"
+   },
+   {
+    "n": "02",
+    "t": "Buscador visible",
+    "sub": "Encontrar una cánula ya"
+   },
+   {
+    "n": "03",
+    "t": "Barra desplegable",
+    "sub": "Categorías y productos"
+   },
+   {
+    "n": "04",
+    "t": "WhatsApp siempre",
+    "sub": "Un solo objetivo"
+   }
+  ]
+ },
+ {
+  "type": "concept",
+  "module": "Módulo 2",
+  "ac": "#4a9eed",
+  "icon": "users",
+  "title": "Pensado en el cirujano, no en nosotros",
+  "text": "Un cirujano no entra a leer folletos: entra a resolver algo. Quiere saber si el equipo le ahorra tiempo, si la grasa sirve para injerto, dónde está el manual y a quién le escribe. Cada página responde una de esas preguntas y termina en un botón de WhatsApp con el mensaje ya escrito.",
+  "highlight": "Cero formularios. El médico escribe por WhatsApp desde donde esté y ustedes responden."
+ },
+ {
+  "type": "concept",
+  "module": "Módulo 2",
+  "ac": "#4a9eed",
+  "icon": "award",
+  "title": "La página que convence: Beneficios",
+  "text": "Las cifras solas no venden: +31%, −35%, −49% no dicen nada sin contexto. Cada una está traducida a lo que significa en el quirófano, con una tabla comparativa, el impacto separado para paciente, cirujano y clínica, y el estudio de respaldo citado.",
+  "highlight": "Para la clínica: 35% menos tiempo de quirófano por caso significa más casos por día."
+ },
+ {
+  "type": "module_title",
+  "num": 3,
+  "title": "La estrategia SEO",
+  "icon": "trend",
+  "ac": "#F2A93B",
+  "question": "¿Cómo pasamos de tener un sitio bonito a que los médicos los encuentren solos?"
+ },
+ {
+  "type": "diagram",
+  "module": "Módulo 3",
+  "ac": "#F2A93B",
+  "kind": "steps",
+  "title": "Cuatro jugadas de posicionamiento",
+  "subtitle": "De más rápida a más duradera.",
+  "items": [
+   {
+    "n": "1",
+    "t": "Datos estructurados en las 7 páginas",
+    "sub": "Producto, FAQ, artículo, negocio médico: Google entiende qué venden"
+   },
+   {
+    "n": "2",
+    "t": "Página de manuales y recursos",
+    "sub": "“manual PAL 650 español pdf” — nadie en Colombia compite por eso"
+   },
+   {
+    "n": "3",
+    "t": "Una página por congreso",
+    "sub": "Cada evento suma contenido nuevo y autoridad"
+   },
+   {
+    "n": "4",
+    "t": "Perfil de Empresa de Google",
+    "sub": "Aparecer en el mapa cuando buscan “MicroAire Bogotá”"
+   }
+  ]
+ },
+ {
+  "type": "concept",
+  "module": "Módulo 3",
+  "ac": "#F2A93B",
+  "icon": "star",
+  "title": "Preguntas frecuentes = resultados enriquecidos",
+  "text": "Cada página de producto y la de beneficios llevan preguntas frecuentes marcadas con datos estructurados. Eso las hace elegibles para aparecer desplegadas directamente en Google, ocupando más espacio en la pantalla que un competidor común.",
+  "highlight": "Es la forma más rápida de ganarle espacio en pantalla a un sitio más grande."
+ },
+ {
+  "type": "concept",
+  "module": "Módulo 3",
+  "ac": "#F2A93B",
+  "icon": "link",
+  "title": "Los congresos como motor",
+  "text": "Cada congreso al que asisten se convierte en una página propia con fotos y texto: “MicroAire en el Congreso XYZ 2026”. Google indexa contenido nuevo, refuerza su imagen de líderes del gremio, y esas páginas siguen atrayendo cirujanos meses después del evento.",
+  "highlight": "Ustedes solo nos pasan las fotos y el nombre del evento. Nosotros hacemos la página."
+ },
+ {
+  "type": "case",
+  "module": "Módulo 3",
+  "ac": "#F2A93B",
+  "icon": "alert",
+  "title": "Lo que debemos cuidar al publicar",
+  "problem": "El sitio actual vive en WordPress con direcciones como /index.php/canulas-de-extraccion/. Si esas direcciones desaparecen de golpe, se pierde el posicionamiento que ya tienen.",
+  "solution": "Publicamos manteniendo el dominio y configuramos redirecciones de cada dirección antigua a la nueva, para que la autoridad acumulada pase al sitio nuevo en lugar de perderse.",
+  "lesson": "Cambiar de plataforma no afecta el SEO. Cambiar direcciones sin redirigir, sí. Por eso se planea antes."
+ },
+ {
+  "type": "module_title",
+  "num": 4,
+  "title": "Qué falta y próximos pasos",
+  "icon": "flag",
+  "ac": "#7ECBFF",
+  "question": "El sitio está construido. Esto es lo que necesitamos de ustedes para publicarlo."
+ },
+ {
+  "type": "takeaways",
+  "title": "Lo que necesitamos de MicroAire",
+  "items": [
+   {
+    "icon": "flag",
+    "c": "#F2A93B",
+    "t": "Nombres reales de los congresos",
+    "d": "Evento, ciudad y fecha + fotos. Con eso armamos las páginas SEO."
+   },
+   {
+    "icon": "star",
+    "c": "#F2A93B",
+    "t": "Enlace de reseñas de Google",
+    "d": "Para que los Doctores PAL puedan dejar su opinión desde el sitio."
+   },
+   {
+    "icon": "wifi",
+    "c": "#F2A93B",
+    "t": "Correo de contacto",
+    "d": "Para sumarlo junto al WhatsApp en cada sección."
+   },
+   {
+    "icon": "chart",
+    "c": "#38A0F0",
+    "t": "Acceso a Analytics y Search Console",
+    "d": "Para medir visitas, contactos y posiciones desde el día uno."
+   },
+   {
+    "icon": "box",
+    "c": "#38A0F0",
+    "t": "Videos y fotos propias",
+    "d": "Demostraciones y material del equipo para la galería."
+   },
+   {
+    "icon": "cpu",
+    "c": "#38A0F0",
+    "t": "Decisión de publicación",
+    "d": "Dominio actual + redirecciones: definimos la ruta técnica juntos."
+   }
+  ]
+ },
+ {
+  "type": "diagram",
+  "module": "Módulo 4",
+  "ac": "#7ECBFF",
+  "kind": "steps",
+  "title": "De aquí al lanzamiento",
+  "subtitle": "Tres semanas desde la entrega de materiales.",
+  "items": [
+   {
+    "n": "1",
+    "t": "Semana 1 · Contenidos",
+    "sub": "Recibimos fotos, textos de congresos y accesos"
+   },
+   {
+    "n": "2",
+    "t": "Semana 2 · Ajustes",
+    "sub": "Revisan el sitio y hacemos una ronda de cambios"
+   },
+   {
+    "n": "3",
+    "t": "Semana 3 · SEO y Google",
+    "sub": "Congresos, Perfil de Empresa, Analytics y redirecciones"
+   },
+   {
+    "n": "4",
+    "t": "Lanzamiento",
+    "sub": "Publicamos, verificamos y entregamos guía de uso"
+   }
+  ]
+ },
+ {
+  "type": "concept",
+  "module": "Módulo 4",
+  "ac": "#7ECBFF",
+  "icon": "refresh",
+  "title": "Y después del lanzamiento",
+  "text": "Un sitio que no se actualiza deja de posicionar. Los planes mensuales mantienen la web al día y, sobre todo, publican congresos nuevos cada mes para que Google siga premiando el contenido fresco.",
+  "highlight": "Cada congreso publicado sigue trayendo cirujanos meses después. Es crecimiento en piloto automático."
+ },
+ {
+  "type": "closing",
+  "title": "El sitio ya existe.",
+  "subtitle": "Está construido, medido y listo para publicar.\nSolo falta llenarlo con lo que ustedes ya tienen: sus congresos, sus videos y su voz.",
+  "quote": "“El objetivo no es vender por la web. Es que un cirujano los encuentre, confíe, y les escriba.”"
+ }
+];
+
+// ── SLIDE COMPONENTS ──────────────────────────────────────────────────────
+
+const TitleSlide = ({data}) => (
+  <div style={SR({display:'flex',height:'100%',alignItems:'center',padding:V('0 100px','48px 24px'),zIndex:2})}>
+    <div className="bg-art"><BgGlobe opacity={.05}/></div>
+    <P style={{flex:1.4}}>
+      <div style={{fontSize:V(12,11),color:T,letterSpacing:V(4,2),textTransform:'uppercase',fontWeight:700,marginBottom:20}}>{data.tag}</div>
+      <h1 style={{fontFamily:"'Fraunces',serif",fontSize:V(72,40),lineHeight:1.05,margin:'0 0 28px',whiteSpace:'pre-line'}}>{data.title}</h1>
+      <p style={{fontSize:V(22,17),color:G,maxWidth:680,lineHeight:1.65,whiteSpace:'pre-line',marginBottom:32}}>{data.subtitle}</p>
+      <div style={{fontSize:13,color:`${G}80`,fontStyle:'italic'}}>{data.author}</div>
+    </P>
+    {!MOB&&<P style={{flex:.8,display:'flex',justifyContent:'center',opacity:.06}}>
+      <div style={{width:380,height:380}}>{Ico.globe(T)}</div>
+    </P>}
+  </div>
+);
+
+const ImpactSlide = ({data}) => (
+  <div style={SR({padding:V('0 100px','32px 20px'),height:'100%',display:'flex',flexDirection:'column',justifyContent:'center',zIndex:2})}>
+    <div className="bg-art"><BgGlobe opacity={.03}/></div>
+    <P>
+      <h2 style={{fontFamily:"'Fraunces',serif",fontSize:V(52,30),marginBottom:V(44,24),color:W}}>{data.title}</h2>
+      <div style={{display:'grid',gridTemplateColumns:V('1fr 1fr','1fr'),gap:V(22,12),marginBottom:V(36,22)}}>
+        {data.stats.map((s,i)=>(
+          <div key={i} style={{background:BG2,padding:V('28px 30px','18px 18px'),borderRadius:14,border:`1px solid ${BDR}`,display:'flex',gap:V(18,14),alignItems:'flex-start'}}>
+            <div style={{fontFamily:"'Fraunces',serif",fontSize:V(42,30),fontWeight:900,color:T,lineHeight:1,flexShrink:0}}>{s.n}</div>
+            <div>
+              <div style={{fontSize:V(18,15),lineHeight:1.5,color:W,marginBottom:5}}>{s.d}</div>
+              <div style={{fontSize:12,color:`${G}80`}}>{s.src}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div style={{background:`${T}10`,border:`1px solid ${T}30`,borderRadius:12,padding:V('18px 26px','14px 16px'),fontSize:V(19,15),color:W,fontStyle:'italic',display:'flex',gap:14,alignItems:'center'}}>
+        <div style={{width:24,height:24,flexShrink:0,opacity:.7}}>{Ico.zap(T)}</div> {data.quote}
+      </div>
+    </P>
+  </div>
+);
+
+const AgendaSlide = ({data}) => (
+  <div style={SR({padding:V('0 100px','32px 20px'),height:'100%',display:'flex',flexDirection:'column',justifyContent:'center',zIndex:2})}>
+    <P>
+      <h2 style={{fontFamily:"'Fraunces',serif",fontSize:V(52,30),textAlign:'center',marginBottom:V(44,24)}}>{data.title}</h2>
+      <div style={{display:'grid',gridTemplateColumns:V('repeat(3,1fr)','1fr 1fr'),gap:V(18,10)}}>
+        {data.modules.map(m=>(
+          <div key={m.num} style={{background:`${T}06`,border:`1px solid ${T}22`,padding:V('26px 24px','16px 12px'),borderRadius:16,textAlign:'center'}}>
+            <div style={{fontSize:V(40,28),fontFamily:"'Fraunces',serif",color:T,marginBottom:V(10,6),fontWeight:900}}>0{m.num}</div>
+            <h3 style={{fontSize:V(18,14),marginBottom:7,color:W}}>{m.title}</h3>
+            <p style={{color:G,fontSize:V(14,12),lineHeight:1.5,margin:0}}>{m.desc}</p>
+          </div>
+        ))}
+      </div>
+    </P>
+  </div>
+);
+
+const ModuleTitleSlide = ({data}) => (
+  <div style={SR({display:'flex',height:'100%',alignItems:'center',padding:V('0 100px','48px 24px'),zIndex:2})}>
+    <div className="bg-art"><BgGlobe opacity={.05}/></div>
+    <P style={{flex:1.5}}>
+      <div style={{display:'inline-flex',alignItems:'center',gap:8,background:`${T}15`,border:`1px solid ${T}40`,borderRadius:100,padding:'6px 18px',fontSize:13,color:T,fontWeight:700,letterSpacing:2,textTransform:'uppercase',marginBottom:24}}>
+        MODULE {data.num}
+      </div>
+      <h1 style={{fontFamily:"'Fraunces',serif",fontSize:V(64,36),lineHeight:1.05,margin:'0 0 32px'}}>{data.title}</h1>
+      <div style={{background:BG2,border:`1px solid ${BDR}`,borderRadius:12,padding:V('18px 24px','14px 16px'),fontSize:V(21,16),color:G,fontStyle:'italic',display:'flex',gap:14,alignItems:'center'}}>
+        <div style={{width:22,height:22,flexShrink:0,opacity:.6}}>{Ico[data.icon]?Ico[data.icon](T):null}</div>
+        {data.question}
+      </div>
+    </P>
+  </div>
+);
+
+const ConceptSlide = ({data}) => (
+  <div style={SR({display:'flex',height:'100%',alignItems:'center',padding:V('0 100px','40px 22px'),gap:V(80,0),zIndex:2})}>
+    <div className="bg-art"><BgGlobe opacity={.035}/></div>
+    <P style={{flex:1.5}}>
+      <ModuleTag module={data.module}/>
+      <h2 style={{fontFamily:"'Fraunces',serif",fontSize:V(52,30),color:T,marginBottom:V(28,18),lineHeight:1.1}}>{data.title}</h2>
+      <p style={{fontSize:V(22,16),lineHeight:1.7,color:W,margin:'0 0 24px'}}>{data.text}</p>
+      {data.highlight&&(
+        <div style={{background:`${AM}10`,border:`1px solid ${AM}35`,borderRadius:10,padding:V('14px 20px','12px 14px'),fontSize:V(17,14),color:AM,display:'flex',gap:12,alignItems:'center'}}>
+          <div style={{width:18,height:18,flexShrink:0}}>{Ico.zap(AM)}</div> {data.highlight}
+        </div>
+      )}
+    </P>
+    {!MOB&&<P style={{flex:.65,display:'flex',justifyContent:'center',opacity:.07}}>
+      <div style={{width:340,height:340}}>{Ico[data.icon]?Ico[data.icon](T):null}</div>
+    </P>}
+  </div>
+);
+
+const CaseSlide = ({data}) => (
+  <div style={SR({display:'flex',height:'100%',alignItems:'center',padding:V('0 100px','40px 22px'),gap:V(50,0),zIndex:2})}>
+    {!MOB&&<P style={{flex:.6,display:'flex',justifyContent:'center',opacity:.2}}>
+      <div style={{width:240,height:240}}>{Ico[data.icon]?Ico[data.icon](RD):null}</div>
+    </P>}
+    <P style={{flex:1.8}}>
+      <ModuleTag module={data.module} color={data.icon==='award'?T:RD}/>
+      <h2 style={{fontFamily:"'Fraunces',serif",fontSize:V(42,26),marginBottom:V(24,16)}}>{data.title}</h2>
+      <div style={{background:`${RD}10`,borderLeft:`5px solid ${RD}`,padding:V('18px 22px','14px 14px'),borderRadius:'0 12px 12px 0',marginBottom:14}}>
+        <div style={{fontSize:11,color:RD,fontWeight:700,letterSpacing:2,textTransform:'uppercase',marginBottom:8}}>The challenge</div>
+        <p style={{margin:0,fontSize:V(17,14),lineHeight:1.65}}>{data.problem}</p>
+      </div>
+      <div style={{background:`${T}10`,borderLeft:`5px solid ${T}`,padding:V('18px 22px','14px 14px'),borderRadius:'0 12px 12px 0',marginBottom:12}}>
+        <div style={{fontSize:11,color:T,fontWeight:700,letterSpacing:2,textTransform:'uppercase',marginBottom:8}}>The solution</div>
+        <p style={{margin:0,fontSize:V(17,14),lineHeight:1.65}}>{data.solution}</p>
+      </div>
+      <div style={{fontSize:V(15,13),color:AM,fontStyle:'italic',display:'flex',gap:8,alignItems:'flex-start'}}>
+        <div style={{width:16,height:16,flexShrink:0,marginTop:2}}>{Ico.zap(AM)}</div> {data.lesson}
+      </div>
+    </P>
+  </div>
+);
+
+const ComparisonSlide = ({data}) => (
+  <div style={SR({padding:V('0 80px','32px 20px'),height:'100%',display:'flex',flexDirection:'column',justifyContent:'center',zIndex:2})}>
+    <P>
+      <ModuleTag module={data.module}/>
+      <h2 style={{fontFamily:"'Fraunces',serif",fontSize:V(44,26),marginBottom:V(28,18)}}>{data.title}</h2>
+      <div style={{display:'grid',gridTemplateColumns:V('1fr 1fr','1fr'),gap:V(24,14)}}>
+        {[data.left,data.right].map((side,si)=>(
+          <div key={si} style={{background:BG2,borderRadius:16,border:`1px solid ${side.color}30`,overflow:'hidden'}}>
+            <div style={{background:`${side.color}15`,padding:'14px 22px',fontSize:15,fontWeight:700,color:side.color,borderBottom:`1px solid ${side.color}20`}}>
+              {side.label}
+            </div>
+            <div style={{padding:'16px 20px',display:'flex',flexDirection:'column',gap:12}}>
+              {side.items.map((item,i)=>(
+                <div key={i} style={{display:'flex',gap:10,alignItems:'flex-start'}}>
+                  <div style={{fontSize:12,fontWeight:700,color:side.color,minWidth:V(100,82),flexShrink:0,paddingTop:2}}>{item.k}</div>
+                  <div style={{fontSize:V(14,13),color:G,lineHeight:1.5}}>{item.v}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </P>
+  </div>
+);
+
+const WindowsGridSlide = () => (
+  <div style={SR({padding:V('0 80px','32px 14px'),height:'100%',display:'flex',flexDirection:'column',justifyContent:'center',zIndex:2})}>
+    <P>
+      <ModuleTag module="Module 2"/>
+      <h2 style={{fontFamily:"'Fraunces',serif",fontSize:V(40,24),marginBottom:6}}>Solberg's Nine Strategic Windows</h2>
+      <p style={{color:G,fontSize:V(14,12),marginBottom:22}}>Source: Solberg (1997) — Industry Globalism × Firm Preparedness for Internationalization</p>
+      <div style={{display:'grid',gridTemplateColumns:V('140px 1fr 1fr 1fr','62px 1fr 1fr 1fr'),gap:2}}>
+        {/* Header row */}
+        <div/>
+        {['Local Industry','Potentially Global','Global Industry'].map((h,i)=>(
+          <div key={i} style={{background:`${BL}12`,padding:V('10px 14px','8px 4px'),borderRadius:'8px 8px 0 0',fontSize:V(13,10),fontWeight:700,color:BL,textAlign:'center',border:`1px solid ${BL}25`}}>{h}</div>
+        ))}
+        {/* Rows */}
+        {[
+          { label:'Mature Firm', cells:[
+            {n:'3',t:'Enter new business',c:T},
+            {n:'6',t:'Prepare for globalization',c:AM},
+            {n:'9',t:'Strengthen global position',c:T2},
+          ]},
+          { label:'Adolescent Firm', cells:[
+            {n:'2',t:'Consolidate export markets',c:T},
+            {n:'5',t:'Consider international expansion',c:AM},
+            {n:'8',t:'Seek global alliances',c:AM},
+          ]},
+          { label:'Immature Firm', cells:[
+            {n:'1',t:'Stay at home',c:RD},
+            {n:'4',t:'Seek niches internationally',c:AM},
+            {n:'7',t:'Prepare for buyout',c:RD},
+          ]},
+        ].map((row,ri)=>(
+          <React.Fragment key={ri}>
+            <div style={{display:'flex',alignItems:'center',justifyContent:'flex-end',padding:'0 12px 0 0',fontSize:V(13,10),fontWeight:700,color:G,textAlign:'right'}}>{row.label}</div>
+            {row.cells.map((cell,ci)=>(
+              <div key={ci} style={{background:BG2,padding:V('16px 14px','10px 4px'),border:`1px solid ${cell.c}25`,textAlign:'center',borderRadius:ri===0&&ci===0?'0':(ri===2&&ci===2?'0 0 8px 0':'0')}}>
+                <div style={{fontFamily:"'Fraunces',serif",fontSize:V(28,18),fontWeight:900,color:cell.c,lineHeight:1,marginBottom:6}}>{cell.n}</div>
+                <div style={{fontSize:V(13,10),color:G,lineHeight:1.4}}>{cell.t}</div>
+              </div>
+            ))}
+          </React.Fragment>
+        ))}
+      </div>
+      <p style={{color:`${G}80`,fontSize:12,marginTop:12,fontStyle:'italic'}}>Window 1 = Stay home · Window 9 = Global dominance. Know which window you're in before deciding strategy.</p>
+    </P>
+  </div>
+);
+
+const GlocalVennSlide = () => (
+  <div style={SR({padding:V('0 80px','32px 20px'),height:'100%',display:'flex',flexDirection:'column',justifyContent:'center',zIndex:2})}>
+    <P>
+      <ModuleTag module="Module 3"/>
+      <h2 style={{fontFamily:"'Fraunces',serif",fontSize:V(42,26),marginBottom:V(28,18)}}>The Glocalization Framework</h2>
+      <div style={{display:'flex',flexDirection:V('row','column'),gap:V(32,20),alignItems:'center'}}>
+        {/* Venn-style diagram */}
+        <div style={{position:'relative',width:V(380,'100%'),maxWidth:380,height:V(220,190),flexShrink:0}}>
+          {/* Global circle */}
+          <div style={{position:'absolute',left:0,top:10,width:V(260,'66%'),height:V(200,170),borderRadius:'50%',background:`${BL}15`,border:`2px solid ${BL}40`,display:'flex',flexDirection:'column',alignItems:'flex-start',justifyContent:'center',paddingLeft:V(24,16)}}>
+            <div style={{fontSize:V(13,11),fontWeight:700,color:BL,marginBottom:8}}>GLOBAL</div>
+            <div style={{fontSize:V(12,10),color:G,lineHeight:1.5}}>Low-cost production<br/>Global roll-out<br/>Low complexity</div>
+          </div>
+          {/* Local circle */}
+          <div style={{position:'absolute',right:0,top:10,width:V(260,'66%'),height:V(200,170),borderRadius:'50%',background:`${T}15`,border:`2px solid ${T}40`,display:'flex',flexDirection:'column',alignItems:'flex-end',justifyContent:'center',paddingRight:V(24,16)}}>
+            <div style={{fontSize:V(13,11),fontWeight:700,color:T,marginBottom:8,textAlign:'right'}}>LOCAL</div>
+            <div style={{fontSize:V(12,10),color:G,lineHeight:1.5,textAlign:'right'}}>Culturally close<br/>Flexible response<br/>Local penetration</div>
+          </div>
+          {/* Center */}
+          <div style={{position:'absolute',left:'50%',top:'50%',transform:'translate(-50%,-50%)',textAlign:'center',zIndex:5}}>
+            <div style={{fontFamily:"'Fraunces',serif",fontSize:22,fontWeight:900,color:W,lineHeight:1}}>GLOCAL</div>
+            <div style={{fontSize:11,color:`${W}80`}}>Global + Local</div>
+          </div>
+        </div>
+        {/* Right side explanation */}
+        <div style={{flex:1,display:'flex',flexDirection:'column',gap:14}}>
+          {[
+            {t:'Think Global',    d:'Standardize what scales: brand identity, core product, production systems, technology stack.',      c:BL},
+            {t:'Act Local',      d:'Adapt what connects: language, tone, pricing, distribution channel, cultural references, legal compliance.',c:T},
+            {t:'The Sweet Spot', d:'GLOCAL firms achieve global cost advantages while winning local consumer hearts. McDonald\'s. Unilever. Samsung.',c:AM},
+          ].map((item,i)=>(
+            <div key={i} style={{background:BG2,padding:'16px 20px',borderRadius:12,border:`1px solid ${item.c}25`}}>
+              <div style={{fontSize:15,fontWeight:700,color:item.c,marginBottom:5}}>{item.t}</div>
+              <div style={{fontSize:14,color:G,lineHeight:1.5}}>{item.d}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </P>
+  </div>
+);
+
+const ValueChainVisualSlide = () => (
+  <div style={SR({padding:V('0 80px','32px 20px'),height:'100%',display:'flex',flexDirection:'column',justifyContent:'center',zIndex:2})}>
+    <div className="bg-art"><BgChain opacity={.03}/></div>
+    <P>
+      <ModuleTag module="Module 4"/>
+      <h2 style={{fontFamily:"'Fraunces',serif",fontSize:V(42,26),marginBottom:V(28,18)}}>A Simplified Value Chain</h2>
+      {/* Chain arrows */}
+      <div style={{display:'flex',flexDirection:V('row','column'),gap:0,marginBottom:24,alignItems:'stretch'}}>
+        {[
+          {label:'R&D',      c:'#e05252',  sub:'Technology · Research · Patents · Product features · Engineering',},
+          {label:'Production',c:AM,        sub:'Purchasing · Scale economies · Component parts · Quality management'},
+          {label:'Marketing', c:BL,        sub:'Distribution · Pricing · Communication · Brand positioning'},
+          {label:'Sales & Service',c:T,    sub:'Sales force · Logistics · Customer service · Terms of payment'},
+        ].map((s,i)=>(
+          <React.Fragment key={i}>
+            <div style={{flex:1,background:BG2,padding:V('18px 16px','14px 14px'),border:`1px solid ${s.c}35`,borderRadius:V(i===0?'12px 0 0 12px':i===3?'0 12px 12px 0':'0',i===0?'12px 12px 0 0':i===3?'0 0 12px 12px':'0'),textAlign:'center'}}>
+              <div style={{fontFamily:"'Fraunces',serif",fontSize:V(20,16),fontWeight:700,color:s.c,marginBottom:8}}>{s.label}</div>
+              <div style={{fontSize:12,color:G,lineHeight:1.6}}>{s.sub}</div>
+            </div>
+            {i<3&&(
+              <div style={{display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0,zIndex:5}}>
+                <div style={{background:BG,padding:'0 2px',transform:V('none','rotate(90deg)')}}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke={G} strokeWidth="1.5" strokeLinecap="round" width="20" height="20">
+                    <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                  </svg>
+                </div>
+              </div>
+            )}
+          </React.Fragment>
+        ))}
+      </div>
+      {/* Upstream / Downstream label */}
+      <div style={{display:'flex',marginBottom:16}}>
+        <div style={{flex:1,textAlign:'center',fontSize:V(13,11),color:RD,fontWeight:700,letterSpacing:2,textTransform:'uppercase',borderRight:`1px solid ${BDR}`,paddingRight:16}}>{V('← UPSTREAM','↑ UPSTREAM')}</div>
+        <div style={{flex:1,textAlign:'center',fontSize:V(13,11),color:T,fontWeight:700,letterSpacing:2,textTransform:'uppercase',paddingLeft:16}}>{V('DOWNSTREAM →','DOWNSTREAM ↓')}</div>
+      </div>
+      {/* Key insight */}
+      <div style={{display:'grid',gridTemplateColumns:V('1fr 1fr','1fr'),gap:V(16,12)}}>
+        <div style={{background:`${RD}08`,border:`1px solid ${RD}25`,borderRadius:10,padding:'14px 18px'}}>
+          <div style={{fontSize:13,fontWeight:700,color:RD,marginBottom:6}}>CENTRALIZE UPSTREAM</div>
+          <div style={{fontSize:14,color:G,lineHeight:1.5}}>R&D and production benefit from global scale economies, IP concentration, and quality control. Keep them in one or few locations.</div>
+        </div>
+        <div style={{background:`${T}08`,border:`1px solid ${T}25`,borderRadius:10,padding:'14px 18px'}}>
+          <div style={{fontSize:13,fontWeight:700,color:T,marginBottom:6}}>DECENTRALIZE DOWNSTREAM</div>
+          <div style={{fontSize:14,color:G,lineHeight:1.5}}>Marketing and sales must speak local. Cultural fit, customer relationships, and speed of response require local presence and autonomy.</div>
+        </div>
+      </div>
+    </P>
+  </div>
+);
+
+const FiveStageModelSlide = () => (
+  <div style={SR({padding:V('0 80px','32px 18px'),height:'100%',display:'flex',flexDirection:'column',justifyContent:'center',zIndex:2})}>
+    <P>
+      <ModuleTag module="Module 5"/>
+      <h2 style={{fontFamily:"'Fraunces',serif",fontSize:V(42,24),marginBottom:V(28,18)}}>The 5-Stage Global Marketing Decision Model</h2>
+      <div style={{display:'flex',flexDirection:'column',gap:10,maxWidth:900,margin:'0 auto',width:'100%'}}>
+        {[
+          {n:'I',  t:'The Decision Whether to Internationalize', d:'Should we go? Analyze firm competences vs industry globalism via the 9 windows model.',c:T},
+          {n:'II', t:'Deciding Which Markets to Enter',          d:'SWOT analysis, market size estimation, segmentation, and international market selection.',c:BL},
+          {n:'III',t:'Market Entry Strategies',                  d:'Export modes (low control) → Intermediate modes (shared) → Hierarchical modes (high control).',c:AM},
+          {n:'IV', t:'Designing the Global Marketing Programme', d:'The 4Ps adapted globally: Product, Price, Place, Promotion — per country, per year.',c:T2},
+          {n:'V',  t:'Implementing & Coordinating the Programme',d:'Budget, organization structure, cross-border negotiation, and marketing control systems.',c:RD},
+        ].map((stage,i)=>(
+          <div key={i} style={{display:'flex',gap:V(16,10),alignItems:'center'}}>
+            <div style={{fontFamily:"'Fraunces',serif",fontSize:V(28,20),fontWeight:900,color:stage.c,width:V(36,26),flexShrink:0,textAlign:'center'}}>{stage.n}</div>
+            <div style={{flex:1,background:BG2,padding:V('14px 20px','12px 14px'),borderRadius:10,border:`1px solid ${stage.c}25`,display:'flex',gap:16,alignItems:'center'}}>
+              <div style={{flex:1}}>
+                <div style={{fontSize:V(16,14),fontWeight:700,color:stage.c,marginBottom:4}}>{stage.t}</div>
+                <div style={{fontSize:V(13,12),color:G,lineHeight:1.5}}>{stage.d}</div>
+              </div>
+            </div>
+            {i<4&&!MOB&&<div style={{width:12,height:12,flexShrink:0,opacity:.4}}>{Ico.arrow(G)}</div>}
+          </div>
+        ))}
+      </div>
+    </P>
+  </div>
+);
+
+const EntryModesSlide = () => (
+  <div style={SR({padding:V('0 80px','32px 20px'),height:'100%',display:'flex',flexDirection:'column',justifyContent:'center',zIndex:2})}>
+    <P>
+      <ModuleTag module="Module 5"/>
+      <h2 style={{fontFamily:"'Fraunces',serif",fontSize:V(42,26),marginBottom:V(28,18)}}>Market Entry Mode Strategies</h2>
+      <div style={{display:'grid',gridTemplateColumns:V('1fr 1fr 1fr','1fr'),gap:V(18,14)}}>
+        {[
+          {label:'Export Modes', c:T, control:'Low Control', risk:'Low Risk', flex:'High Flexibility',
+           examples:['Direct exporting via agents or distributors','Indirect exporting via trading companies','Online direct sales to foreign consumers'],
+           brands:['Smaller Colombian brands exporting coffee','A Bogotá designer selling on Etsy globally']},
+          {label:'Intermediate Modes', c:AM, control:'Shared Control', risk:'Shared Risk', flex:'Medium Flexibility',
+           examples:['Licensing (pay to use brand/IP)','Franchising (replicate the model)','Joint ventures (co-own an operation)','Strategic alliances'],
+           brands:['McDonald\'s franchising internationally','BBW franchising after Germany failure']},
+          {label:'Hierarchical Modes', c:RD, control:'High Control', risk:'High Risk', flex:'Low Flexibility',
+           examples:['Wholly owned subsidiary','Acquisition of a local firm','Greenfield investment (build from scratch)','Own retail stores globally'],
+           brands:['ZARA-owned stores worldwide','Samsung\'s own manufacturing plants']},
+        ].map((mode,i)=>(
+          <div key={i} style={{background:BG2,borderRadius:14,border:`1px solid ${mode.c}30`,overflow:'hidden'}}>
+            <div style={{background:`${mode.c}15`,padding:'14px 18px',borderBottom:`1px solid ${mode.c}20`}}>
+              <div style={{fontSize:17,fontWeight:700,color:mode.c,marginBottom:8}}>{mode.label}</div>
+              <div style={{display:'flex',gap:6,flexWrap:'wrap'}}>
+                {[mode.control, mode.risk, mode.flex].map((tag,ti)=>(
+                  <span key={ti} style={{background:`${mode.c}20`,color:mode.c,fontSize:11,fontWeight:600,padding:'2px 8px',borderRadius:100}}>{tag}</span>
+                ))}
+              </div>
+            </div>
+            <div style={{padding:'14px 16px'}}>
+              {mode.examples.map((ex,ei)=>(
+                <div key={ei} style={{display:'flex',gap:8,alignItems:'flex-start',marginBottom:7}}>
+                  <div style={{width:5,height:5,borderRadius:'50%',background:mode.c,flexShrink:0,marginTop:7}}/>
+                  <div style={{fontSize:13,color:G,lineHeight:1.5}}>{ex}</div>
+                </div>
+              ))}
+              <div style={{marginTop:12,borderTop:`1px solid ${BDR}`,paddingTop:10}}>
+                {mode.brands.map((b,bi)=>(
+                  <div key={bi} style={{fontSize:12,color:`${mode.c}90`,fontStyle:'italic',marginBottom:4}}>→ {b}</div>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </P>
+  </div>
+);
+
+const TakeawaysSlide = ({data}) => (
+  <div style={SR({padding:V('0 80px','32px 20px'),height:'100%',display:'flex',flexDirection:'column',justifyContent:'center',zIndex:2})}>
+    <div className="bg-art"><BgGlobe opacity={.04}/></div>
+    <P>
+      <h2 style={{fontFamily:"'Fraunces',serif",fontSize:V(52,28),marginBottom:V(36,22),textAlign:'center'}}>{data.title}</h2>
+      <div style={{display:'flex',flexDirection:'column',gap:V(14,10),maxWidth:900,margin:'0 auto',width:'100%'}}>
+        {data.items.map((item,i)=>(
+          <div key={i} style={{background:BG2,padding:V('18px 24px','14px 14px'),borderRadius:14,border:`1px solid ${item.c}25`,display:'flex',gap:V(20,12),alignItems:'center'}}>
+            <div style={{width:V(36,26),height:V(36,26),flexShrink:0,opacity:.85}}>{Ico[item.icon]?Ico[item.icon](item.c):null}</div>
+            <div style={{flex:1}}>
+              <div style={{fontSize:V(17,15),fontWeight:700,color:item.c,marginBottom:4}}>{item.t}</div>
+              <div style={{fontSize:V(15,13),color:G,lineHeight:1.5}}>{item.d}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </P>
+  </div>
+);
+
+const DiscussionSlide = ({data}) => (
+  <div style={SR({padding:V('0 100px','32px 20px'),height:'100%',display:'flex',flexDirection:'column',justifyContent:'center',zIndex:2})}>
+    <P>
+      <h2 style={{fontFamily:"'Fraunces',serif",fontSize:V(48,28),marginBottom:V(36,22),color:T}}>{data.title}</h2>
+      <div style={{display:'flex',flexDirection:'column',gap:V(18,12)}}>
+        {data.questions.map((q,i)=>(
+          <div key={i} style={{background:BG2,padding:V('20px 24px','14px 16px'),borderRadius:14,border:`1px solid ${BDR}`,display:'flex',gap:V(18,12),alignItems:'flex-start'}}>
+            <div style={{fontFamily:"'Fraunces',serif",fontSize:V(32,22),fontWeight:900,color:T,lineHeight:1,flexShrink:0,minWidth:V(32,24)}}>{i+1}</div>
+            <div style={{fontSize:V(19,15),lineHeight:1.6,color:W}}>{q}</div>
+          </div>
+        ))}
+      </div>
+      {data.resource && (
+        <div style={{marginTop:V(28,18),display:'flex',alignItems:'center',gap:14,background:`${T}0d`,border:`1px solid ${T}35`,borderRadius:14,padding:V('16px 24px','13px 16px')}}>
+          <div style={{width:22,height:22,flexShrink:0}}>{Ico.link(T)}</div>
+          <div style={{fontSize:V(16,14),color:G,lineHeight:1.5}}>
+            {data.resource.label}{' '}
+            <a href={data.resource.url} target="_blank" rel="noopener noreferrer" style={{color:T2,fontWeight:700,textDecoration:'none',borderBottom:`1px solid ${T2}60`}}>{data.resource.name} →</a>
+          </div>
+        </div>
+      )}
+    </P>
+  </div>
+);
+
+const ExerciseSlide = ({data}) => {
+  const [revealed,setRevealed] = useState(false);
+  return(
+    <div style={SR({padding:V('0 100px','32px 20px'),height:'100%',display:'flex',flexDirection:'column',justifyContent:'center',maxWidth:1100,margin:'0 auto',zIndex:2})}>
+      <P>
+        <ModuleTag module={data.module}/>
+        <h2 style={{fontFamily:"'Fraunces',serif",fontSize:V(40,24),color:T,textAlign:'center',marginBottom:22}}>{data.title}</h2>
+        <div style={{fontSize:V(22,16),lineHeight:1.55,textAlign:'center',marginBottom:V(32,20),color:W}}>{data.question}</div>
+        <div style={{display:'flex',flexDirection:'column',gap:12,marginBottom:V(28,20)}}>
+          {data.options.map((opt,i)=>(
+            <div key={i} style={{padding:V('18px 22px','14px 16px'),borderRadius:12,border:revealed?(i===data.correct?`2px solid ${T}`:`1px solid ${RD}30`):`1px solid ${BDR}`,background:revealed?(i===data.correct?`${T}12`:`${RD}08`):BG2,fontSize:V(18,15),transition:'all .25s',color:revealed?(i===data.correct?T:G):W}}>
+              {opt}
+            </div>
+          ))}
+        </div>
+        <div style={{textAlign:'center'}}>
+          {!revealed?(
+            <button onClick={()=>setRevealed(true)} style={{background:T,color:'#000',border:'none',padding:'15px 42px',fontSize:16,fontWeight:700,borderRadius:100,cursor:'pointer',fontFamily:'inherit'}}>
+              Reveal Answer
+            </button>
+          ):(
+            <div style={{background:`${T}12`,border:`1px solid ${T}35`,padding:V('18px 24px','14px 16px'),borderRadius:12,color:T,fontSize:V(17,14),lineHeight:1.6,textAlign:'left'}}>
+              <strong>Explanation:</strong> {data.explanation}
+            </div>
+          )}
+        </div>
+      </P>
+    </div>
+  );
+};
+
+const QuizIntroSlide = ({data,onStart}) => (
+  <div style={SR({display:'flex',height:'100%',alignItems:'center',justifyContent:'center',flexDirection:'column',padding:V(0,'48px 24px'),zIndex:2})}>
+    <div className="bg-art"><BgGlobe opacity={.05}/></div>
+    <P style={{textAlign:'center'}}>
+      <div style={{width:V(80,60),height:V(80,60),margin:'0 auto 28px',opacity:.8}}>{Ico.target(T)}</div>
+      <h1 style={{fontFamily:"'Fraunces',serif",fontSize:V(68,38),marginBottom:14}}>{data.title}</h1>
+      <p style={{fontSize:V(22,16),color:G,marginBottom:V(48,32)}}>{data.subtitle}</p>
+      <button onClick={onStart} style={{background:T,color:'#000',border:'none',padding:'18px 56px',fontSize:20,fontWeight:700,borderRadius:100,cursor:'pointer',fontFamily:'inherit'}}>
+        Start Assessment →
+      </button>
+    </P>
+  </div>
+);
+
+const QuizSlide = ({data,onFinish}) => {
+  const [current,setCurrent]=useState(0);
+  const [answers,setAnswers]=useState({});
+  const [done,setDone]=useState(false);
+
+  const answer=(idx)=>{
+    if(answers[current]!==undefined) return;
+    setAnswers(p=>({...p,[current]:idx}));
+  };
+  const next=()=>{
+    if(current<data.questions.length-1) setCurrent(c=>c+1);
+    else setDone(true);
+  };
+
+  if(done){
+    const score=Object.keys(answers).filter(k=>answers[k]===data.questions[k].correct).length;
+    const pct=Math.round((score/data.questions.length)*100);
+    const rating=pct>=90?{l:'Listos para publicar 🚀',c:T}:pct>=70?{l:'Solid understanding — keep going ✅',c:BL}:pct>=50?{l:'Getting there — review the slides ⚠️',c:AM}:{l:'Needs reinforcement — revisar la propuesta 🔴',c:RD};
+    return(
+      <div style={SR({display:'flex',height:'100%',alignItems:'center',justifyContent:'center',flexDirection:'column',padding:V(0,'48px 24px'),zIndex:2})}>
+        <P style={{textAlign:'center'}}>
+          <div style={{fontFamily:"'Fraunces',serif",fontSize:V(96,64),color:rating.c,marginBottom:8}}>{score}/{data.questions.length}</div>
+          <div style={{fontFamily:"'Fraunces',serif",fontSize:V(32,22),color:rating.c,marginBottom:14}}>{rating.l}</div>
+          <div style={{fontSize:18,color:G,marginBottom:36}}>{pct}% correct answers</div>
+          <div style={{display:'flex',gap:V(10,8),justifyContent:'center',flexWrap:'wrap',maxWidth:700,marginBottom:36}}>
+            {data.questions.map((q,i)=>(
+              <div key={i} style={{width:V(44,36),height:V(44,36),borderRadius:'50%',display:'flex',alignItems:'center',justifyContent:'center',background:answers[i]===q.correct?`${T}25`:`${RD}20`,border:`2px solid ${answers[i]===q.correct?T:RD}`,fontSize:V(16,14),color:answers[i]===q.correct?T:RD,fontWeight:700}}>
+                {answers[i]===q.correct?'✓':'✗'}
+              </div>
+            ))}
+          </div>
+          <button onClick={onFinish} style={{background:T,color:'#000',border:'none',padding:'14px 40px',fontSize:16,fontWeight:700,borderRadius:100,cursor:'pointer',fontFamily:'inherit'}}>
+            Continue →
+          </button>
+        </P>
+      </div>
+    );
+  }
+
+  const q=data.questions[current];
+  const answered=answers[current]!==undefined;
+  return(
+    <div style={SR({padding:V('0 100px','32px 20px'),height:'100%',display:'flex',flexDirection:'column',justifyContent:'center',zIndex:2})}>
+      <P>
+        <div style={{display:'flex',justifyContent:'space-between',marginBottom:20,alignItems:'center',gap:14}}>
+          <div style={{fontSize:12,color:G,fontWeight:700,letterSpacing:2}}>QUESTION {current+1} / {data.questions.length}</div>
+          <div style={{width:V(220,100),height:5,background:BG2,borderRadius:3,overflow:'hidden'}}>
+            <div style={{height:'100%',background:`linear-gradient(90deg,${T},${T2})`,width:`${((current+1)/data.questions.length)*100}%`,transition:'width .3s'}}/>
+          </div>
+        </div>
+        <h3 style={{fontFamily:"'Fraunces',serif",fontSize:V(34,21),marginBottom:V(28,18),color:W,lineHeight:1.35}}>{q.q}</h3>
+        <div style={{display:'flex',flexDirection:'column',gap:11,marginBottom:24}}>
+          {q.opts.map((opt,i)=>{
+            let bg=BG2,border=`1px solid ${BDR}`,color=W;
+            if(answered){
+              if(i===q.correct){bg=`${T}15`;border=`2px solid ${T}`;color=T;}
+              else if(i===answers[current]){bg=`${RD}10`;border=`2px solid ${RD}`;color=RD;}
+            }
+            return(
+              <div key={i} onClick={()=>answer(i)} style={{padding:V('15px 20px','13px 14px'),borderRadius:10,border,background:bg,fontSize:V(18,15),color,cursor:answered?'default':'pointer',transition:'all .2s'}}>
+                {opt}
+              </div>
+            );
+          })}
+        </div>
+        {answered&&(
+          <button onClick={next} style={{background:T,color:'#000',border:'none',padding:'13px 34px',fontSize:16,fontWeight:700,borderRadius:100,cursor:'pointer',fontFamily:'inherit'}}>
+            {current<data.questions.length-1?'Next Question →':'See Results →'}
+          </button>
+        )}
+      </P>
+    </div>
+  );
+};
+
+const ClosingSlide = ({data}) => (
+  <div style={SR({display:'flex',height:'100%',alignItems:'center',justifyContent:'center',flexDirection:'column',padding:V('0 120px','48px 24px'),textAlign:'center',zIndex:2})}>
+    <div className="bg-art"><BgGlobe opacity={.06}/></div>
+    <P>
+      <div style={{width:60,height:60,margin:'0 auto 28px',opacity:.7}}>{Ico.globe(T)}</div>
+      <h1 style={{fontFamily:"'Fraunces',serif",fontSize:V(62,34),marginBottom:20,lineHeight:1.1}}>{data.title}</h1>
+      <p style={{fontSize:V(20,16),color:G,marginBottom:V(40,28),whiteSpace:'pre-line',lineHeight:1.7}}>{data.subtitle}</p>
+      <div style={{background:`${T}10`,border:`1px solid ${T}30`,borderRadius:14,padding:V('22px 36px','16px 18px'),maxWidth:800,margin:'0 auto'}}>
+        <div style={{fontSize:V(18,15),color:W,fontStyle:'italic',lineHeight:1.7}}>{data.quote}</div>
+      </div>
+      <div style={{marginTop:V(40,28),fontSize:V(13,11),color:`${G}60`,letterSpacing:2,textTransform:'uppercase'}}>The Phone Market Estudio Web · Jose Martinez · WhatsApp +57 314 261 9842</div>
+    </P>
+  </div>
+);
+
+// ── DIAGRAM ───────────────────────────────────────────────────────────────
+const Diagram = ({kind,items,ac}) => {
+  const PAL=[ac,BL,AM,T2,RD,T]; const col=(i)=>PAL[i%PAL.length];
+  if(kind==='steps'){
+    const n=items.length,rowH=V(74,58),WD=1000,HT=n*rowH+16,x=46;
+    return (<svg viewBox={`0 0 ${WD} ${HT}`} width="100%" style={{maxHeight:V(430,350),display:'block'}}>
+      <line x1={x} y1={26} x2={x} y2={HT-26} stroke={ac+'44'} strokeWidth="2.5"/>
+      {items.map((it,i)=>{const cy=26+i*rowH+rowH/2,c=col(i);return(<g key={i}>
+        <circle cx={x} cy={cy} r="19" fill={c+'26'} stroke={c} strokeWidth="2.2"/>
+        <text x={x} y={cy} fill={c} fontSize="16" fontWeight="700" fontFamily="'Fraunces',serif" textAnchor="middle" dominantBaseline="middle">{it.n||(i+1)}</text>
+        <text x={x+40} y={cy-(it.sub?9:0)} fill={W} fontSize={V(17,13.5)} fontWeight="600" dominantBaseline="middle">{it.t}</text>
+        {it.sub&&<text x={x+40} y={cy+14} fill={G} fontSize={V(12.5,10.5)} dominantBaseline="middle">{it.sub}</text>}
+      </g>);})}
+    </svg>);
+  }
+  if(kind==='pillars'){
+    const n=items.length,WD=1000,gap=14,pw=(WD-gap*(n-1))/n,HT=280;
+    return (<svg viewBox={`0 0 ${WD} ${HT}`} width="100%" style={{maxHeight:V(280,250),display:'block'}}>
+      {items.map((it,i)=>{const x=i*(pw+gap),c=col(i);return(<g key={i}>
+        <rect x={x} y={16} width={pw} height={HT-34} rx="12" fill={c+'1c'} stroke={c+'55'} strokeWidth="1.5"/>
+        <rect x={x} y={16} width={pw} height={6} rx="3" fill={c}/>
+        <text x={x+pw/2} y={78} fill={c} fontSize={V(22,16)} fontWeight="800" fontFamily="'Fraunces',serif" textAnchor="middle">{it.n||(i+1)}</text>
+        <text x={x+pw/2} y={122} fill={W} fontSize={V(14.5,11)} fontWeight="700" textAnchor="middle">{it.t}</text>
+        {it.sub&&<text x={x+pw/2} y={150} fill={G} fontSize={V(11.5,9)} textAnchor="middle">{it.sub}</text>}
+      </g>);})}
+    </svg>);
+  }
+  if(kind==='tree'){
+    const WD=1000,HT=340,cx=WD/2,bw=150,bh=52;
+    const kids=items.slice(1);const n=kids.length;const gap=(WD-60-n*bw)/(n-1);
+    return (<svg viewBox={`0 0 ${WD} ${HT}`} width="100%" style={{maxHeight:V(340,300),display:'block'}}>
+      <rect x={cx-bw/2} y={14} width={bw} height={bh} rx="10" fill={ac+'26'} stroke={ac} strokeWidth="2"/>
+      <text x={cx} y={34} fill={W} fontSize="15" fontWeight="700" textAnchor="middle">{items[0].t}</text>
+      <text x={cx} y={52} fill={G} fontSize="11" textAnchor="middle">{items[0].sub}</text>
+      <line x1={cx} y1={66} x2={cx} y2={104} stroke={ac+'55'} strokeWidth="2"/>
+      <line x1={30+bw/2} y1={104} x2={WD-30-bw/2} y2={104} stroke={ac+'55'} strokeWidth="2"/>
+      {kids.map((k,i)=>{const x=30+i*(bw+gap),c=col(i+1),mx=x+bw/2;return(<g key={i}>
+        <line x1={mx} y1={104} x2={mx} y2={140} stroke={c+'55'} strokeWidth="2"/>
+        <rect x={x} y={140} width={bw} height={bh+14} rx="10" fill={c+'1c'} stroke={c+'55'} strokeWidth="1.4"/>
+        <text x={mx} y={166} fill={W} fontSize={V(13.5,11)} fontWeight="700" textAnchor="middle">{k.t}</text>
+        <text x={mx} y={186} fill={G} fontSize={V(11,9)} textAnchor="middle">{k.sub}</text>
+        {k.tag&&<text x={mx} y={202} fill={c} fontSize={V(10,8.5)} fontWeight="700" textAnchor="middle">{k.tag}</text>}
+      </g>);})}
+    </svg>);
+  }
+  return null;
+};
+const DiagramSlide = ({data}) => { const AC=data.ac||T; return (
+  <div style={SR({padding:V('0 70px','26px 16px'),height:'100%',display:'flex',flexDirection:'column',justifyContent:'center',zIndex:2})}>
+    <P>
+      {data.module&&<ModuleTag module={data.module} color={AC}/>}
+      <h2 style={{fontFamily:"'Fraunces',serif",fontSize:V(36,22),color:AC,marginBottom:V(4,3),lineHeight:1.1}}>{data.title}</h2>
+      {data.subtitle&&<p style={{color:G,fontSize:V(14,12),marginBottom:V(18,12)}}>{data.subtitle}</p>}
+      <Diagram kind={data.kind} items={data.items} ac={AC}/>
+      {data.note&&<p style={{color:G,fontSize:12,marginTop:12,fontStyle:'italic',opacity:.75}}>{data.note}</p>}
+    </P>
+  </div>
+); };
+
+// ── APP ────────────────────────────────────────────────────────────────────
+function App(){
+  const [cur,setCur]=useState(0);
+  const [quizDone,setQuizDone]=useState(false);
+  const [vw,setVw]=useState(window.innerWidth);
+  const total=SLIDES.length;
+  MOB = vw<=820; // refresh responsive flag before children render
+
+  const next=useCallback(()=>setCur(c=>Math.min(c+1,total-1)),[total]);
+  const prev=useCallback(()=>setCur(c=>Math.max(c-1,0)),[]);
+
+  useEffect(()=>{
+    const r=()=>setVw(window.innerWidth);
+    window.addEventListener('resize',r);
+    window.addEventListener('orientationchange',r);
+    return()=>{window.removeEventListener('resize',r);window.removeEventListener('orientationchange',r);};
+  },[]);
+
+  useEffect(()=>{
+    const h=e=>{
+      if(e.key==='ArrowRight'||e.key===' ') next();
+      if(e.key==='ArrowLeft') prev();
+      if(e.key==='f'||e.key==='F'){
+        if(!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{});
+        else document.exitFullscreen();
+      }
+    };
+    window.addEventListener('keydown',h);
+    return()=>window.removeEventListener('keydown',h);
+  },[next,prev]);
+
+  const s=SLIDES[cur];
+
+  // Touch swipe navigation (disabled on the quiz slide so a stray swipe can't lose quiz progress)
+  useEffect(()=>{
+    if(s.type==='quiz') return;
+    let sx=0,sy=0;
+    const ts=e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;};
+    const te=e=>{
+      const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+      if(Math.abs(dx)>70 && Math.abs(dx)>Math.abs(dy)*1.5){ if(dx<0) next(); else prev(); }
+    };
+    window.addEventListener('touchstart',ts,{passive:true});
+    window.addEventListener('touchend',te,{passive:true});
+    return()=>{window.removeEventListener('touchstart',ts);window.removeEventListener('touchend',te);};
+  },[next,prev,s.type]);
+
+  const renderSlide=()=>{
+    switch(s.type){
+      case 'title':            return <TitleSlide data={s}/>;
+      case 'impact':           return <ImpactSlide data={s}/>;
+      case 'agenda':           return <AgendaSlide data={s}/>;
+      case 'module_title':     return <ModuleTitleSlide data={s}/>;
+      case 'concept':          return <ConceptSlide data={s}/>;
+      case 'case':             return <CaseSlide data={s}/>;
+      case 'comparison':       return <ComparisonSlide data={s}/>;
+      case 'windows_grid':     return <WindowsGridSlide/>;
+      case 'glocal_venn':      return <GlocalVennSlide/>;
+      case 'value_chain_visual':return <ValueChainVisualSlide/>;
+      case 'five_stage_model': return <FiveStageModelSlide/>;
+      case 'entry_modes':      return <EntryModesSlide/>;
+      case 'takeaways':        return <TakeawaysSlide data={s}/>;
+      case 'discussion':       return <DiscussionSlide data={s}/>;
+      case 'exercise':         return <ExerciseSlide key={cur} data={s}/>;
+      case 'quiz_intro':       return <QuizIntroSlide data={s} onStart={next}/>;
+      case 'quiz':             return <QuizSlide key={cur} data={s} onFinish={()=>{setQuizDone(true);next();}}/>;
+      case 'closing':          return <ClosingSlide data={s}/>;
+      case 'diagram':          return <DiagramSlide data={s}/>;
+      default:                 return <TitleSlide data={s}/>;
+    }
+  };
+
+  // Module color based on current slide
+  const moduleColors = [T,T,T,T,BL,BL,BL,BL,BL,BL,AM,AM,AM,AM,AM,AM,T,T,T,T,T,BL,BL,BL,BL,BL,AM,AM,AM,AM,AM,AM,T,T,T,T,T,T,BL,BL,T,T,T];
+  const accentColor = moduleColors[cur]||T;
+
+  return(
+    <div className="app-root" style={{width:'100vw',display:'flex',flexDirection:'column',position:'relative',background:BG}}>
+      <div className="bg-grid"/>
+      <div className="bg-glow"/>
+      <div className="bg-glow-left"/>
+      <div key={cur} className={`slide-enter${MOB?' slide-scroll':''}`} style={{flex:1,position:'relative',overflow:MOB?'auto':'hidden'}}>
+        {renderSlide()}
+      </div>
+      {/* FOOTER NAV */}
+      <div style={{height:V(72,60),borderTop:`1px solid ${BDR}`,display:'flex',alignItems:'center',justifyContent:'space-between',padding:V('0 40px','0 14px'),gap:V(0,10),zIndex:10,background:BG2,flexShrink:0}}>
+        <div style={{display:'flex',alignItems:'center',gap:14}}>
+          {!MOB&&<div style={{display:'flex',flexDirection:'column',gap:2}}>
+            <div style={{fontSize:12,color:T,fontWeight:700,letterSpacing:3,textTransform:'uppercase'}}>MicroAire Colombia</div>
+            <div style={{fontSize:11,color:`${G}70`,letterSpacing:1}}>Renovación web 2026</div>
+          </div>}
+          {!MOB&&<button onClick={()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen();}} title="Fullscreen (F)" style={{background:'transparent',border:`1px solid ${BDR}`,color:G,width:32,height:32,borderRadius:8,cursor:'pointer',display:'flex',alignItems:'center',justifyContent:'center',marginLeft:8}}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" width="14" height="14"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M16 21h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          </button>}
+          {MOB&&<div style={{fontSize:10,color:T,fontWeight:700,letterSpacing:1,textTransform:'uppercase',whiteSpace:'nowrap'}}>MicroAire 2026</div>}
+        </div>
+        <div style={{display:'flex',alignItems:'center',gap:V(20,10),flex:V('none',1),justifyContent:'center'}}>
+          <button onClick={prev} disabled={cur===0} style={{background:'transparent',border:`1px solid ${BDR}`,color:W,width:42,height:42,borderRadius:'50%',cursor:cur===0?'default':'pointer',opacity:cur===0?.25:1,fontSize:18,fontFamily:'inherit',flexShrink:0}}>←</button>
+          <div style={{width:V(300,'100%'),maxWidth:300,height:4,background:BG3,borderRadius:3,overflow:'hidden',flex:V('none',1)}}>
+            <div style={{height:'100%',background:`linear-gradient(90deg,${T},${T2})`,width:`${((cur+1)/total)*100}%`,transition:'width .4s cubic-bezier(.4,0,.2,1)',borderRadius:3}}/>
+          </div>
+          <button onClick={next} disabled={cur===total-1} style={{background:'transparent',border:`1px solid ${BDR}`,color:W,width:42,height:42,borderRadius:'50%',cursor:cur===total-1?'default':'pointer',opacity:cur===total-1?.25:1,fontSize:18,fontFamily:'inherit',flexShrink:0}}>→</button>
+        </div>
+        <div style={{fontSize:V(14,12),color:G,fontWeight:600,fontFamily:"'Fraunces',serif",whiteSpace:'nowrap'}}>{cur+1} / {total}</div>
+      </div>
+    </div>
+  );
+}
+
+const root=ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App/>);
+</script>
+<style>
+html.lightmode{filter:invert(1) hue-rotate(180deg);background:#fff;}
+#pmode{position:fixed;top:14px;right:14px;z-index:99999;background:rgba(127,127,127,.18);border:1px solid rgba(127,127,127,.45);color:inherit;font:600 12px/1 'DM Sans',sans-serif;letter-spacing:.5px;padding:9px 13px;border-radius:8px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
+#pmode:hover{background:rgba(127,127,127,.32);}
+</style>
+<button id="pmode" onclick="document.documentElement.classList.toggle('lightmode')" title="Modo proyector / aula iluminada (light mode)">☀ Proyector</button>
+</body>
+</html>

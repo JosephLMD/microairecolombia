@@ -3,74 +3,108 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PAL SYNERGY® en Colombia | Liposucción asistida por energía | MicroAire</title>
-<meta name="description" content="PAL SYNERGY® de MicroAire en Colombia: liposucción asistida por energía con mango PAL-750, cánulas PAL® y sistema de infiltración. 35% menos tiempo quirúrgico y 49% menos fatiga. Distribuidor oficial.">
+<title>PAL SYNERGY® en Colombia | Sistema completo de liposucción | MicroAire</title>
+<meta name="description" content="PAL SYNERGY® de MicroAire en Colombia: mango PAL-750, consola 7020, bombas de infiltración y aspiración, cánulas multiuso, tubería y canisters. Sistema completo o por componentes. Distribuidor oficial.">
 <link rel="canonical" href="https://microairecolombia.com/pal-synergy.html">
-<meta property="og:title" content="PAL SYNERGY® en Colombia | MicroAire">
-<meta property="og:description" content="Liposucción asistida por energía: menos tiempo quirúrgico, menos fatiga, resultados más precisos.">
+<meta property="og:title" content="PAL SYNERGY® en Colombia | Sistema completo">
+<meta property="og:description" content="El sistema integrado de liposucción asistida por energía. Completo o por componentes.">
 <meta property="og:type" content="product"><meta property="og:locale" content="es_CO">
-<meta property="og:image" content="https://www.microaire.com/wp-content/uploads/2023/08/Microaire-PALs-For-Web-1090.webp">
+<meta property="og:image" content="https://www.microaire.com/wp-content/uploads/2025/07/PAL-Consonle-and-Handpiece.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <style>
-.intro{display:grid;grid-template-columns:1fr;gap:30px;align-items:center}
-.intro .im{border-radius:18px;overflow:hidden;background:var(--bg2);border:1px solid var(--line)}
-.intro .im img{width:100%;object-fit:contain;padding:18px}
-.intro h2{font-size:clamp(22px,3.6vw,32px);font-weight:800;letter-spacing:-.7px;margin-bottom:14px}
-.intro p{color:var(--muted);margin-bottom:14px}
-.bl{display:grid;grid-template-columns:1fr;gap:14px;margin-top:22px}
-.b{display:flex;gap:13px;align-items:flex-start}
-.b .bi{width:34px;height:34px;border-radius:9px;background:var(--brand-l);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.b .bi svg{width:17px;height:17px;stroke:var(--brand);fill:none;stroke-width:2.2}
-.b h4{font-size:15.5px;font-weight:800;margin-bottom:3px}
-.b p{color:var(--muted);font-size:14px;margin:0}
-.mods{display:grid;grid-template-columns:1fr;gap:18px}
-.mod{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 24px;box-shadow:var(--sh-s);transition:.18s;position:relative;overflow:hidden}
-.mod:hover{border-color:var(--brand);box-shadow:var(--sh)}
-.mod.hi{border-color:var(--brand);border-width:2px}
-.mod .badge{position:absolute;top:0;right:22px;background:var(--brand);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;padding:5px 12px;border-radius:0 0 8px 8px;z-index:2}
-.mod .bgp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.14;filter:saturate(1.05);pointer-events:none;z-index:0;transition:opacity .35s,transform .55s cubic-bezier(.2,.7,.3,1)}
-.mod:hover .bgp{opacity:.26;transform:scale(1.07)}
-.mod::after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(160deg,rgba(255,255,255,.86) 0%,rgba(255,255,255,.62) 55%,rgba(255,255,255,.42) 100%)}
-.mod>*:not(.bgp){position:relative;z-index:1}
-.mod h3{font-size:21px;font-weight:800;letter-spacing:-.4px;margin-bottom:6px}
-.mod .sub{font-size:12.5px;font-weight:800;color:var(--brand);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:12px}
-.mod p{color:var(--muted);font-size:14.5px;margin-bottom:16px}
-.mod ul{list-style:none;margin-bottom:18px}
-.mod li{font-size:14px;color:var(--muted);padding:5px 0 5px 22px;position:relative}
-.mod li::before{content:'✓';position:absolute;left:0;color:var(--brand);font-weight:800}
-.mod .man{font-size:13px;font-weight:700;color:var(--brand)}
-.can{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.c{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 20px;text-align:center}
-.c .n{width:42px;height:42px;border-radius:12px;background:var(--brand);color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
-.c h4{font-size:16px;font-weight:800;margin-bottom:6px}
-.c p{color:var(--muted);font-size:13.5px}
-.inf{background:var(--bg2)}
-.inf .box{display:grid;grid-template-columns:1fr;gap:26px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(24px,4vw,38px);box-shadow:var(--sh-s)}
-.inf .box img{border-radius:14px;width:100%;object-fit:cover}
-.inf h3{font-size:clamp(20px,3vw,27px);font-weight:800;letter-spacing:-.5px;margin-bottom:12px}
-.inf p{color:var(--muted);margin-bottom:10px;font-size:15px}
+/* ── explorador del sistema ── */
+.sys{background:var(--bg2)}
+.sysx{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.chip{background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:13px 12px;cursor:pointer;transition:.16s;text-align:left;font-family:inherit;display:flex;gap:10px;align-items:center}
+.chip:hover{border-color:var(--brand);transform:translateY(-2px)}
+.chip.on{border-color:var(--brand);background:var(--brand-l);box-shadow:0 4px 16px rgba(0,114,206,.18)}
+.chip .ci{width:32px;height:32px;border-radius:9px;background:var(--brand-l);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.chip.on .ci{background:var(--brand)}
+.chip .ci svg{width:16px;height:16px;stroke:var(--brand);fill:none;stroke-width:2}
+.chip.on .ci svg{stroke:#fff}
+.chip b{font-size:13px;font-weight:800;display:block;line-height:1.2}
+.chip span{font-size:10.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--sh);position:sticky;top:80px}
+.panel .pi{aspect-ratio:16/10;background:var(--bg2);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.panel .pi img{width:100%;height:100%;object-fit:contain;padding:16px}
+.panel .pb{padding:24px 24px 26px}
+.panel .kk{font-size:10.5px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:var(--brand);background:var(--brand-l);padding:4px 10px;border-radius:100px;display:inline-block;margin-bottom:10px}
+.panel h3{font-size:22px;font-weight:800;letter-spacing:-.5px;margin-bottom:8px}
+.panel .ref{font-family:ui-monospace,monospace;font-size:12px;color:var(--muted);margin-bottom:12px}
+.panel p{color:var(--muted);font-size:14.5px;margin-bottom:14px}
+.panel ul{list-style:none;margin-bottom:18px}
+.panel li{font-size:14px;color:var(--muted);padding:5px 0 5px 22px;position:relative;line-height:1.5}
+.panel li::before{content:'✓';position:absolute;left:0;color:var(--brand);font-weight:800}
+.panel li b{color:var(--ink)}
+
+/* ── rutas de compra ── */
+.paths{display:grid;grid-template-columns:1fr;gap:18px}
+.pth{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px 24px;position:relative;box-shadow:var(--sh-s);transition:.18s;display:flex;flex-direction:column}
+.pth:hover{box-shadow:var(--sh);transform:translateY(-3px)}
+.pth.hi{border:2px solid var(--brand)}
+.pth .tg{position:absolute;top:0;right:22px;background:var(--brand);color:#fff;font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;padding:5px 12px;border-radius:0 0 8px 8px}
+.pth .st{font-size:11px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:var(--brand);margin-bottom:8px}
+.pth h3{font-size:21px;font-weight:800;letter-spacing:-.5px;margin-bottom:9px}
+.pth p{color:var(--muted);font-size:14px;margin-bottom:16px}
+.pth ul{list-style:none;margin-bottom:20px;flex:1}
+.pth li{font-size:13.5px;padding:6px 0 6px 24px;position:relative;color:var(--muted);border-bottom:1px dashed var(--line)}
+.pth li:last-child{border:none}
+.pth li::before{content:'▪';position:absolute;left:6px;color:var(--brand);font-weight:800}
+.pth li.opt{opacity:.6}
+.pth li.opt::before{content:'+';color:var(--muted)}
+.grow{background:var(--brand-xl);border:1px dashed var(--brand);border-radius:16px;padding:22px 22px;max-width:820px;margin:34px auto 0;text-align:center}
+.grow h3{font-size:17.5px;font-weight:800;margin-bottom:8px}
+.grow p{color:var(--muted);font-size:14.5px}
+
+/* ── cánulas teaser ── */
+.ctease{display:grid;grid-template-columns:1fr;gap:26px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(24px,4vw,34px);box-shadow:var(--sh-s)}
+.ct-img{background:linear-gradient(180deg,#fff,var(--bg2));border-radius:16px;height:230px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);overflow:hidden}
+.ct-img img{max-width:94%;max-height:190px;object-fit:contain}
+.ct-tx h2{font-size:clamp(22px,3.4vw,30px);font-weight:800;letter-spacing:-.6px;margin-bottom:12px}
+.ct-tx p{color:var(--muted);font-size:15px;margin-bottom:16px}
+.ct-chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px}
+.ct-chips span{font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-l);padding:6px 12px;border-radius:100px}
+/* ── sistema completo ── */
+.full{background:var(--ink);color:#fff}
+.full .shead h2{color:#fff}.full .shead p{color:rgba(255,255,255,.62)}
+.fwrap{max-width:520px;margin:0 auto;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:22px;text-align:center}
+.fwrap img{width:100%;display:block;border-radius:8px}
+.fwrap img+img{margin-top:-1px}
+.fcap{margin-top:18px;font-size:13.5px;color:rgba(255,255,255,.6);line-height:1.6}
+.fcap b{color:#fff;display:block;font-size:15px;margin-bottom:4px;font-weight:800}
+/* ── legacy 5020 ── */
+.leg{background:var(--bg2)}
+.legb{max-width:880px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px 24px;display:grid;grid-template-columns:1fr;gap:22px;align-items:center}
+.legb img{border-radius:12px;width:100%;object-fit:cover;max-height:190px}
+.legb .lt{font-size:10.5px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);background:var(--bg2);padding:4px 10px;border-radius:100px;display:inline-block;margin-bottom:10px}
+.legb h3{font-size:20px;font-weight:800;letter-spacing:-.4px;margin-bottom:9px}
+.legb p{color:var(--muted);font-size:14.5px;margin-bottom:14px}
+
 .faq{max-width:780px;margin:0 auto}
 .fq{border:1px solid var(--line);border-radius:14px;margin-bottom:11px;overflow:hidden;background:#fff}
 .fq button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:17px 20px;background:none;border:none;font-family:inherit;font-size:15.5px;font-weight:700;color:var(--ink);text-align:left;cursor:pointer}
 .fq .ar{color:var(--brand);font-size:19px;transition:.2s;flex-shrink:0}
 .fq.open .ar{transform:rotate(45deg)}
 .fq .a{max-height:0;overflow:hidden;transition:max-height .28s ease}
-.fq.open .a{max-height:300px}
+.fq.open .a{max-height:340px}
 .fq .a p{padding:0 20px 18px;color:var(--muted);font-size:14.5px}
-.cit{font-size:12px;color:var(--muted);text-align:center;margin-top:26px;line-height:1.6;max-width:760px;margin-left:auto;margin-right:auto}
-@media(min-width:760px){
-  .intro{grid-template-columns:1fr 1fr;gap:44px}
-  .bl{grid-template-columns:1fr 1fr}
-  .mods{grid-template-columns:repeat(3,1fr)}
-  .can{grid-template-columns:repeat(4,1fr)}
-  .inf .box{grid-template-columns:.9fr 1.1fr;gap:36px}
+.cit{font-size:12px;color:var(--muted);text-align:center;margin-top:26px;line-height:1.7;max-width:780px;margin-left:auto;margin-right:auto}
+
+@media(min-width:800px){
+  .sysx{grid-template-columns:.85fr 1.15fr;gap:30px}
+  .chips{grid-template-columns:1fr}
+  .paths{grid-template-columns:repeat(3,1fr)}
+  .ctease{grid-template-columns:.9fr 1.1fr;gap:34px}
+  .legb{grid-template-columns:.75fr 1.25fr;gap:28px}
 }
+
 </style>
 </head>
 <body>
-<h2 class="sr">PAL SYNERGY de MicroAire en Colombia</h2>
+<h2 class="sr">PAL SYNERGY de MicroAire en Colombia: sistema completo y componentes</h2>
 
 <!-- SIDEBAR -->
 <div class="scrim" id="scrim" onclick="closeSide()"></div>
@@ -81,19 +115,19 @@
   </div>
   <nav class="snav">
     <div class="acc open">
-      <button onclick="acc(this)">Productos <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button onclick="acc(this)">PAL SYNERGY® <svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke-width="2.4"><path d="M9 6l6 6-6 6"/></svg></button>
       <div class="sub">
-        <a href="pal-synergy.html"><b>PAL SYNERGY®</b></a>
-        <a href="#modelos">— PAL-750 · 650 · 5020</a>
-        <a href="#canulas">— Cánulas PAL®</a>
-        <a href="#infiltracion">— Sistema de Infiltración</a>
-        <a href="endotine.html"><b>ENDOTINE®</b></a>
+        <a href="#sistema">— El sistema</a>
+        <a href="#componentes">— Componentes</a>
+        <a href="#rutas">— Cómo adquirirlo</a>
+        <a href="canulas.html">— Cánulas multiuso</a>
+        <a href="#legacy">— PAL® 5020 y soporte</a>
       </div>
     </div>
     <a href="beneficios.html">Beneficios clínicos</a>
+    <a href="recursos.html">Manuales y recursos</a>
     <a href="videos.html">Videos</a>
-    <a href="index.html#doctores">Doctores PAL</a>
-    <a href="index.html#eventos">Eventos y congresos</a>
+    <a href="congresos.html">Eventos y congresos</a>
     <a href="enlaces.html">Todos los enlaces</a>
   </nav>
   <div class="rev">
@@ -101,9 +135,9 @@
     <a href="https://g.page/r/REEMPLAZAR_ID/review" target="_blank" rel="noopener">Dejar mi reseña ★</a>
   </div>
   <div class="sfoot">
-    <a class="btn btn-wa" style="width:100%" href="https://wa.me/573214212435?text=Hola%20MicroAire%20Colombia%2C%20quiero%20informaci%C3%B3n%20de%20PAL%20SYNERGY.">
+    <a class="btn btn-wa" style="width:100%" href="https://wa.me/573214212435?text=Hola%20MicroAire%20Colombia%2C%20quiero%20cotizar%20PAL%20SYNERGY.">
       <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2s-.7.9-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.3z"/></svg>
-      Escríbenos
+      Cotizar ahora
     </a>
   </div>
 </aside>
@@ -115,9 +149,9 @@
     <nav class="desk">
       <a href="index.html">Inicio</a>
       <a href="pal-synergy.html" class="on">PAL SYNERGY®</a>
-      <a href="endotine.html">ENDOTINE®</a>
+      <a href="canulas.html">Cánulas</a>
       <a href="beneficios.html">Beneficios</a>
-      <a href="videos.html">Videos</a>
+      <a href="recursos.html">Recursos</a>
     </nav>
     <div class="sbox">
       <svg class="si" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
@@ -133,103 +167,166 @@
 
 <!-- HERO -->
 <section class="phero">
-  <div class="pbg"><img src="https://www.microaire.com/wp-content/uploads/2025/07/PAL-Consonle-and-Handpiece-1024x683.webp" alt="" aria-hidden="true"></div>
+  <div class="pbg"><img src="https://www.microaire.com/wp-content/uploads/2025/07/PAL-Consonle-and-Handpiece.webp" alt="" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="crumb"><a href="index.html">Inicio</a> › Productos › PAL SYNERGY®</div>
-    <span class="eyebrow">◆ Liposucción asistida por energía</span>
+    <div class="crumb"><a href="index.html">Inicio</a> › PAL SYNERGY®</div>
+    <span class="eyebrow">◆ Sistema integrado de liposucción</span>
     <h1>PAL SYNERGY®</h1>
-    <p>El sistema de liposucción asistida por energía de MicroAire: el movimiento reciprocante de la cánula reduce el esfuerzo del cirujano y el tiempo en quirófano, con mayor control incluso en tejido fibroso denso.</p>
+    <p>El mango PAL-750 conecta con la nueva consola 7020 y un cable mejorado, que se integran con las bombas de infiltración y aspiración. Todo trabajando como un solo sistema.</p>
     <div class="cta">
-      <a class="btn btn-wa" href="https://wa.me/573214212435?text=Hola%20MicroAire%20Colombia%2C%20quiero%20cotizar%20PAL%20SYNERGY.">
+      <a class="btn btn-wa" href="https://wa.me/573214212435?text=Hola%20MicroAire%20Colombia%2C%20quiero%20cotizar%20el%20sistema%20PAL%20SYNERGY%20completo.">
         <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2s-.7.9-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.3z"/></svg>
-        Cotizar por WhatsApp
+        Cotizar el sistema
       </a>
-      <a class="btn btn-gh" href="beneficios.html">Ver beneficios clínicos</a>
+      <a class="btn btn-gh" href="#componentes">Ver por componentes</a>
     </div>
   </div>
 </section>
 
-<!-- QUÉ ES -->
-<section>
-  <div class="wrap intro">
-    <div>
-      <h2>Precisión que se siente en cada pasada</h2>
-      <p>El suave deslizamiento reciprocante de las cánulas a través del tejido reduce la cantidad de esfuerzo físico requerido durante la liposucción y también el tiempo en el quirófano.</p>
-      <p>El movimiento aumenta el control, ayudando al cirujano a guiar suavemente las cánulas con mayor precisión, incluso a través de tejido fibroso denso. El resultado es un procedimiento más rápido, con menos fatiga y resultados más precisos.</p>
-      <div class="bl">
-        <div class="b"><div class="bi"><svg viewBox="0 0 24 24"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div><h4>Más rápido</h4><p>31% más volumen por minuto.</p></div></div>
-        <div class="b"><div class="bi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg></div><div><h4>Más preciso</h4><p>Mayor control en tejido fibroso.</p></div></div>
-        <div class="b"><div class="bi"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 00-7.8 7.8l1.1 1L12 21l7.7-7.7 1.1-1a5.5 5.5 0 000-7.7z"/></svg></div><div><h4>Menos fatiga</h4><p>49% menos esfuerzo del cirujano.</p></div></div>
-        <div class="b"><div class="bi"><svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 00-1-1.7l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.7l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg></div><div><h4>Injerto viable</h4><p>Adipocitos aptos para grasa.</p></div></div>
-      </div>
-    </div>
-    <div class="im"><img src="https://www.microaire.com/wp-content/uploads/2023/08/Microaire-PALs-For-Web-1090.webp" alt="Sistema PAL SYNERGY de MicroAire" loading="lazy"></div>
-  </div>
-</section>
-
-<!-- MODELOS -->
-<section class="inf" id="modelos">
-  <div class="wrap">
-    <div class="shead"><div class="k">Modelos</div><h2>Elige el equipo para tu práctica</h2></div>
-    <div class="mods">
-      <div class="mod hi">
-        <img class="bgp" src="https://www.microaire.com/wp-content/uploads/2025/07/PAL-Consonle-and-Handpiece-1024x683.webp" alt="" aria-hidden="true" loading="lazy">
-        <div class="badge">Nuevo</div>
-        <div class="sub">Nueva generación</div>
-        <h3>PAL-750</h3>
-        <p>El mango actualizado dura el doble que el anterior y se conecta al nuevo sistema PAL SYNERGY®, con más capacidades que nunca.</p>
-        <ul><li>Doble de vida útil vs. PAL-650¹</li><li>Integra el sistema SYNERGY®</li><li>Ergonomía optimizada</li></ul>
-        <a class="man" href="https://wa.me/573214212435?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20PAL-750.">Consultar disponibilidad →</a>
-      </div>
-      <div class="mod">
-        <img class="bgp" src="https://microairecolombia.com/wp-content/uploads/2022/09/pal-system-assembly-lg-1.jpg" alt="" aria-hidden="true" loading="lazy">
-        <div class="sub">Consola</div>
-        <h3>PAL® 650</h3>
-        <p>La plataforma de referencia, utilizada por miles de cirujanos en todo el mundo para contorno corporal e injerto graso.</p>
-        <ul><li>Compatible con cánulas PAL®</li><li>Integra bomba de infiltración</li><li>Respaldo y servicio local</li></ul>
-        <a class="man" href="https://www.microaire.com/wp-content/uploads/2021/09/IM-PAL-650_ARTWORK-REV-S_ES.pdf" target="_blank" rel="noopener">Descargar manual (PDF) →</a>
-      </div>
-      <div class="mod">
-        <img class="bgp" src="https://www.microaire.com/wp-content/uploads/2023/01/5020-PAL-System-e1480617945535.jpg" alt="" aria-hidden="true" loading="lazy">
-        <div class="sub">Consola</div>
-        <h3>PAL® 5020</h3>
-        <p>Alternativa robusta del sistema PAL® para procedimientos de liposucción asistida por energía.</p>
-        <ul><li>Compatible con cánulas PAL®</li><li>Operación sencilla</li><li>Respaldo y servicio local</li></ul>
-        <a class="man" href="https://www.microaire.com/wp-content/uploads/2019/02/IM-5025-REV-E_ES.pdf" target="_blank" rel="noopener">Descargar manual (PDF) →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CÁNULAS -->
-<section id="canulas">
+<!-- QUÉ ES SYNERGY -->
+<section id="sistema">
   <div class="wrap">
     <div class="shead">
-      <div class="k">Cánulas PAL®</div>
-      <h2>Pequeñas variaciones, gran impacto</h2>
-      <p>La cantidad de puertos, su tamaño y ubicación cambian el rendimiento y el resultado. MicroAire desarrolló varias configuraciones a partir de estudios clínicos y de la retroalimentación de cirujanos.</p>
+      <div class="k">El concepto</div>
+      <h2>No son equipos sueltos. Es un sistema.</h2>
+      <p>PAL SYNERGY® nace cuando el mango, la consola, el cable y las bombas dejan de ser piezas independientes y pasan a comunicarse entre sí desde un solo punto de control.</p>
     </div>
-    <div class="can">
-      <div class="c"><div class="n">1</div><h4>Extracción</h4><p>Populares para reducción de volumen y contorno corporal.</p></div>
-      <div class="c"><div class="n">2</div><h4>Recolección</h4><p>Producen lóbulos pequeños y consistentes para el injerto de grasa.</p></div>
-      <div class="c"><div class="n">3</div><h4>Especialidad</h4><p>El movimiento reciprocante habilita usos más allá de la liposucción.</p></div>
-      <div class="c"><div class="n">4</div><h4>Alta definición</h4><p>Ideales para esculpir la capa de grasa superficial (HD).</p></div>
+    <div class="paths" style="grid-template-columns:1fr">
+      <div class="pth hi" style="text-align:center;padding:30px 26px">
+        <div class="st" style="margin-bottom:14px">Integración total</div>
+        <h3 style="font-size:clamp(20px,3vw,27px);margin-bottom:14px">Una consola que gobierna todo el procedimiento</h3>
+        <p style="max-width:620px;margin:0 auto 6px">La consola 7020 conecta <b>2 mangos PAL</b>, las <b>bombas de aspiración e infiltración</b> y <b>2 pedales multifuncionales</b>. El cirujano controla infiltración, aspiración y potencia sin cambiar de equipo ni depender de terceros en la sala.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- INFILTRACIÓN -->
-<section class="inf" id="infiltracion">
+<!-- EXPLORADOR DE COMPONENTES -->
+<section class="sys" id="componentes">
   <div class="wrap">
-    <div class="box">
-      <img src="https://microairecolombia.com/wp-content/uploads/2023/07/INFILTRACION-SISTEM.jpg" alt="Sistema de Infiltración PAL de MicroAire" loading="lazy">
+    <div class="shead">
+      <div class="k">Componentes</div>
+      <h2>Explora el sistema pieza por pieza</h2>
+      <p>Toca cualquier componente para ver su ficha. Cada uno se puede adquirir por separado.</p>
+    </div>
+    <div class="sysx">
+      <div class="chips" id="chips"></div>
+      <div class="panel" id="panel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- RUTAS DE COMPRA -->
+<section id="rutas">
+  <div class="wrap">
+    <div class="shead">
+      <div class="k">Cómo adquirirlo</div>
+      <h2>Empieza por donde te sirva hoy</h2>
+      <p>No hace falta comprar todo de una vez. El sistema se puede armar por etapas, y cada componente que agregues se integra con lo que ya tienes.</p>
+    </div>
+    <div class="paths">
+      <div class="pth">
+        <div class="st">Etapa 1</div>
+        <h3>Núcleo quirúrgico</h3>
+        <p>Lo mínimo para operar con tecnología PAL® desde el primer día.</p>
+        <ul>
+          <li>Consola 7020</li>
+          <li>Mango PAL-750</li>
+          <li>Cable 7020-PAL</li>
+          <li>Set inicial de cánulas multiuso</li>
+          <li class="opt">Estuche de esterilización</li>
+        </ul>
+        <a class="btn btn-o" href="https://wa.me/573214212435?text=Hola%2C%20quiero%20cotizar%20el%20n%C3%BAcleo%20PAL%20SYNERGY%20(consola%20%2B%20mango%20%2B%20cable).">Cotizar núcleo</a>
+      </div>
+      <div class="pth hi">
+        <div class="tg">Recomendado</div>
+        <div class="st">Etapa 2</div>
+        <h3>Sistema SYNERGY completo</h3>
+        <p>El sistema integrado trabajando como fue diseñado: todo desde una consola.</p>
+        <ul>
+          <li>Todo lo de la Etapa 1</li>
+          <li>Bomba de infiltración</li>
+          <li>Bomba de aspiración</li>
+          <li>Tubería de aspiración e infiltración</li>
+          <li>Canisters de liposucción</li>
+          <li>Set ampliado de cánulas multiuso</li>
+        </ul>
+        <a class="btn btn-b" href="https://wa.me/573214212435?text=Hola%2C%20quiero%20cotizar%20el%20sistema%20PAL%20SYNERGY%20completo.">Cotizar sistema completo</a>
+      </div>
+      <div class="pth">
+        <div class="st">En cualquier momento</div>
+        <h3>Ampliación y consumibles</h3>
+        <p>Ya tienes equipo PAL®: suma piezas o repón lo que se desgasta.</p>
+        <ul>
+          <li>Cánulas multiuso adicionales</li>
+          <li>Cable de repuesto</li>
+          <li>Tubería y canisters</li>
+          <li>Segundo mango PAL-750</li>
+          <li>Estuche de esterilización</li>
+        </ul>
+        <a class="btn btn-o" href="https://wa.me/573214212435?text=Hola%2C%20quiero%20cotizar%20componentes%20y%20consumibles%20PAL.">Cotizar componentes</a>
+      </div>
+    </div>
+    <div class="grow">
+      <h3>Crece sin repetir la inversión</h3>
+      <p>La consola 7020 admite <b>dos mangos</b> y ambas bombas. Lo que compras hoy sigue sirviendo cuando amplíes: no hay equipo que reemplazar, solo componentes que sumar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CÁNULAS · teaser -->
+<section class="sys" id="canulas">
+  <div class="wrap">
+    <div class="ctease">
+      <div class="ct-img"><img src="https://www.microaire.com/wp-content/uploads/2023/08/Microaire-PALs-For-Web-1040-1024x660.webp" alt="Cánulas PAL de MicroAire" loading="lazy"></div>
+      <div class="ct-tx">
+        <div class="k" style="font-size:11.5px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--brand);margin-bottom:10px">Cánulas PAL® multiuso</div>
+        <h2>Pequeñas variaciones, gran impacto</h2>
+        <p>La cantidad de puertos, su tamaño y su ubicación cambian el rendimiento y el resultado. Diez familias multiuso reesterilizables, de 2.4 a 5 mm.</p>
+        <div class="ct-chips">
+          <span>Mercedes</span><span>Doble Mercedes</span><span>Tri-Port II · III</span><span>Acampanada</span><span>Multi-Hole</span><span>Curvas</span>
+        </div>
+        <a class="btn btn-b" href="canulas.html">Ver catálogo de cánulas →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SISTEMA COMPLETO -->
+<section class="full">
+  <div class="wrap">
+    <div class="shead">
+      <div class="k" style="color:#6FB8F5">Así se ve integrado</div>
+      <h2>El sistema PAL SYNERGY® completo</h2>
+      <p>Consola, mangos, bombas y consumibles trabajando como una sola unidad en quirófano.</p>
+    </div>
+    <div class="fwrap">
+      <img src="https://www.microaire.com/wp-content/uploads/2025/07/PAL-SYNERGY-SYSTEM_upper.webp" alt="Sistema PAL SYNERGY, parte superior" loading="lazy">
+      <img src="https://www.microaire.com/wp-content/uploads/2025/07/PAL-SYNERGY-SYSTEM_middle.webp" alt="Sistema PAL SYNERGY, parte media" loading="lazy">
+      <img src="https://www.microaire.com/wp-content/uploads/2025/07/PAL-SYNERGY-SYSTEM_bottom.webp" alt="Sistema PAL SYNERGY, parte inferior" loading="lazy">
+      <div class="fcap"><b>PAL SYNERGY®</b>Un solo punto de control para infiltración, aspiración y potencia.</div>
+    </div>
+    <div style="text-align:center;margin-top:26px">
+      <a class="btn btn-wa" href="https://wa.me/573214212435?text=Hola%20MicroAire%20Colombia%2C%20quiero%20cotizar%20el%20sistema%20PAL%20SYNERGY%20completo.">
+        <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2s-.7.9-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.3z"/></svg>
+        Cotizar el sistema completo
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- LEGACY 5020 -->
+<section class="leg" id="legacy">
+  <div class="wrap">
+    <div class="shead"><div class="k">Equipos en uso</div><h2>¿Ya tienes un PAL® 5020?</h2></div>
+    <div class="legb">
+      <img src="https://www.microaire.com/wp-content/uploads/2023/01/5020-PAL-System-e1480617945535.jpg" alt="Sistema PAL 5020 de MicroAire" loading="lazy">
       <div>
-        <div class="k" style="font-size:11.5px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--brand);margin-bottom:10px">Complemento</div>
-        <h3>Sistema de Infiltración PAL®</h3>
-        <p>La bomba de infiltración PAL® se integra con el sistema PAL® para activar la bomba peristáltica directamente desde la pieza de mano PAL-650.</p>
-        <p>Los controles electrónicos personalizados garantizan un flujo constante a bajas velocidades, y un ventilador de refrigeración evita el sobrecalentamiento del motor en usos intensivos.</p>
-        <p>El tubo de infiltración PAL® elimina obstrucciones con un diseño de gran calibre y conexiones suaves.</p>
-        <a class="btn btn-o" style="margin-top:8px" href="https://wa.me/573214212435?text=Hola%2C%20quiero%20informaci%C3%B3n%20del%20Sistema%20de%20Infiltraci%C3%B3n%20PAL.">Solicitar información</a>
+        <span class="lt">Soporte y mantenimiento</span>
+        <h3>Seguimos respaldando tu equipo</h3>
+        <p>El PAL® 5020 sigue operando en muchos quirófanos del país. Como distribuidor oficial mantenemos el soporte: mantenimiento preventivo, revisión, repuestos y cánulas compatibles.</p>
+        <p>Y cuando decidas dar el paso a PAL SYNERGY®, te asesoramos en la transición sin frenar tu agenda quirúrgica.</p>
+        <a class="btn btn-o" href="https://wa.me/573214212435?text=Hola%2C%20tengo%20un%20PAL%205020%20y%20necesito%20mantenimiento%20o%20repuestos.">Solicitar mantenimiento</a>
       </div>
     </div>
   </div>
@@ -238,15 +335,15 @@
 <!-- FAQ -->
 <section>
   <div class="wrap">
-    <div class="shead"><div class="k">Preguntas frecuentes</div><h2>Lo que más nos preguntan los cirujanos</h2></div>
+    <div class="shead"><div class="k">Preguntas frecuentes</div><h2>Lo que más nos preguntan</h2></div>
     <div class="faq">
-      <div class="fq"><button onclick="fq(this)">¿Qué diferencia a PAL de la liposucción tradicional?<span class="ar">+</span></button><div class="a"><p>PAL utiliza el movimiento reciprocante de la cánula asistido por energía. Estudios clínicos muestran 31% más volumen aspirado por minuto, una reducción del 35% en el tiempo del procedimiento y 49% menos fatiga del cirujano frente a la técnica manual.</p></div></div>
-      <div class="fq"><button onclick="fq(this)">¿La grasa recolectada sirve para injerto?<span class="ar">+</span></button><div class="a"><p>Sí. Se ha demostrado que la calidad de los adipocitos recolectados con PAL es similar a la obtenida por liposucción manual, y PAL produce mayores rendimientos, lo que puede mejorar la retención del injerto.</p></div></div>
-      <div class="fq"><button onclick="fq(this)">¿Cuál es la diferencia entre el PAL-750 y el PAL-650?<span class="ar">+</span></button><div class="a"><p>El PAL-750 es el mango de nueva generación: dura el doble que el PAL-650 según pruebas internas de confiabilidad simulada de MicroAire, y se conecta al nuevo sistema PAL SYNERGY® con más capacidades.</p></div></div>
-      <div class="fq"><button onclick="fq(this)">¿Ofrecen capacitación y soporte en Colombia?<span class="ar">+</span></button><div class="a"><p>Sí. Como distribuidor oficial acompañamos al cirujano y a su equipo en la instalación, el uso y el mantenimiento del sistema, con disponibilidad de cánulas y repuestos con logística local.</p></div></div>
-      <div class="fq"><button onclick="fq(this)">¿Cómo solicito una cotización?<span class="ar">+</span></button><div class="a"><p>Escríbenos por WhatsApp al +57 321 421 2435. Te asesoramos sobre el equipo y las cánulas más adecuadas para los procedimientos que realizas.</p></div></div>
+      <div class="fq"><button onclick="fq(this)">¿Puedo comprar solo la consola y el mango primero?<span class="ar">+</span></button><div class="a"><p>Sí. Muchos cirujanos empiezan con el núcleo (consola 7020, mango PAL-750, cable y un set de cánulas) y luego suman las bombas, la tubería y los canisters. La consola ya viene preparada para esa ampliación.</p></div></div>
+      <div class="fq"><button onclick="fq(this)">¿Qué diferencia al PAL-750 del PAL-650?<span class="ar">+</span></button><div class="a"><p>El PAL-750 dura el doble que el PAL-650 gracias a un mejor sello de fluidos y materiales más resistentes, tiene 2 años de garantía, longitud de carrera de 3.2 mm y velocidad máxima de 4.000 a 5.000 ciclos por minuto.</p></div></div>
+      <div class="fq"><button onclick="fq(this)">¿Cuántos mangos admite la consola 7020?<span class="ar">+</span></button><div class="a"><p>Dos mangos PAL, además de las bombas de aspiración e infiltración y dos pedales multifuncionales. Eso permite trabajar con dos configuraciones de cánula listas sin desconectar nada.</p></div></div>
+      <div class="fq"><button onclick="fq(this)">¿Las cánulas multiuso se pueden reesterilizar?<span class="ar">+</span></button><div class="a"><p>Sí, las referencias PAL-R están diseñadas para uso múltiple siguiendo el procedimiento de limpieza y esterilización indicado por el fabricante en las instrucciones de uso.</p></div></div>
+      <div class="fq"><button onclick="fq(this)">¿Dan soporte al PAL® 5020?<span class="ar">+</span></button><div class="a"><p>Sí. Mantenemos mantenimiento preventivo, revisión y repuestos para equipos 5020 en uso, y acompañamos la transición a PAL SYNERGY® cuando el cirujano decide actualizarse.</p></div></div>
     </div>
-    <p class="cit">¹ Comparado con pruebas internas de confiabilidad simulada del PAL-650.<br>Estudio de referencia: Katz BE, Bruck MC, Coleman WP. <em>The Benefits of Powered Liposuction Versus Traditional Liposuction: A Paired Comparison Analysis.</em> Dermatol Surg. 2001.</p>
+    <p class="cit">Especificaciones según documentación del fabricante. Referencia de cánulas: LIT-PAL-CANNULAS Rev F. La duración del PAL-750 se compara con el PAL-650 en pruebas internas de confiabilidad simulada.</p>
   </div>
 </section>
 
@@ -255,11 +352,11 @@
   <div class="wrap">
     <div class="cbox">
       <div class="k" style="font-size:11.5px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--brand);margin-bottom:10px">Hablemos</div>
-      <h2>¿Quieres PAL SYNERGY® en tu quirófano?</h2>
-      <p>Escríbenos y te asesoramos sobre el equipo y las cánulas ideales para tu práctica.</p>
-      <a class="btn btn-wa" href="https://wa.me/573214212435?text=Hola%20MicroAire%20Colombia%2C%20quiero%20cotizar%20PAL%20SYNERGY.">
+      <h2>¿Armamos tu sistema?</h2>
+      <p>Te ayudamos a definir qué componentes necesitas hoy y cuáles puedes sumar después.</p>
+      <a class="btn btn-wa" href="https://wa.me/573214212435?text=Hola%20MicroAire%20Colombia%2C%20quiero%20armar%20mi%20sistema%20PAL%20SYNERGY.">
         <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2s-.7.9-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.3z"/></svg>
-        Cotizar por WhatsApp
+        Hablar con un asesor
       </a>
       <div class="cn"><span>WhatsApp <b>+57 321 421 2435</b></span><span>·</span><span><b>+57 305 373 5556</b></span></div>
     </div>
@@ -278,31 +375,32 @@
           <a href="https://wa.me/573214212435" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2s-.7.9-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.3z"/></svg></a>
         </div>
       </div>
-      <div><h5>Productos</h5><a href="pal-synergy.html">PAL SYNERGY®</a><a href="#canulas">Cánulas PAL®</a><a href="#infiltracion">Sistema de Infiltración</a><a href="endotine.html">ENDOTINE®</a></div>
-      <div><h5>Información</h5><a href="beneficios.html">Beneficios clínicos</a><a href="videos.html">Videos</a><a href="index.html#doctores">Doctores PAL</a><a href="index.html#eventos">Eventos y congresos</a><a href="enlaces.html">Todos los enlaces</a></div>
+      <div><h5>PAL SYNERGY®</h5><a href="#componentes">Componentes</a><a href="#rutas">Cómo adquirirlo</a><a href="#canulas">Cánulas multiuso</a><a href="#legacy">PAL® 5020</a></div>
+      <div><h5>Información</h5><a href="beneficios.html">Beneficios clínicos</a><a href="recursos.html">Manuales y recursos</a><a href="videos.html">Videos</a><a href="congresos.html">Congresos</a><a href="enlaces.html">Todos los enlaces</a></div>
       <div class="fcta"><h5>Contacto directo</h5><a href="https://wa.me/573214212435" class="num">+57 321 421 2435</a><a href="https://wa.me/573053735556" class="num">+57 305 373 5556</a><a href="#contacto" style="margin-top:8px;color:#6FB8F5;font-weight:700">Escríbenos por WhatsApp →</a></div>
     </div>
     <div class="fb"><span>© 2026 MicroAire Colombia · Todos los derechos reservados</span><span class="lg"><span>Distribuidor oficial · MicroAire Surgical Instruments, LLC.</span><span style="opacity:.7">A Marmon | Berkshire Hathaway Company</span></span></div>
   </div>
 </footer>
 
-<a class="fab" href="https://wa.me/573214212435?text=Hola%20MicroAire%20Colombia%2C%20quiero%20informaci%C3%B3n%20de%20PAL%20SYNERGY." aria-label="WhatsApp">
+<a class="fab" href="https://wa.me/573214212435?text=Hola%20MicroAire%20Colombia%2C%20quiero%20cotizar%20PAL%20SYNERGY." aria-label="WhatsApp">
   <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2s-.7.9-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5s-.7-1.6-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.3.2-.7.2-1.2.2-1.3-.1-.2-.3-.2-.6-.3z"/></svg>
 </a>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Product","name":"PAL SYNERGY®","brand":{"@type":"Brand","name":"MicroAire"},
-"category":"Sistema de liposucción asistida por energía",
-"description":"Sistema de liposucción asistida por energía PAL SYNERGY® de MicroAire: el movimiento reciprocante de la cánula reduce el esfuerzo del cirujano y el tiempo quirúrgico, con mayor precisión.",
-"image":"https://www.microaire.com/wp-content/uploads/2023/08/Microaire-PALs-For-Web-1090.webp",
+"category":"Sistema integrado de liposucción asistida por energía",
+"description":"Sistema PAL SYNERGY® de MicroAire: mango PAL-750, consola 7020, cable 7020-PAL, bombas de infiltración y aspiración, cánulas multiuso, tubería y canisters. Disponible completo o por componentes.",
+"image":"https://www.microaire.com/wp-content/uploads/2025/07/PAL-Consonle-and-Handpiece.webp",
 "offers":{"@type":"Offer","availability":"https://schema.org/InStock","priceCurrency":"COP","seller":{"@type":"Organization","name":"MicroAire Colombia","areaServed":"CO"}}}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"¿Qué diferencia a PAL de la liposucción tradicional?","acceptedAnswer":{"@type":"Answer","text":"PAL utiliza el movimiento reciprocante de la cánula asistido por energía: 31% más volumen aspirado por minuto, 35% menos tiempo de procedimiento y 49% menos fatiga del cirujano frente a la técnica manual."}},
-{"@type":"Question","name":"¿La grasa recolectada sirve para injerto?","acceptedAnswer":{"@type":"Answer","text":"Sí. La calidad de los adipocitos recolectados con PAL es similar a la obtenida por liposucción manual y produce mayores rendimientos, lo que puede mejorar la retención del injerto."}},
-{"@type":"Question","name":"¿Cuál es la diferencia entre el PAL-750 y el PAL-650?","acceptedAnswer":{"@type":"Answer","text":"El PAL-750 es el mango de nueva generación: dura el doble que el PAL-650 según pruebas internas de confiabilidad simulada y se conecta al sistema PAL SYNERGY®."}},
-{"@type":"Question","name":"¿Ofrecen capacitación y soporte en Colombia?","acceptedAnswer":{"@type":"Answer","text":"Sí. Como distribuidor oficial acompañamos al cirujano y su equipo en instalación, uso y mantenimiento, con cánulas y repuestos disponibles localmente."}}]}
+{"@type":"Question","name":"¿Puedo comprar solo la consola y el mango primero?","acceptedAnswer":{"@type":"Answer","text":"Sí. Muchos cirujanos empiezan con consola 7020, mango PAL-750, cable y un set de cánulas, y luego suman bombas, tubería y canisters. La consola viene preparada para esa ampliación."}},
+{"@type":"Question","name":"¿Qué diferencia al PAL-750 del PAL-650?","acceptedAnswer":{"@type":"Answer","text":"El PAL-750 dura el doble gracias a un mejor sello de fluidos y materiales más resistentes, tiene 2 años de garantía, carrera de 3.2 mm y velocidad de 4.000 a 5.000 ciclos por minuto."}},
+{"@type":"Question","name":"¿Cuántos mangos admite la consola 7020?","acceptedAnswer":{"@type":"Answer","text":"Dos mangos PAL, más las bombas de aspiración e infiltración y dos pedales multifuncionales."}},
+{"@type":"Question","name":"¿Las cánulas multiuso se pueden reesterilizar?","acceptedAnswer":{"@type":"Answer","text":"Sí, las referencias PAL-R están diseñadas para uso múltiple siguiendo el procedimiento de limpieza y esterilización del fabricante."}},
+{"@type":"Question","name":"¿Dan soporte al PAL 5020?","acceptedAnswer":{"@type":"Answer","text":"Sí. Mantenemos mantenimiento preventivo, revisión y repuestos para equipos 5020 en uso, y acompañamos la transición a PAL SYNERGY."}}]}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -315,24 +413,121 @@ function openSide(){side.classList.add('on');scrim.classList.add('on');document.
 function closeSide(){side.classList.remove('on');scrim.classList.remove('on');document.body.style.overflow='';}
 function acc(b){b.parentElement.classList.toggle('open');}
 function fq(b){b.parentElement.classList.toggle('open');}
-var CAT=[
- {n:'PAL SYNERGY®',c:'Liposucción',u:'pal-synergy.html'},
- {n:'PAL-750 · mango de nueva generación',c:'PAL SYNERGY®',u:'pal-synergy.html#modelos'},
- {n:'PAL 650',c:'PAL SYNERGY®',u:'pal-synergy.html#modelos'},
- {n:'PAL 5020',c:'PAL SYNERGY®',u:'pal-synergy.html#modelos'},
- {n:'Sistema de Infiltración PAL®',c:'PAL SYNERGY®',u:'pal-synergy.html#infiltracion'},
- {n:'Cánulas de extracción',c:'Cánulas PAL®',u:'pal-synergy.html#canulas'},
- {n:'Cánulas de recolección',c:'Cánulas PAL®',u:'pal-synergy.html#canulas'},
- {n:'Cánulas de alta definición (HD)',c:'Cánulas PAL®',u:'pal-synergy.html#canulas'},
- {n:'ENDOTINE® Fijación multipunto',c:'Fijación facial',u:'endotine.html'},
- {n:'Beneficios clínicos y estudios',c:'Información',u:'beneficios.html'}
+var MU='https://www.microaire.com/wp-content/uploads/';
+
+/* ═══ COMPONENTES DEL SISTEMA ═══ */
+var COMP=[
+ {k:'Consola',n:'Consola 7020',ref:'7020 PAL Console',
+  ic:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 20h10M9 18v2M15 18v2"/>',
+  img:MU+'2025/07/PAL-Consonle-and-Handpiece.webp',
+  d:'El centro del sistema. Integra todos los componentes en un solo punto de control.',
+  li:['Conexión para <b>2 mangos PAL</b>','Bombas de <b>aspiración e infiltración</b>','<b>2 pedales</b> multifuncionales','Base de la integración SYNERGY®']},
+ {k:'Mango',n:'Mango PAL-750',ref:'PAL-750 Handpiece',
+  ic:'<path d="M6 18L18 6M14 4l6 6-2 2-6-6z"/><circle cx="7" cy="17" r="2"/>',
+  img:MU+'2025/07/PAL-Consonle-and-Handpiece.webp',
+  d:'La nueva generación del mango PAL: dura el doble que el PAL-650.',
+  li:['<b>2×</b> la vida útil del PAL-650','<b>2 años</b> de garantía','Carrera de <b>3.2 mm</b>','<b>4.000–5.000</b> ciclos/min','Mejor sello de fluidos y materiales']},
+ {k:'Cable',n:'Cable 7020-PAL',ref:'7020-PAL Cable',
+  ic:'<path d="M4 12h4a4 4 0 004-4V6M20 12h-4a4 4 0 00-4 4v2"/>',
+  img:MU+'2025/07/PAL-CABLE-1.webp',
+  d:'Rediseñado para durar más y conectarse sin errores de alineación.',
+  li:['Más <b>liviano y flexible</b>','Pines más <b>gruesos y robustos</b>','Conector con <b>llave de arco partido</b>','Evita la alineación incorrecta y la torsión']},
+ {k:'Bomba',n:'Bomba de infiltración',ref:'Infiltration Pump',
+  ic:'<path d="M12 2v6M12 22v-6M4.9 4.9l4.2 4.2M19.1 19.1l-4.2-4.2"/><circle cx="12" cy="12" r="4"/>',
+  img:MU+'2025/07/Aspiration-Pump-1-1024x1024.webp',
+  d:'Flujo constante para infiltración tumescente, controlada desde la consola.',
+  li:['Se activa desde la consola 7020','Flujo constante a bajas velocidades','Tubería de gran calibre sin obstrucciones','Se integra al circuito SYNERGY®']},
+ {k:'Bomba',n:'Bomba de aspiración',ref:'Aspiration Pump',
+  ic:'<path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/>',
+  img:MU+'2025/07/Aspiration-Pump-1-1024x1024.webp',
+  d:'Potente y silenciosa, con caudal alto y constante durante todo el procedimiento.',
+  li:['Caudal alto y consistente','Operación silenciosa','Controlada desde la consola','Compatible con canisters de 2000 y 3000 cc']},
+ {k:'Consumible',n:'Tubería PAL®',ref:'Aspiration & Infiltration Tubing',
+  ic:'<path d="M4 8c4 0 4 8 8 8s4-8 8-8"/>',
+  img:MU+'2023/09/Microaire-PALs-For-Web-1011-1024x682.webp',
+  d:'Tubería específica para cada circuito del sistema.',
+  li:['Aspiración: <b>12 pies</b>, diseño cónico','Infiltración: <b>gran calibre</b>','Compatible con cánulas de infiltración PAL®','Conexiones suaves que evitan obstrucciones']},
+ {k:'Consumible',n:'Canisters de liposucción',ref:'PAL Liposuction Canisters',
+  ic:'<path d="M6 3h12l-1 18H7z"/><path d="M6 9h12"/>',
+  img:MU+'2023/09/Microaire-PALs-For-Web-1011-1024x682.webp',
+  d:'Recipientes de recolección para el circuito de aspiración.',
+  li:['Volúmenes de <b>2000 cc</b> y <b>3000 cc</b>','Compatibles con la bomba de aspiración','Para debulking y grandes volúmenes']},
+ {k:'Accesorio',n:'Estuche de esterilización',ref:'PAL-CASE',
+  ic:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/>',
+  img:MU+'2025/07/f763d5dc2259138f599cdd9881fd4619-e1753213034999.webp',
+  d:'Organiza y protege el instrumental entre procedimientos.',
+  li:['1 mango PAL','1 cable PAL','<b>4 cánulas</b> (hasta 30 cm)','Dimensiones: 40,4 × 16,5 × 6,1 cm']}
 ];
+var ci=0;
+function renderChips(){
+  document.getElementById('chips').innerHTML=COMP.map(function(c,i){
+    return '<button class="chip'+(i===ci?' on':'')+'" onclick="pick('+i+')">'
+      +'<span class="ci"><svg viewBox="0 0 24 24">'+c.ic+'</svg></span>'
+      +'<span><span>'+c.k+'</span><b>'+c.n+'</b></span></button>';
+  }).join('');
+}
+function renderPanel(){
+  var c=COMP[ci];
+  document.getElementById('panel').innerHTML=
+    '<div class="pi"><img src="'+c.img+'" alt="'+c.n+'" loading="lazy"></div>'
+    +'<div class="pb"><span class="kk">'+c.k+'</span><h3>'+c.n+'</h3>'
+    +'<div class="ref">'+c.ref+'</div><p>'+c.d+'</p>'
+    +'<ul>'+c.li.map(function(l){return '<li>'+l+'</li>';}).join('')+'</ul>'
+    +'<a class="btn btn-b" style="width:100%" href="https://wa.me/573214212435?text='
+    +encodeURIComponent('Hola MicroAire Colombia, quiero cotizar: '+c.n)+'">Cotizar '+c.n+'</a></div>';
+}
+function pick(i){ci=i;renderChips();renderPanel();}
+renderChips();renderPanel();
+
+var CAT=[
+ {n:'PAL SYNERGY®',c:'Liposucción',u:'pal-synergy.html',r:[]},
+ {n:'PAL-750 · mango de nueva generación',c:'PAL SYNERGY®',u:'pal-synergy.html#modelos',r:['PAL-750','750']},
+ {n:'PAL 650',c:'PAL SYNERGY®',u:'pal-synergy.html#modelos',r:['PAL-650','650']},
+ {n:'PAL 5020',c:'PAL SYNERGY®',u:'pal-synergy.html#modelos',r:['PAL-5020','5020']},
+ {n:'Sistema de Infiltración PAL®',c:'PAL SYNERGY®',u:'pal-synergy.html#infiltracion',r:['infiltracion','tumescente']},
+ {n:'Beneficios clínicos y estudios',c:'Información',u:'beneficios.html',r:[]},
+ {n:'Congresos y eventos',c:'Información',u:'congresos.html',r:[]},
+ {n:'Videos y demostraciones',c:'Información',u:'videos.html',r:[]},
+ {n:'Cánula Mercedes',c:'Cánulas PAL® · 360° · Moderada · 2.4 – 5 mm',u:'canulas.html#can-mercedes',r:['PAL-R504LL','PAL-R504LS','PAL-R404LL','PAL-R404LS','PAL-R304LL','PAL-R304LS','PAL-R304LM','PAL-R244LM','PAL-R404XL']},
+ {n:'Cánula Doble Mercedes',c:'Cánulas PAL® · 360° · Agresiva · 4 – 5 mm',u:'canulas.html#can-doble-mercedes',r:['PAL-R505LL','PAL-R505LS','PAL-R405LL','PAL-R405LS']},
+ {n:'Cánula Mercedes Acampanada',c:'Cánulas PAL® · 360° · Agresiva · 3 – 5 mm',u:'canulas.html#can-mercedes-acampanada',r:['PAL-R508LL','PAL-R508LS','PAL-R408LL','PAL-R408LS','PAL-R308LL','PAL-R308LS']},
+ {n:'Cánula Tri-Port II',c:'Cánulas PAL® · 270° · Moderada · 3 – 4 mm',u:'canulas.html#can-tri-port-ii',r:['PAL-R402LL','PAL-R402LS','PAL-R302LL','PAL-R302LS']},
+ {n:'Cánula Tri-Port II Espejada',c:'Cánulas PAL® · 270° · Agresiva · 4 – 5 mm',u:'canulas.html#can-tri-port-ii-espejada',r:['PAL-R506LL','PAL-R506LS','PAL-R406LL','PAL-R406LS']},
+ {n:'Cánula Tri-Port III',c:'Cánulas PAL® · 90° · Moderada · 3 – 4 mm',u:'canulas.html#can-tri-port-iii',r:['PAL-R403LL','PAL-R403LS','PAL-R303LL','PAL-R303LS']},
+ {n:'Cánula Tri-Port III Helicoidal',c:'Cánulas PAL® · 270° · Agresiva · 4 mm',u:'canulas.html#can-tri-port-iii-helicoidal',r:['PAL-R407LL','PAL-R407LS']},
+ {n:'Cánula Multi-Hole',c:'Cánulas PAL® · 360° · Suave · 3 mm',u:'canulas.html#can-multi-hole',r:['PAL-R30MLL','PAL-R30MLS','PAL-R30MLM']},
+ {n:'Cánula Del Vecchio Track-12',c:'Cánulas PAL® · 270° · Agresiva · 4 mm',u:'canulas.html#can-del-vecchio-track-12',r:['PAL-R4012XL']},
+ {n:'Cánula Curvas (Bent)',c:'Cánulas PAL® · Variable · Moderada · 3 – 5 mm',u:'canulas.html#can-curvas-bent',r:['PAL-R508LLB','PAL-R408LLB','PAL-R404LLB','PAL-R304LLB']},
+ {n:'Cánulas de extracción',c:'Cánulas PAL®',u:'canulas.html',r:[]},
+ {n:'Cánulas de recolección',c:'Cánulas PAL®',u:'canulas.html',r:[]},
+ {n:'Cánulas de alta definición (HD)',c:'Cánulas PAL®',u:'canulas.html',r:[]},
+ {n:'Cánulas PAL® multiuso',c:'Cánulas PAL®',u:'canulas.html',r:[]}
+];
+function normQ(t){
+  t=(t||'').toLowerCase();
+  var a='\u00e1\u00e9\u00ed\u00f3\u00fa\u00fc\u00f1',b='aeiouun';
+  for(var i=0;i<a.length;i++) t=t.split(a[i]).join(b.charAt(i));
+  return t;
+}
 function find(v){
-  var b=document.getElementById('res');v=(v||'').trim().toLowerCase();
+  var b=document.getElementById('res');v=normQ(v).trim();
   if(!v){b.style.display='none';return;}
-  var m=CAT.filter(function(x){return (x.n+' '+x.c).toLowerCase().indexOf(v)>-1;}).slice(0,6);
-  b.innerHTML=m.length?m.map(function(x){return '<a href="'+x.u+'">'+x.n+'<span>'+x.c+'</span></a>';}).join('')
-    :'<a style="color:#5A6E80;font-weight:600">Sin resultados</a>';
+  var m=[];
+  CAT.forEach(function(x){
+    var enNombre=normQ(x.n+' '+x.c).indexOf(v)>-1;
+    var ref=null,exacta=false;
+    if(x.r) for(var i=0;i<x.r.length;i++){
+      var rn=normQ(x.r[i]);
+      if(rn===v){ref=x.r[i];exacta=true;break;}
+      if(!ref&&rn.indexOf(v)>-1) ref=x.r[i];
+    }
+    if(enNombre||ref) m.push({x:x,ref:(!enNombre&&ref)?ref:null,s:exacta?0:(enNombre?1:2)});
+  });
+  m.sort(function(a,c){return a.s-c.s;});
+  m=m.slice(0,7);
+  b.innerHTML=m.length?m.map(function(o){
+    return '<a href="'+o.x.u+'">'+o.x.n+'<span>'+(o.ref?'ref. '+o.ref:o.x.c)+'</span></a>';
+  }).join(''):'<a style="color:#5A6E80;font-weight:600">Sin resultados</a>';
   b.style.display='block';
 }
 function hideR(){document.getElementById('res').style.display='none';}
