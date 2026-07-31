@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8">
+<title>Brochure PAL SYNERGY® · MicroAire Colombia · imprenta</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Chakra+Petch:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#0072CE;--brand-d:#005AA3;--brand-xl:#EAF4FD;--ink:#0F2233;--muted:#5A6E80;--line:#D9E2EA}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#4a4a4a;font-family:'Manrope',system-ui,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+@page{size:216mm 303mm;margin:0}
+.page{width:216mm;min-height:303mm;background:#fff;margin:0 auto 12mm;position:relative;overflow:hidden;
+      box-shadow:0 8px 40px rgba(0,0,0,.35);display:flex;flex-direction:column}
+.crop i{position:absolute;background:#000;z-index:30}
+.crop .t1{top:0;left:3mm;width:.2mm;height:3mm}   .crop .t2{top:3mm;left:0;height:.2mm;width:3mm}
+.crop .t3{top:0;right:3mm;width:.2mm;height:3mm}  .crop .t4{top:3mm;right:0;height:.2mm;width:3mm}
+.crop .b1{bottom:0;left:3mm;width:.2mm;height:3mm}.crop .b2{bottom:3mm;left:0;height:.2mm;width:3mm}
+.crop .b3{bottom:0;right:3mm;width:.2mm;height:3mm}.crop .b4{bottom:3mm;right:0;height:.2mm;width:3mm}
+.vs{position:absolute;right:7mm;top:0;bottom:0;display:flex;align-items:center;z-index:6;pointer-events:none}
+.vs span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:'Chakra Petch',sans-serif;
+  font-weight:600;text-transform:uppercase;font-style:italic;letter-spacing:.42em;line-height:1;white-space:nowrap}
+.vs.blue span{color:#7FC2F7;opacity:.95;font-size:23pt}
+.vs.light span{color:#8FCBFA;opacity:.85;font-size:23pt}
+
+/* ── PORTADA: blanca arriba, franja azul abajo, SYNERGY a toda altura ── */
+.cover{background:#fff;padding:0;justify-content:flex-start}
+.cover .band{position:absolute;left:0;right:0;bottom:0;height:33%;
+  background:linear-gradient(160deg,#0072CE 0%,#005AA3 60%,#0F2233 145%);z-index:1}
+.cover .vsbig{position:absolute;right:9mm;top:0;bottom:0;display:flex;align-items:center;
+  z-index:4;pointer-events:none;overflow:hidden}
+.cover .vsbig span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:'Chakra Petch',sans-serif;
+  font-weight:700;font-style:italic;text-transform:uppercase;font-size:138pt;letter-spacing:.10em;
+  line-height:.92;white-space:nowrap}
+/* dos copias idénticas: cada una se recorta a su zona */
+.cover .vsbig.arriba{clip-path:inset(0 0 33% 0)}
+.cover .vsbig.abajo {clip-path:inset(67% 0 0 0)}
+.cover .vsbig.arriba span{color:#0072CE;opacity:.17}
+.cover .vsbig.abajo  span{color:#FFFFFF;opacity:.34}
+.cover .inner{position:relative;z-index:3;display:flex;flex-direction:column;height:303mm;padding:17mm 50mm 0 19mm}
+.cover .clogo img{height:12mm}
+.cover .cmid{flex:1;display:flex;flex-direction:column;justify-content:center;padding-bottom:26mm}
+.cover .tagline{font-size:10.5pt;letter-spacing:3px;text-transform:uppercase;color:var(--brand);font-weight:800;margin-bottom:5mm}
+.cover h1{font-size:52pt;font-weight:800;letter-spacing:-2.5px;line-height:.95;color:var(--ink)}
+.cover h1 em{font-style:normal;color:var(--brand);display:block}
+.cover .sub{font-size:12.5pt;color:var(--muted);max-width:98mm;margin-top:5mm;line-height:1.5}
+.cover .cfoot{position:absolute;left:0;right:0;bottom:0;height:33%;z-index:5;color:#fff;
+  padding:0 50mm 13mm 19mm;display:flex;flex-direction:column;justify-content:flex-end;gap:5mm}
+.cover .cfoot .hero{max-width:78mm}
+.cover .cfoot .hero img{width:100%;display:block}
+.cover .cfr{display:flex;justify-content:space-between;align-items:flex-end;gap:8mm;flex-wrap:wrap}
+.cover .cfr .d{font-size:9pt;color:rgba(255,255,255,.82);line-height:1.55}
+.cover .cfr .d b{color:#fff;display:block;font-size:11pt;margin-bottom:1mm}
+.cover .cfr .w{text-align:right;font-size:9pt;color:rgba(255,255,255,.82)}
+.cover .cfr .w b{display:block;color:#fff;font-size:13pt;letter-spacing:-.3px}
+
+/* ── páginas interiores ── */
+.pg{padding:15mm 17mm 13mm;flex:1;display:flex;flex-direction:column}
+.ph{display:flex;justify-content:space-between;align-items:center;padding-bottom:4mm;
+  border-bottom:2px solid var(--brand);margin-bottom:7mm}
+.ph .pt{font-size:9.5pt;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;color:var(--brand)}
+.ph img{height:7mm;opacity:.85}
+h2{font-size:22pt;font-weight:800;letter-spacing:-1px;line-height:1.12;margin-bottom:4mm}
+h2 em{font-style:normal;color:var(--brand)}
+.lead{font-size:11pt;color:var(--muted);line-height:1.55;margin-bottom:7mm;max-width:150mm}
+
+/* imagen del sistema con máscaras */
+.sysbox{position:relative;width:100%;margin-bottom:6mm}
+.sysrow{position:relative;width:100%;line-height:0}
+.sysrow img{width:100%;display:block}
+.mask{position:absolute;background:#fff;z-index:2}
+.syscap{font-size:8pt;color:var(--muted);text-align:right;margin-top:1.5mm;line-height:1.4}
+
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;margin-bottom:7mm}
+.nums div{background:var(--brand-xl);border-radius:3mm;padding:5mm 4mm;text-align:center}
+.nums b{display:block;font-size:22pt;font-weight:800;color:var(--brand);letter-spacing:-1.5px;line-height:1}
+.nums span{display:block;font-size:8.5pt;color:var(--muted);margin-top:1.5mm;line-height:1.35}
+
+.comp{display:grid;grid-template-columns:repeat(2,1fr);gap:4mm}
+.comp div{border:1px solid var(--line);border-radius:3mm;padding:4mm 4.5mm}
+.comp b{display:block;font-size:10pt;font-weight:800;margin-bottom:1.5mm}
+.comp span{font-size:8.5pt;color:var(--muted);line-height:1.45}
+
+/* cánulas */
+.cgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:2.5mm;flex:1;align-content:start}
+.cfam{border:1px solid var(--line);border-radius:2.4mm;padding:2.4mm 2.8mm;break-inside:avoid;
+  display:flex;gap:3mm;align-items:flex-start}
+.cfam .cthumb{flex:none;width:18mm;height:13mm;background:linear-gradient(180deg,#fff,var(--brand-xl));
+  border:1px solid var(--line);border-radius:1.8mm;display:flex;align-items:center;justify-content:center;
+  padding:1mm;overflow:hidden}
+.cfam .cthumb img{max-width:100%;max-height:100%;object-fit:contain}
+.cfam .cbody{flex:1;min-width:0}
+.cfam .cn{font-size:9.6pt;font-weight:800;letter-spacing:-.3px;line-height:1.15}
+.cfam .ces{font-size:7.5pt;color:var(--muted);margin-top:.4mm}
+.cfam .cb{display:flex;gap:1.4mm;flex-wrap:wrap;margin:1.3mm 0}
+.cfam .bd{font-size:6.6pt;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:.7mm 1.8mm;border-radius:6mm}
+.bd.deg{background:var(--brand-xl);color:var(--brand)}
+.bd.a1{background:#E9F7EF;color:#1E8A50}.bd.a2{background:#FFF4E0;color:#B87514}.bd.a3{background:#FDECEC;color:#C6384A}
+.cfam ul{list-style:none;margin:0 0 1.3mm}
+.cfam li{font-size:7.2pt;color:var(--muted);line-height:1.3;padding-left:2.6mm;position:relative}
+.cfam li:before{content:'·';position:absolute;left:.6mm;color:var(--brand);font-weight:800}
+.cfam .dim{font-size:6.9pt;color:var(--ink);background:#F4F8FB;border-radius:1.4mm;padding:1.1mm 1.7mm;margin-bottom:1.2mm}
+.cfam .dim b{font-weight:800}
+.cfam .refs{font-size:6.3pt;color:var(--muted);line-height:1.45;font-family:ui-monospace,Menlo,monospace;word-spacing:.6mm}
+.cnote{font-size:7.2pt;color:var(--muted);margin-top:2.5mm;line-height:1.4;border-top:1px solid var(--line);padding-top:2.2mm}
+
+/* notas a mano */
+.notas{flex:1;border:1.5px dashed var(--line);border-radius:3mm;padding:7mm 8mm;margin-top:6mm;
+  display:flex;flex-direction:column;min-height:88mm}
+.notas .nt{font-size:9pt;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--brand);margin-bottom:5mm}
+.notas .lines{flex:1;background-image:repeating-linear-gradient(180deg,transparent,transparent 11mm,var(--line) 11mm,var(--line) 11.15mm)}
+.fin{margin-top:7mm;padding-top:5mm;border-top:2px solid var(--brand);display:flex;
+  justify-content:space-between;align-items:flex-end;gap:8mm;flex-wrap:wrap}
+.fin .d{font-size:9pt;color:var(--muted);line-height:1.55}
+.fin .d b{display:block;color:var(--ink);font-size:11pt;margin-bottom:1mm}
+.fin .w{text-align:right}
+.fin .w b{display:block;font-size:14pt;color:var(--brand);letter-spacing:-.3px}
+.fin .w span{font-size:8.5pt;color:var(--muted)}
+.btnprint{position:fixed;right:22px;bottom:22px;z-index:99;background:#0072CE;color:#fff;border:none;
+  border-radius:100px;padding:15px 26px;font:800 15px 'Manrope',sans-serif;cursor:pointer;
+  box-shadow:0 6px 22px rgba(0,0,0,.4);display:flex;align-items:center;gap:9px}
+.btnprint:hover{background:#005AA3}
+.btnprint svg{width:17px;height:17px;stroke:#fff;fill:none;stroke-width:2.2}
+.aviso{max-width:216mm;margin:8mm auto;padding:5mm 7mm;background:#fffbe6;border:1px solid #f0d98a;
+  border-radius:3mm;font-size:10pt;color:#5b4a00;line-height:1.5}
+.aviso.alerta{background:#fdecec;border-color:#f2b8b5;color:#7a2018}
+.aviso code{background:rgba(0,0,0,.07);padding:.5mm 1.5mm;border-radius:1mm;font-size:9pt}
+@media print{body{background:#fff}.page{box-shadow:none;margin:0}.aviso,.btnprint{display:none}}
+</style></head><body>
+
+<div class="aviso alerta"><b>⚠ Las imágenes no cargan si abres este archivo desde el escritorio.</b>
+Vienen de microaire.com y ese servidor rechaza las peticiones sin origen web, que es justo lo que manda
+un archivo abierto con doble clic (file://). <b>Solución:</b> sube este archivo al repositorio junto al sitio
+y ábrelo en <code>josephlmd.github.io/microairecolombia/brochure-print.html</code>. Ahí cargan igual que en la web.
+Luego «Imprimir → Guardar como PDF»: el PDF queda con las imágenes incrustadas y ya no depende de nadie.</div>
+
+<div class="aviso"><b>Para la imprenta.</b> Páginas de 216×303 mm: 210×297 mm (A4) más 3 mm de sangrado
+por lado, con marcas de corte. Al exportar el PDF elige «Tamaño real / 100 %» y desactiva «ajustar a la página».
+Imprimir a 4 tintas (CMYK) sobre propalcote de 150–200 g, plastificado mate. Estos avisos no se imprimen.</div>
+
+<!-- 1 · PORTADA -->
+<section class="page cover">
+  <div class="crop"><i class="t1"></i><i class="t2"></i><i class="t3"></i><i class="t4"></i><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+  <div class="band"></div>
+  <div class="vsbig arriba"><span>SYNERGY</span></div>
+  <div class="vsbig abajo"><span>SYNERGY</span></div>
+  <div class="inner">
+    <div class="clogo"><img src="https://microairecolombia.com/wp-content/uploads/2022/09/cropped-MicroAire-%C2%A92022.png" alt="MicroAire Colombia"></div>
+    <div class="cmid">
+      <div class="tagline">Power-Assisted Liposuction</div>
+      <h1>PAL<br><em>SYNERGY®</em></h1>
+      <div class="sub">El sistema integrado de liposucción asistida por energía.
+      Menos tiempo quirúrgico, menos fatiga y resultados más precisos.</div>
+    </div>
+  </div>
+  <div class="cfoot">
+    <div class="hero"><img src="https://www.microaire.com/wp-content/uploads/2025/07/PAL-Consonle-and-Handpiece.webp" alt="Consola 7020 y pieza de mano PAL-750"></div>
+    <div class="cfr">
+      <div class="d"><b>MicroAire Colombia</b>Distribuidor oficial en Colombia<br>
+        MicroAire Surgical Instruments, LLC.<br>A Marmon | Berkshire Hathaway Company</div>
+      <div class="w">WhatsApp<b>+57 321 421 2435</b>microairecolombia.com</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · EL SISTEMA -->
+<section class="page">
+  <div class="crop"><i class="t1"></i><i class="t2"></i><i class="t3"></i><i class="t4"></i><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div><div class="vs blue"><span>SYNERGY</span></div>
+  <div class="pg">
+    <div class="ph"><div class="pt">El sistema</div><img src="https://microairecolombia.com/wp-content/uploads/2022/09/cropped-MicroAire-%C2%A92022.png" alt="MicroAire"></div>
+    <h2>Cuatro equipos que dejan de trabajar por separado.<br><em>Eso es PAL SYNERGY®.</em></h2>
+    <p class="lead">La pieza de mano PAL-750 conecta con la consola 7020 y un cable rediseñado, que a su vez
+    integran los sistemas de infiltración y succión. Un solo punto de control para todo el procedimiento.</p>
+
+    <div class="sysbox">
+      <div class="sysrow">
+        <img src="https://www.microaire.com/wp-content/uploads/2025/07/PAL-SYNERGY-SYSTEM_middle.webp" alt="Sistema PAL SYNERGY: consola 7020, sistemas de infiltración y succión">
+        <!-- tapa el bloque «Cart» del arte original -->
+        <div class="mask" style="left:4%;top:18.5%;width:33%;height:16%"></div>
+      </div>
+      <div class="sysrow" style="margin-top:2mm">
+        <img src="https://www.microaire.com/wp-content/uploads/2025/07/PAL-SYNERGY-SYSTEM_bottom.webp" alt="Vista posterior del sistema y pedal multifuncional">
+      </div>
+      <div class="syscap">Imágenes del fabricante. Configuración de referencia; el contenido del sistema se define en la cotización.</div>
+    </div>
+
+    <div class="nums">
+      <div><b>+31%</b><span>más volumen aspirado por minuto</span></div>
+      <div><b>−35%</b><span>menos tiempo de procedimiento</span></div>
+      <div><b>−49%</b><span>menos fatiga del cirujano</span></div>
+    </div>
+    <div class="comp">
+      <div><b>Consola 7020</b><span>Corazón del sistema PAL SYNERGY®. Conexión para 2 piezas de mano PAL 750,
+        sistemas de infiltración y succión, y 2 pedales multifuncionales.</span></div>
+      <div><b>Pieza de mano PAL-750</b><span>Movimiento reciprocante de 3,2 mm a 4.000 rpm.
+        El doble de vida útil que el PAL-650. 18 meses de garantía.</span></div>
+      <div><b>Sistema de infiltración</b><span>Bomba peristáltica. Flujo constante a baja y alta potencia,
+        con caudal máximo promedio de 1.155 mL/min.</span></div>
+      <div><b>Sistema de succión</b><span>Pistón oscilante de 1/3 HP. Vacío de más de 29 inHg
+        y operación silenciosa de 56,8 dB.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="page">
+  <div class="crop"><i class="t1"></i><i class="t2"></i><i class="t3"></i><i class="t4"></i><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div><div class="vs blue"><span>SYNERGY</span></div>
+  <div class="pg" style="padding:13mm 15mm 9mm">
+    <div class="ph" style="padding-bottom:3mm;margin-bottom:5mm"><div class="pt">Cánulas multiuso</div><img src="https://microairecolombia.com/wp-content/uploads/2022/09/cropped-MicroAire-%C2%A92022.png" alt="MicroAire"></div>
+    <h2 style="font-size:18pt;margin-bottom:2.5mm">Cánulas PAL® multiuso · <em>10 familias, 41 referencias</em></h2>
+    <p class="lead" style="font-size:9.5pt;margin-bottom:4.5mm">Todas reesterilizables. Elige por grados de extracción, agresividad y diámetro.</p>
+    <div class="cgrid"><div class="cfam"><div class="cthumb"><img src="2026/07/Mercedes.webp" alt="Cánula PAL Mercedes"></div><div class="cbody"><div class="cn">Mercedes</div><div class="cb"><span class="bd deg">360°</span><span class="bd a2">Moderada</span></div><ul><li>360° de extracción</li><li>La más usada: punto de partida para contorno corporal</li></ul><div class="dim">Ø <b>2.4 – 5 mm</b> · Largo <b>15 · 22 · 30 · 40 cm</b></div><div class="refs">PAL-R504LL  PAL-R504LS  PAL-R404LL  PAL-R404LS  PAL-R304LL  PAL-R304LS  PAL-R304LM  PAL-R244LM  PAL-R404XL</div></div></div><div class="cfam"><div class="cthumb"><img src="2023/09/MicroAire_Cannulas-Double-Mercedes.webp" alt="Cánula PAL Double Mercedes"></div><div class="cbody"><div class="cn">Double Mercedes</div><div class="ces">Doble Mercedes</div><div class="cb"><span class="bd deg">360°</span><span class="bd a3">Agresiva</span></div><ul><li>360° de extracción</li><li>Tejido fibroso y extracción de gran volumen</li></ul><div class="dim">Ø <b>4 – 5 mm</b> · Largo <b>22 · 30 cm</b></div><div class="refs">PAL-R505LL  PAL-R505LS  PAL-R405LL  PAL-R405LS</div></div></div><div class="cfam"><div class="cthumb"><img src="2023/09/MicroAire_Cannulas-Flared-Mercedes.webp" alt="Cánula PAL Flared Mercedes"></div><div class="cbody"><div class="cn">Flared Mercedes</div><div class="ces">Mercedes Acampanada</div><div class="cb"><span class="bd deg">360°</span><span class="bd a3">Agresiva</span></div><ul><li>360° de extracción</li><li>Debulking, disección y pre-tunelización</li></ul><div class="dim">Ø <b>3 – 5 mm</b> · Largo <b>22 · 30 cm</b></div><div class="refs">PAL-R508LL  PAL-R508LS  PAL-R408LL  PAL-R408LS  PAL-R308LL  PAL-R308LS</div></div></div><div class="cfam"><div class="cthumb"><img src="2023/09/MicroAire_Cannulas-Tri-Port-II.webp" alt="Cánula PAL Tri-Port II"></div><div class="cbody"><div class="cn">Tri-Port II</div><div class="cb"><span class="bd deg">270°</span><span class="bd a2">Moderada</span></div><ul><li>270° de extracción</li><li>Puertos dirigibles lejos de la piel</li></ul><div class="dim">Ø <b>3 – 4 mm</b> · Largo <b>22 · 30 cm</b></div><div class="refs">PAL-R402LL  PAL-R402LS  PAL-R302LL  PAL-R302LS</div></div></div><div class="cfam"><div class="cthumb"><img src="2023/09/MicroAire_Cannulas-Mirrored-Tri-Port-III.webp" alt="Cánula PAL Mirrored Tri-Port II"></div><div class="cbody"><div class="cn">Mirrored Tri-Port II</div><div class="ces">Tri-Port II Espejada</div><div class="cb"><span class="bd deg">270°</span><span class="bd a3">Agresiva</span></div><ul><li>270° de extracción</li><li>Mayor rendimiento por pasada</li></ul><div class="dim">Ø <b>4 – 5 mm</b> · Largo <b>22 · 30 cm</b></div><div class="refs">PAL-R506LL  PAL-R506LS  PAL-R406LL  PAL-R406LS</div></div></div><div class="cfam"><div class="cthumb"><img src="2023/08/Triport-III.webp" alt="Cánula PAL Tri-Port III"></div><div class="cbody"><div class="cn">Tri-Port III</div><div class="cb"><span class="bd deg">90°</span><span class="bd a2">Moderada</span></div><ul><li>90° de extracción</li><li>Puertos dirigibles lejos de la piel</li></ul><div class="dim">Ø <b>3 – 4 mm</b> · Largo <b>22 · 30 cm</b></div><div class="refs">PAL-R403LL  PAL-R403LS  PAL-R303LL  PAL-R303LS</div></div></div><div class="cfam"><div class="cthumb"><img src="2023/09/MicroAire_Cannulas-Helixed-Tri-Port-III.webp" alt="Cánula PAL Helixed Tri-Port III"></div><div class="cbody"><div class="cn">Helixed Tri-Port III</div><div class="ces">Tri-Port III Helicoidal</div><div class="cb"><span class="bd deg">270°</span><span class="bd a3">Agresiva</span></div><ul><li>270° de extracción</li><li>Zonas muy fibrosas · ideal en ginecomastia</li></ul><div class="dim">Ø <b>4 mm</b> · Largo <b>22 · 30 cm</b></div><div class="refs">PAL-R407LL  PAL-R407LS</div></div></div><div class="cfam"><div class="cthumb"><img src="2023/09/MicroAire_Cannulas-Multi-Hole-2.webp" alt="Cánula PAL Multi-Hole"></div><div class="cbody"><div class="cn">Multi-Hole</div><div class="cb"><span class="bd deg">360°</span><span class="bd a1">Suave</span></div><ul><li>360° de extracción</li><li>Lóbulos pequeños para injerto · esculpido fino</li></ul><div class="dim">Ø <b>3 mm</b> · Largo <b>15 · 22 · 30 cm</b></div><div class="refs">PAL-R30MLL  PAL-R30MLS  PAL-R30MLM</div></div></div><div class="cfam"><div class="cthumb"><img src="2023/08/Del-Vecchio.webp" alt="Cánula PAL Del Vecchio Track-12"></div><div class="cbody"><div class="cn">Del Vecchio Track-12</div><div class="cb"><span class="bd deg">270°</span><span class="bd a3">Agresiva</span></div><ul><li>270° de extracción</li><li>Recolección de lóbulos pequeños para injerto</li></ul><div class="dim">Ø <b>4 mm</b> · Largo <b>40 cm</b></div><div class="refs">PAL-R4012XL</div></div></div><div class="cfam"><div class="cthumb"><img src="2023/09/MicroAire_Cannulas-Bent.webp" alt="Cánula PAL Bent Flared Mercedes / Bent Mercedes"></div><div class="cbody"><div class="cn">Bent Flared Mercedes / Bent Mercedes</div><div class="ces">Curvas (Bent)</div><div class="cb"><span class="bd deg">Variable</span><span class="bd a2">Moderada</span></div><ul><li>Efectiva para pre-tunelización</li><li>Debulking y extracción</li></ul><div class="dim">Ø <b>3 – 5 mm</b> · Largo <b>30 cm</b></div><div class="refs">PAL-R508LLB  PAL-R408LLB  PAL-R404LLB  PAL-R304LLB</div></div></div></div>
+    <div class="cnote">Referencias de uso múltiple (PAL-R). Longitudes de 15, 22, 30 y 40 cm según familia.
+    Consulta el catálogo completo del fabricante para longitud de puerto por referencia.</div>
+  </div>
+</section>
+
+<!-- 4 · BENEFICIOS + NOTAS -->
+<section class="page">
+  <div class="crop"><i class="t1"></i><i class="t2"></i><i class="t3"></i><i class="t4"></i><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div><div class="vs blue"><span>SYNERGY</span></div>
+  <div class="pg">
+    <div class="ph"><div class="pt">Por qué importa</div><img src="https://microairecolombia.com/wp-content/uploads/2022/09/cropped-MicroAire-%C2%A92022.png" alt="MicroAire"></div>
+    <h2>Menos desgaste para el cirujano.<br><em>Mejor recuperación para el paciente.</em></h2>
+    <p class="lead">La cánula hace el movimiento: menos recorrido del brazo, menos carga repetitiva sobre el
+    hombro y el manguito rotador. Para el paciente, menos trauma mecánico y un proceso inflamatorio menor.</p>
+    <div class="comp" style="grid-template-columns:repeat(2,1fr);margin-bottom:2mm">
+      <div><b>Para el cirujano</b><span>49% menos fatiga por procedimiento · mayor control en tejido fibroso
+        · consistencia entre el primer y el último caso del día.</span></div>
+      <div><b>Para el paciente</b><span>35% menos tiempo de procedimiento · menos tiempo bajo anestesia
+        · contorno más definido y mejor aprovechamiento de la grasa para injerto.</span></div>
+    </div>
+
+    <div class="notas">
+      <div class="nt">Notas</div>
+      <div class="lines"></div>
+    </div>
+
+    <div class="fin">
+      <div class="d"><b>MicroAire Colombia</b>Distribuidor oficial · Bogotá, Colombia<br>
+        Cifras: Katz BE, Bruck MC, Coleman WP. Dermatologic Surgery, 2001.</div>
+      <div class="w"><b>+57 321 421 2435</b><span>microairecolombia.com</span></div>
+    </div>
+  </div>
+</section>
+
+<button class="btnprint" onclick="window.print()">
+  <svg viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+  Imprimir / Guardar PDF
+</button>
+</body></html>
